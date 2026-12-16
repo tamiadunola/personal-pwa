@@ -117,7 +117,7 @@ Progress is saved on your phone per course, by **level `id`**. So:
 ### Text tips
 
 - Wrap code or math in backticks to show it in monospace inside a question, option or reason: `` "`x = 3`" ``.
-- In `lines`, each string is its own line. Spaces are kept, so you can line things up.
+- In `lines`, each string is its own line. Spaces are kept, so you can line things up. A line with runs of 2+ spaces is treated as a table row: it never wraps (the box scrolls sideways instead), so columns stay aligned. Plain sentences wrap normally.
 - Keep text short. One idea per step.
 
 ### Checking a file

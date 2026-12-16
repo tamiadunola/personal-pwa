@@ -32,6 +32,10 @@
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
 
+  // Lines that line things up with runs of spaces (tables, columns) must not
+  // wrap, or the columns break. Those scroll sideways instead.
+  const lineClass = (ln) => (/\S {2,}\S/.test(ln) ? "line aligned" : "line");
+
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -299,7 +303,7 @@
     return `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
       <div class="lines">${visible
-        .map((ln, k) => `<div class="line${k === s.shown - 1 && s.animate ? " new" : ""}">${esc(ln) || "&nbsp;"}</div>`)
+        .map((ln, k) => `<div class="${lineClass(ln)}${k === s.shown - 1 && s.animate ? " new" : ""}">${esc(ln) || "&nbsp;"}</div>`)
         .join("")}</div>
       <div class="actions">
         ${allShown
@@ -338,7 +342,7 @@
     const hint = !done && s.wrong.length ? `<p class="hint">Not quite. Try another one.</p>` : "";
 
     return `
-      ${step.lines && step.lines.length ? `<div class="lines">${step.lines.map((ln) => `<div class="line">${esc(ln) || "&nbsp;"}</div>`).join("")}</div>` : ""}
+      ${step.lines && step.lines.length ? `<div class="lines">${step.lines.map((ln) => `<div class="${lineClass(ln)}">${esc(ln) || "&nbsp;"}</div>`).join("")}</div>` : ""}
       <p class="question">${fmt(step.question)}</p>
       <div class="options">${opts}</div>
       ${hint}${feedback}

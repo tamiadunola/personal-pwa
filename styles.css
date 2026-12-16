@@ -272,13 +272,15 @@ code {
 }
 .lines .line {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.55;
   white-space: pre-wrap;
-  word-break: break-word;
-  padding: 3px 0;
+  overflow-wrap: anywhere;
+  /* if a long line wraps, indent the continuation so it reads as one line */
+  padding: 3px 0 3px 1.6em;
+  text-indent: -1.6em;
 }
-.lines .line + .line { border-top: 1px dashed var(--line); padding-top: 7px; margin-top: 4px; }
+.lines .line.aligned { white-space: pre; overflow-wrap: normal; width: max-content; min-width: 100%; }
 .lines .line.new { animation: rise 0.3s ease; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 

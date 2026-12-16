@@ -1,0 +1,2679 @@
+{
+  "id": "cs1020b",
+  "title": "CS 1020B",
+  "description": "Discrete math: counting, functions, bases, sets, logic, proofs, probability.",
+  "levels": [
+    {
+      "id": "cs1020b-01",
+      "topic": "Counting",
+      "name": "Slots",
+      "description": "Draw blanks, multiply",
+      "steps": [
+        {
+          "type": "show",
+          "title": "7-digit phone numbers that start with 824 or 825",
+          "lines": [
+            "Draw one blank per choice you make:",
+            "[prefix] [_] [_] [_] [_]",
+            "Write how many options each blank has:",
+            "   2     10  10  10  10",
+            "Multiply:  2 × 10⁴ = 20,000"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Positions / order matters → draw the blanks, multiply"
+        },
+        {
+          "type": "ask",
+          "question": "Your turn. License plates: 3 letters then 3 digits. How many blanks?",
+          "options": [
+            {
+              "text": "6",
+              "correct": true
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "2"
+            }
+          ],
+          "reason": "One blank per character: 3 letters + 3 digits."
+        },
+        {
+          "type": "ask",
+          "question": "What goes above each blank?",
+          "options": [
+            {
+              "text": "26 26 26 10 10 10",
+              "correct": true
+            },
+            {
+              "text": "26 25 24 10 9 8"
+            },
+            {
+              "text": "3 3 3 3 3 3"
+            }
+          ],
+          "reason": "Repeats are allowed, so every letter blank has 26 and every digit blank has 10."
+        },
+        {
+          "type": "ask",
+          "question": "So the answer is…",
+          "options": [
+            {
+              "text": "26³ × 10³",
+              "correct": true
+            },
+            {
+              "text": "26·3 + 10·3"
+            },
+            {
+              "text": "C(36, 6)"
+            }
+          ],
+          "reason": "Multiply every blank."
+        },
+        {
+          "type": "show",
+          "title": "Restricted blank goes FIRST",
+          "lines": [
+            "10 coders (7 junior, 3 senior). Project 2: senior, project 3: junior, project 1: anyone.",
+            "fill the picky ones first:",
+            "  project 2 (senior)   3",
+            "  project 3 (junior)   7",
+            "  project 1 (anyone)   10 − 2 = 8 left",
+            "3 × 7 × 8 = 168"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "3-digit numbers (100 to 999), odd, all digits different. Which blank first?",
+          "options": [
+            {
+              "text": "The last digit (it must be odd)",
+              "correct": true
+            },
+            {
+              "text": "The middle digit"
+            },
+            {
+              "text": "Doesn't matter"
+            }
+          ],
+          "reason": "Fill the pickiest blank first. The last digit must be odd: 5 options."
+        },
+        {
+          "type": "ask",
+          "question": "Next, the first digit: not 0 and not the digit already used.",
+          "options": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "9"
+            },
+            {
+              "text": "10"
+            }
+          ],
+          "reason": "1–9 is 9 digits, minus the one used last → 8."
+        },
+        {
+          "type": "ask",
+          "question": "Middle digit: 10 digits minus the 2 used.",
+          "options": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "10"
+            },
+            {
+              "text": "9"
+            }
+          ],
+          "reason": "10 − 2 = 8."
+        },
+        {
+          "type": "ask",
+          "question": "Total?",
+          "options": [
+            {
+              "text": "5 × 8 × 8 = 320",
+              "correct": true
+            },
+            {
+              "text": "5 × 9 × 8 = 360"
+            },
+            {
+              "text": "10 × 9 × 8 = 720"
+            }
+          ],
+          "reason": "last 5, first 8, middle 8."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-02",
+      "topic": "Counting",
+      "name": "Blocks and circles",
+      "description": "\"Together\", round tables",
+      "steps": [
+        {
+          "type": "show",
+          "title": "5 women, 4 men in a line, men together",
+          "lines": [
+            "Glue the men into ONE block:",
+            "[W][W][W][W][W][MMMM]  → 6 units",
+            "arrange the units:   6!",
+            "arrange inside:      4!",
+            "6! × 4! = 17,280"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "\"Together\" → glue into a block, then × the arrangements inside"
+        },
+        {
+          "type": "ask",
+          "question": "6 people in a row, A and B together. How many units after gluing?",
+          "options": [
+            {
+              "text": "5",
+              "correct": true
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "4"
+            }
+          ],
+          "reason": "[AB] + 4 others = 5 units."
+        },
+        {
+          "type": "ask",
+          "question": "Arrangements inside the [AB] block?",
+          "options": [
+            {
+              "text": "2!",
+              "correct": true
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "5!"
+            }
+          ],
+          "reason": "AB or BA → 2!"
+        },
+        {
+          "type": "ask",
+          "question": "Total?",
+          "options": [
+            {
+              "text": "5! × 2! = 240",
+              "correct": true
+            },
+            {
+              "text": "6! = 720"
+            },
+            {
+              "text": "5! = 120"
+            }
+          ],
+          "reason": "units 5!, inside 2!"
+        },
+        {
+          "type": "show",
+          "title": "Round table",
+          "lines": [
+            "5 people around a round table",
+            "spinning everyone one seat is the SAME seating",
+            "so fix one person, arrange the rest:",
+            "(5 − 1)! = 4! = 24"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Round → (n − 1)!"
+        },
+        {
+          "type": "ask",
+          "question": "7 people at a round table?",
+          "options": [
+            {
+              "text": "6!",
+              "correct": true
+            },
+            {
+              "text": "7!"
+            },
+            {
+              "text": "7!/2"
+            }
+          ],
+          "reason": "(7 − 1)! = 6! = 720."
+        },
+        {
+          "type": "ask",
+          "question": "Round, 7 people, A and B NOT next to each other. First count them together:",
+          "options": [
+            {
+              "text": "5! × 2!",
+              "correct": true
+            },
+            {
+              "text": "6! × 2!"
+            },
+            {
+              "text": "5!"
+            }
+          ],
+          "reason": "block + 5 others = 6 units round → (6 − 1)! = 5!, then × 2! inside."
+        },
+        {
+          "type": "ask",
+          "question": "So \"not together\" = 6! − 5!·2! =",
+          "options": [
+            {
+              "text": "480",
+              "correct": true
+            },
+            {
+              "text": "600"
+            },
+            {
+              "text": "240"
+            }
+          ],
+          "reason": "720 − 240 = 480."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-03",
+      "topic": "Counting",
+      "name": "Choose, at least, at most",
+      "description": "Teams and complements",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Choose 5 clerks from 10",
+          "lines": [
+            "a team: order doesn't matter",
+            "C(10, 5) = 252"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Select AT MOST 2 of 7 candidates",
+          "lines": [
+            "at most 2 = 0 or 1 or 2",
+            "C(7,0) + C(7,1) + C(7,2)",
+            "  1    +   7    +   21    = 29"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "AT LEAST one digit in a 6-character password (36 symbols)",
+          "lines": [
+            "count everything:   36⁶",
+            "minus the bad (no digits):  26⁶",
+            "36⁶ − 26⁶"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Team → C(n, k).  At least → total − bad.  At most → add the small cases"
+        },
+        {
+          "type": "ask",
+          "question": "Committee of 4 from 5 women and 6 men, at least 1 woman. Best path?",
+          "options": [
+            {
+              "text": "total − no women",
+              "correct": true
+            },
+            {
+              "text": "add 1, 2, 3, 4 women cases"
+            },
+            {
+              "text": "4¹¹"
+            }
+          ],
+          "reason": "\"At least 1\" → subtract the one bad case."
+        },
+        {
+          "type": "ask",
+          "question": "Total committees?",
+          "options": [
+            {
+              "text": "C(11, 4) = 330",
+              "correct": true
+            },
+            {
+              "text": "11⁴"
+            },
+            {
+              "text": "C(11, 4) × 4!"
+            }
+          ],
+          "reason": "11 people, choose 4, order doesn't matter."
+        },
+        {
+          "type": "ask",
+          "question": "Committees with no women?",
+          "options": [
+            {
+              "text": "C(6, 4) = 15",
+              "correct": true
+            },
+            {
+              "text": "C(5, 4) = 5"
+            },
+            {
+              "text": "6⁴"
+            }
+          ],
+          "reason": "All 4 from the 6 men."
+        },
+        {
+          "type": "ask",
+          "question": "Answer?",
+          "options": [
+            {
+              "text": "315",
+              "correct": true
+            },
+            {
+              "text": "325"
+            },
+            {
+              "text": "345"
+            }
+          ],
+          "reason": "330 − 15 = 315."
+        },
+        {
+          "type": "ask",
+          "question": "Select at most 2 of 6 candidates.",
+          "options": [
+            {
+              "text": "1 + 6 + 15 = 22",
+              "correct": true
+            },
+            {
+              "text": "C(6, 2) = 15"
+            },
+            {
+              "text": "2⁶"
+            }
+          ],
+          "reason": "0, 1 or 2 chosen."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-04",
+      "topic": "Counting",
+      "name": "Repeated letters",
+      "description": "MISSISSIPPI type",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Arrange CANADA",
+          "lines": [
+            "C A N A D A → 6 letters, A × 3",
+            "all orders:  6!",
+            "A's swapped look the same → ÷ 3!",
+            "6! / 3! = 120"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Repeated letters → n! ÷ (one factorial per repeated letter)"
+        },
+        {
+          "type": "ask",
+          "question": "BANANA: count it first.",
+          "options": [
+            {
+              "text": "6 letters, A × 3, N × 2",
+              "correct": true
+            },
+            {
+              "text": "6 letters, A × 3"
+            },
+            {
+              "text": "5 letters, A × 3"
+            }
+          ],
+          "reason": "B A N A N A."
+        },
+        {
+          "type": "ask",
+          "question": "Formula?",
+          "options": [
+            {
+              "text": "6! / (3! · 2!)",
+              "correct": true
+            },
+            {
+              "text": "6! / 3!"
+            },
+            {
+              "text": "C(6, 3)"
+            }
+          ],
+          "reason": "Divide by each repeat's factorial."
+        },
+        {
+          "type": "ask",
+          "question": "= ?",
+          "options": [
+            {
+              "text": "60",
+              "correct": true
+            },
+            {
+              "text": "120"
+            },
+            {
+              "text": "20"
+            }
+          ],
+          "reason": "720 / 12 = 60."
+        },
+        {
+          "type": "show",
+          "title": "Same formula for labelled groups",
+          "lines": [
+            "10 people into teams of 2, 3, 5",
+            "10! / (2! 3! 5!) = 2520"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "9 different books to 3 students, 3 each.",
+          "options": [
+            {
+              "text": "9! / (3! 3! 3!)",
+              "correct": true
+            },
+            {
+              "text": "C(9, 3)"
+            },
+            {
+              "text": "3⁹"
+            }
+          ],
+          "reason": "Labelled groups of fixed sizes → multinomial."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-05",
+      "topic": "Counting",
+      "name": "Stars and bars",
+      "description": "Identical things into groups",
+      "steps": [
+        {
+          "type": "show",
+          "title": "6 identical candies to 4 kids",
+          "lines": [
+            "candies = ★   dividers between kids = |",
+            "kids − 1 = 3 bars",
+            "★★ | ★ | | ★★★   → 2, 1, 0, 3",
+            "choose spots for the bars among 9:",
+            "C(6 + 3, 3) = C(9, 3) = 84"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "IDENTICAL things into groups → C(stars + bars, bars), bars = groups − 1"
+        },
+        {
+          "type": "ask",
+          "question": "8 identical cookies to 3 kids. Stars and bars?",
+          "options": [
+            {
+              "text": "8 stars, 2 bars",
+              "correct": true
+            },
+            {
+              "text": "8 stars, 3 bars"
+            },
+            {
+              "text": "3 stars, 8 bars"
+            }
+          ],
+          "reason": "bars = 3 − 1 = 2."
+        },
+        {
+          "type": "ask",
+          "question": "Count?",
+          "options": [
+            {
+              "text": "C(10, 2) = 45",
+              "correct": true
+            },
+            {
+              "text": "C(11, 3)"
+            },
+            {
+              "text": "3⁸"
+            }
+          ],
+          "reason": "C(8 + 2, 2)."
+        },
+        {
+          "type": "show",
+          "title": "Minimums: give them out first",
+          "lines": [
+            "x₁ + x₂ + x₃ + x₄ = 10, each ≥ 2",
+            "give each 2 → 10 − 8 = 2 stars left",
+            "bars = 3",
+            "C(2 + 3, 3) = C(5, 3) = 10"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "x₁ + x₂ + x₃ = 12, each ≥ 2. Stars left after giving each 2?",
+          "options": [
+            {
+              "text": "6",
+              "correct": true
+            },
+            {
+              "text": "10"
+            },
+            {
+              "text": "12"
+            }
+          ],
+          "reason": "12 − 3·2 = 6."
+        },
+        {
+          "type": "ask",
+          "question": "Answer?",
+          "options": [
+            {
+              "text": "C(8, 2) = 28",
+              "correct": true
+            },
+            {
+              "text": "C(14, 2)"
+            },
+            {
+              "text": "C(6, 2)"
+            }
+          ],
+          "reason": "6 stars, 2 bars."
+        },
+        {
+          "type": "ask",
+          "question": "\"10 DIFFERENT gifts to 3 kids\" — stars and bars?",
+          "options": [
+            {
+              "text": "No: different → 3¹⁰",
+              "correct": true
+            },
+            {
+              "text": "Yes: C(12, 2)"
+            }
+          ],
+          "reason": "Stars and bars only for IDENTICAL things. Different → each gift picks a kid."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-06",
+      "topic": "Counting",
+      "name": "Binomial",
+      "description": "Coefficients in (ax + by)ⁿ",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Coefficient of x³y² in (2x + y)⁵",
+          "lines": [
+            "term = C(5, k) (2x)⁵⁻ᵏ yᵏ",
+            "y² → k = 2",
+            "C(5,2) · (2x)³ · y²",
+            "  10  ·   8x³  · y²   → 80"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Coefficient → C(n, k), and raise the number in front too"
+        },
+        {
+          "type": "ask",
+          "question": "(x + 2y)⁵, coefficient of x²y³. Which k?",
+          "options": [
+            {
+              "text": "k = 3 (the power on 2y)",
+              "correct": true
+            },
+            {
+              "text": "k = 2"
+            },
+            {
+              "text": "k = 5"
+            }
+          ],
+          "reason": "k matches the second term's power."
+        },
+        {
+          "type": "ask",
+          "question": "The term is…",
+          "options": [
+            {
+              "text": "C(5,3) · x² · (2y)³",
+              "correct": true
+            },
+            {
+              "text": "C(5,3) · x² · y³"
+            },
+            {
+              "text": "C(5,2) · 2 · x²y³"
+            }
+          ],
+          "reason": "The 2 gets cubed with the y."
+        },
+        {
+          "type": "ask",
+          "question": "Coefficient?",
+          "options": [
+            {
+              "text": "80",
+              "correct": true
+            },
+            {
+              "text": "10"
+            },
+            {
+              "text": "40"
+            }
+          ],
+          "reason": "10 × 8 = 80."
+        },
+        {
+          "type": "ask",
+          "question": "C(12, 9) equals…",
+          "options": [
+            {
+              "text": "C(12, 3)",
+              "correct": true
+            },
+            {
+              "text": "C(9, 3)"
+            },
+            {
+              "text": "C(12, 12)"
+            }
+          ],
+          "reason": "Symmetry: C(n, k) = C(n, n − k)."
+        },
+        {
+          "type": "ask",
+          "question": "C(6,0) + C(6,1) + … + C(6,6) =",
+          "options": [
+            {
+              "text": "2⁶ = 64",
+              "correct": true
+            },
+            {
+              "text": "6! = 720"
+            },
+            {
+              "text": "36"
+            }
+          ],
+          "reason": "A full row sums to 2ⁿ (every subset)."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-07",
+      "topic": "Functions",
+      "name": "One variable",
+      "description": "Z → Z and R → R",
+      "steps": [
+        {
+          "type": "show",
+          "title": "f(x) = x + 1, R → R",
+          "lines": [
+            "ONE-TO-ONE: assume f(a) = f(b)",
+            "a + 1 = b + 1  →  a = b  ✓",
+            "ONTO: pick any y, solve x + 1 = y",
+            "x = y − 1 (a real number) ✓",
+            "→ bijective"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "One-to-one: f(a) = f(b) → a = b.  Onto: solve for x, check it's in the domain"
+        },
+        {
+          "type": "ask",
+          "question": "f(n) = 3n + 2, Z → Z. Assume f(a) = f(b): 3a + 2 = 3b + 2 gives…",
+          "options": [
+            {
+              "text": "a = b → one-to-one ✓",
+              "correct": true
+            },
+            {
+              "text": "a ≠ b"
+            }
+          ],
+          "reason": "Subtract 2, divide by 3."
+        },
+        {
+          "type": "ask",
+          "question": "Onto? Try z = 1: 3n + 2 = 1 → n = …",
+          "options": [
+            {
+              "text": "−1/3 → not an integer → NOT onto",
+              "correct": true
+            },
+            {
+              "text": "−1 → onto"
+            }
+          ],
+          "reason": "In Z, the n you solve for must be an integer."
+        },
+        {
+          "type": "ask",
+          "question": "g(n) = n² − 1. One-to-one?",
+          "options": [
+            {
+              "text": "No: g(1) = g(−1) = 0",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Squares hide the sign → collision."
+        },
+        {
+          "type": "ask",
+          "question": "Which is a bijection Z → Z?",
+          "options": [
+            {
+              "text": "−n + 1",
+              "correct": true
+            },
+            {
+              "text": "2n + 1"
+            },
+            {
+              "text": "n³"
+            }
+          ],
+          "reason": "−n + 1 = z → n = 1 − z always an integer. 2n + 1 misses evens, n³ misses 2."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-08",
+      "topic": "Functions",
+      "name": "Two variables",
+      "description": "Z × Z → Z (your midterm one)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "f(x, y) = x² + y",
+          "lines": [
+            "ONE-TO-ONE? find two inputs, same output:",
+            "f(1, 0) = 1   f(0, 1) = 1   → NOT one-to-one",
+            "ONTO? set x = 0:",
+            "f(0, z) = z  → every z hit → ONTO",
+            "don't solve for x and y!"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Two variables → hunt a collision.  Onto → set one variable to 0 or 1"
+        },
+        {
+          "type": "ask",
+          "question": "f(x, y) = x + 2y. A collision?",
+          "options": [
+            {
+              "text": "f(2, 0) = f(0, 1) = 2",
+              "correct": true
+            },
+            {
+              "text": "f(1, 0) = f(0, 1)"
+            },
+            {
+              "text": "none exists"
+            }
+          ],
+          "reason": "2 + 0 = 2 and 0 + 2 = 2. (f(1,0) = 1 but f(0,1) = 2.)"
+        },
+        {
+          "type": "ask",
+          "question": "Onto? Set y = 0:",
+          "options": [
+            {
+              "text": "f(z, 0) = z → onto",
+              "correct": true
+            },
+            {
+              "text": "never onto"
+            }
+          ],
+          "reason": "Every integer z is hit."
+        },
+        {
+          "type": "ask",
+          "question": "f(x, y) = 2x + 2y. Onto?",
+          "options": [
+            {
+              "text": "No: 2(x + y) is always even, so 1 is never hit",
+              "correct": true
+            },
+            {
+              "text": "Yes: f(z, 0) = z"
+            }
+          ],
+          "reason": "f(z, 0) = 2z, not z. Shared factor → stuck on multiples of 2."
+        },
+        {
+          "type": "ask",
+          "question": "|A| = 5, |B| = 9, f: A → B. Which is impossible?",
+          "options": [
+            {
+              "text": "onto",
+              "correct": true
+            },
+            {
+              "text": "one-to-one"
+            }
+          ],
+          "reason": "5 inputs can't cover 9 outputs."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-09",
+      "topic": "Binary and bases",
+      "name": "Base → decimal",
+      "description": "Binary, hex, base 7, octal",
+      "steps": [
+        {
+          "type": "show",
+          "title": "101101 (binary) → decimal",
+          "lines": [
+            "Write the place values above, right to left from 1:",
+            "32 16  8  4  2  1",
+            "  1  0  1  1  0  1",
+            "add the places that have a 1:",
+            "32 + 8 + 4 + 1 = 45"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Base b → decimal: write the place values (1, b, b², …) above the digits, multiply, add"
+        },
+        {
+          "type": "ask",
+          "question": "2f (hex) → decimal. First, f = ?",
+          "options": [
+            {
+              "text": "15",
+              "correct": true
+            },
+            {
+              "text": "16"
+            },
+            {
+              "text": "6"
+            }
+          ],
+          "reason": "Hex digits: a = 10, b = 11, … f = 15."
+        },
+        {
+          "type": "ask",
+          "question": "Places for 2 digits in hex are 16 and 1. So 2f = …",
+          "options": [
+            {
+              "text": "2 × 16 + 15 = 47",
+              "correct": true
+            },
+            {
+              "text": "2 + 15 = 17"
+            },
+            {
+              "text": "2 × 15 = 30"
+            }
+          ],
+          "reason": "The 2 sits in the 16s place."
+        },
+        {
+          "type": "ask",
+          "question": "(45)₇ → decimal",
+          "options": [
+            {
+              "text": "4 × 7 + 5 = 33",
+              "correct": true
+            },
+            {
+              "text": "4 × 10 + 5 = 45"
+            },
+            {
+              "text": "4 + 5 × 7 = 39"
+            }
+          ],
+          "reason": "Places in base 7: 7 and 1."
+        },
+        {
+          "type": "ask",
+          "question": "(725)₈ → decimal (places 64, 8, 1)",
+          "options": [
+            {
+              "text": "7 × 64 + 2 × 8 + 5 = 469",
+              "correct": true
+            },
+            {
+              "text": "7 × 8 + 2 × 8 + 5 = 77"
+            },
+            {
+              "text": "725"
+            }
+          ],
+          "reason": "Base 8 places: 8² = 64, 8, 1. (Test 1 Q4, marked hard.)"
+        },
+        {
+          "type": "ask",
+          "question": "Which CAN'T be a base 7 number?",
+          "options": [
+            {
+              "text": "178",
+              "correct": true
+            },
+            {
+              "text": "165"
+            },
+            {
+              "text": "206"
+            }
+          ],
+          "reason": "Base 7 digits only go 0 to 6. An 8 means it isn't base 7."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-10",
+      "topic": "Binary and bases",
+      "name": "Decimal → binary",
+      "description": "Divide by 2, read up",
+      "steps": [
+        {
+          "type": "show",
+          "title": "238 → binary",
+          "lines": [
+            "divide by 2, write the remainder:",
+            "238 ÷ 2 = 119  r 0",
+            "119 ÷ 2 =  59  r 1",
+            " 59 ÷ 2 =  29  r 1",
+            " 29 ÷ 2 =  14  r 1",
+            " 14 ÷ 2 =   7  r 0",
+            "  7 ÷ 2 =   3  r 1",
+            "  3 ÷ 2 =   1  r 1",
+            "  1 ÷ 2 =   0  r 1",
+            "read the remainders BOTTOM → TOP: 11101110"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Decimal → binary: divide by 2, keep remainders, stop at 0, read bottom → top"
+        },
+        {
+          "type": "ask",
+          "question": "Your turn: 13. First line: 13 ÷ 2 =",
+          "options": [
+            {
+              "text": "6 r 1",
+              "correct": true
+            },
+            {
+              "text": "6 r 0"
+            },
+            {
+              "text": "7 r 1"
+            }
+          ],
+          "reason": "6 × 2 = 12, remainder 1."
+        },
+        {
+          "type": "ask",
+          "question": "6 ÷ 2 =",
+          "options": [
+            {
+              "text": "3 r 0",
+              "correct": true
+            },
+            {
+              "text": "3 r 1"
+            },
+            {
+              "text": "2 r 2"
+            }
+          ],
+          "reason": "Even → remainder 0."
+        },
+        {
+          "type": "ask",
+          "question": "3 ÷ 2 =",
+          "options": [
+            {
+              "text": "1 r 1",
+              "correct": true
+            },
+            {
+              "text": "1 r 0"
+            },
+            {
+              "text": "0 r 3"
+            }
+          ],
+          "reason": "2 goes in once, 1 left."
+        },
+        {
+          "type": "ask",
+          "question": "1 ÷ 2 =",
+          "options": [
+            {
+              "text": "0 r 1",
+              "correct": true
+            },
+            {
+              "text": "0 r 0"
+            },
+            {
+              "text": "1 r 0"
+            }
+          ],
+          "reason": "Stop once you reach 0."
+        },
+        {
+          "type": "ask",
+          "question": "Remainders top to bottom were 1, 0, 1, 1. Answer?",
+          "options": [
+            {
+              "text": "1101 (read bottom → top)",
+              "correct": true
+            },
+            {
+              "text": "1011 (top → bottom)"
+            },
+            {
+              "text": "111"
+            }
+          ],
+          "reason": "Bottom up: 1 1 0 1. Check: 8 + 4 + 1 = 13 ✓"
+        },
+        {
+          "type": "ask",
+          "question": "45 → binary?",
+          "options": [
+            {
+              "text": "101101",
+              "correct": true
+            },
+            {
+              "text": "110101"
+            },
+            {
+              "text": "101011"
+            }
+          ],
+          "reason": "Same as the last level, backwards: 32 + 8 + 4 + 1."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-11",
+      "topic": "Binary and bases",
+      "name": "Binary add and multiply",
+      "description": "Carries, then check in decimal",
+      "steps": [
+        {
+          "type": "show",
+          "title": "1011 + 0110",
+          "lines": [
+            "rules: 1 + 1 = 10 (write 0, carry 1)",
+            "       1 + 1 + 1 = 11 (write 1, carry 1)",
+            "carries:  1 1 1",
+            "           1 0 1 1",
+            "         + 0 1 1 0",
+            "         ---------",
+            "         1 0 0 0 1",
+            "check in decimal: 11 + 6 = 17 = 16 + 1 ✓"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Add right to left, write the carries above, always cross-check in decimal"
+        },
+        {
+          "type": "ask",
+          "question": "110101 + 10111 (Test-style). Check first: 110101 = ?",
+          "options": [
+            {
+              "text": "53",
+              "correct": true
+            },
+            {
+              "text": "45"
+            },
+            {
+              "text": "54"
+            }
+          ],
+          "reason": "32 + 16 + 4 + 1 = 53."
+        },
+        {
+          "type": "ask",
+          "question": "10111 = ?",
+          "options": [
+            {
+              "text": "23",
+              "correct": true
+            },
+            {
+              "text": "21"
+            },
+            {
+              "text": "25"
+            }
+          ],
+          "reason": "16 + 4 + 2 + 1 = 23."
+        },
+        {
+          "type": "ask",
+          "question": "So the binary sum must equal 76. Which is it?",
+          "options": [
+            {
+              "text": "1001100",
+              "correct": true
+            },
+            {
+              "text": "1001010"
+            },
+            {
+              "text": "1101100"
+            }
+          ],
+          "reason": "64 + 8 + 4 = 76 ✓"
+        },
+        {
+          "type": "show",
+          "title": "Multiplying: shift and add",
+          "lines": [
+            "1101 × 101",
+            "101 has 1s in the 1s place and the 4s place:",
+            "     1101      (1101 × 1)",
+            "+  110100      (1101 shifted 2 = × 4)",
+            "  1000001",
+            "check: 13 × 5 = 65 = 64 + 1 ✓"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "1101 × 11 = ?  (hint: 1101 + 11010)",
+          "options": [
+            {
+              "text": "100111",
+              "correct": true
+            },
+            {
+              "text": "11011"
+            },
+            {
+              "text": "101101"
+            }
+          ],
+          "reason": "13 × 3 = 39 = 32 + 4 + 2 + 1 = 100111."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-12",
+      "topic": "Binary and bases",
+      "name": "Two's complement",
+      "description": "Negative numbers in 8 bits",
+      "steps": [
+        {
+          "type": "show",
+          "title": "−45 in 8-bit two's complement",
+          "lines": [
+            "1. write +45 in 8 bits:   00101101",
+            "2. flip every bit:        11010010",
+            "3. add 1:                 11010011",
+            "leading 1 = negative ✓"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Negative → write +X in full width, flip every bit, add 1"
+        },
+        {
+          "type": "ask",
+          "question": "−6 in 8 bits. Step 1, +6 =",
+          "options": [
+            {
+              "text": "00000110",
+              "correct": true
+            },
+            {
+              "text": "110"
+            },
+            {
+              "text": "00000101"
+            }
+          ],
+          "reason": "Fill all 8 bits: 4 + 2 = 6."
+        },
+        {
+          "type": "ask",
+          "question": "Step 2, flip every bit:",
+          "options": [
+            {
+              "text": "11111001",
+              "correct": true
+            },
+            {
+              "text": "11111010"
+            },
+            {
+              "text": "00000110"
+            }
+          ],
+          "reason": "0 ↔ 1 everywhere."
+        },
+        {
+          "type": "ask",
+          "question": "Step 3, add 1:",
+          "options": [
+            {
+              "text": "11111010",
+              "correct": true
+            },
+            {
+              "text": "11111001"
+            },
+            {
+              "text": "11111011"
+            }
+          ],
+          "reason": "…001 + 1 = …010."
+        },
+        {
+          "type": "show",
+          "title": "Going back: value of 10000110",
+          "lines": [
+            "leading 1 → negative",
+            "flip:   01111001",
+            "add 1:  01111010 = 64+32+16+8+2 = 122",
+            "so the value is −122"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Value of 11111110?",
+          "options": [
+            {
+              "text": "−2",
+              "correct": true
+            },
+            {
+              "text": "254"
+            },
+            {
+              "text": "−1"
+            }
+          ],
+          "reason": "flip 00000001, add 1 → 00000010 = 2 → −2."
+        },
+        {
+          "type": "ask",
+          "question": "Range of 8-bit two's complement?",
+          "options": [
+            {
+              "text": "−128 to 127",
+              "correct": true
+            },
+            {
+              "text": "−127 to 127"
+            },
+            {
+              "text": "0 to 255"
+            }
+          ],
+          "reason": "−2⁷ to 2⁷ − 1."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-13",
+      "topic": "Sets",
+      "name": "∈ vs ⊆, power sets",
+      "description": "Elements, subsets, sizes",
+      "steps": [
+        {
+          "type": "show",
+          "title": "∈ means \"is one of the items\". ⊆ means \"every item is in there\"",
+          "lines": [
+            "S = {a, b, {a, b, c}}",
+            "{a, b, c} ∈ S  ✓   it sits inside S as ONE item",
+            "{a, b, c} ⊆ S  ✗   c is not an item of S",
+            "∅ ⊆ every set  ✓",
+            "∅ ∈ A only if ∅ is listed inside A"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "∈ → look for it as one item.  ⊆ → check each of its items"
+        },
+        {
+          "type": "ask",
+          "question": "∅ ∈ ∅ ?",
+          "options": [
+            {
+              "text": "False: ∅ has no items",
+              "correct": true
+            },
+            {
+              "text": "True"
+            }
+          ],
+          "reason": "Nothing is listed inside ∅."
+        },
+        {
+          "type": "ask",
+          "question": "∅ ∈ {∅} ?",
+          "options": [
+            {
+              "text": "True: ∅ is listed as an item",
+              "correct": true
+            },
+            {
+              "text": "False"
+            }
+          ],
+          "reason": "{∅} has exactly one item, and it is ∅."
+        },
+        {
+          "type": "ask",
+          "question": "{1} ⊆ {1, {1}} ?",
+          "options": [
+            {
+              "text": "True: its item 1 is in there",
+              "correct": true
+            },
+            {
+              "text": "False"
+            }
+          ],
+          "reason": "⊆ checks the items of {1}: just 1, and 1 is listed."
+        },
+        {
+          "type": "show",
+          "title": "Sizes",
+          "lines": [
+            "|S| = n  →  |P(S)| = 2ⁿ   (each item: in or out)",
+            "|A × B| = |A| · |B|   (ordered pairs)",
+            "|P(P(A))| = 2^(2ⁿ)"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "|A| = 3. |P(A)| =",
+          "options": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "9"
+            }
+          ],
+          "reason": "2³ = 8."
+        },
+        {
+          "type": "ask",
+          "question": "|A| = 5. |P(P(A))| =",
+          "options": [
+            {
+              "text": "2³²",
+              "correct": true
+            },
+            {
+              "text": "2¹⁰"
+            },
+            {
+              "text": "2⁵"
+            }
+          ],
+          "reason": "|P(A)| = 2⁵ = 32, then 2³²."
+        },
+        {
+          "type": "ask",
+          "question": "Is A × B = B × A always?",
+          "options": [
+            {
+              "text": "No: (1, a) ≠ (a, 1)",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Ordered pairs: order matters."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-14",
+      "topic": "Sets",
+      "name": "Set operations",
+      "description": "∪ ∩ − and Venn proofs",
+      "steps": [
+        {
+          "type": "show",
+          "title": "A = {1, 2, 3, 4}   B = {3, 4, 5}",
+          "lines": [
+            "A ∪ B = {1, 2, 3, 4, 5}   either",
+            "A ∩ B = {3, 4}            both",
+            "A − B = {1, 2}            in A, not in B",
+            "(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ         De Morgan for sets"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Do the brackets first, one set at a time"
+        },
+        {
+          "type": "ask",
+          "question": "({1,3,5,7} ∪ {3,1}) ∩ {3,5,7} =",
+          "options": [
+            {
+              "text": "{3, 5, 7}",
+              "correct": true
+            },
+            {
+              "text": "{1, 3}"
+            },
+            {
+              "text": "{1, 3, 5, 7}"
+            }
+          ],
+          "reason": "∪ gives {1,3,5,7}, then keep what's also in {3,5,7}. (Quiz 1)"
+        },
+        {
+          "type": "ask",
+          "question": "({1,2} − {5,7,9}) ∪ ({5,7,9} − {1,2,7}) =",
+          "options": [
+            {
+              "text": "{1, 2, 5, 9}",
+              "correct": true
+            },
+            {
+              "text": "{1, 2}"
+            },
+            {
+              "text": "{5, 9}"
+            }
+          ],
+          "reason": "{1,2} ∪ {5,9}. (Quiz 1)"
+        },
+        {
+          "type": "ask",
+          "question": "P({7,8,9}) − P({7,8}) is…",
+          "options": [
+            {
+              "text": "the subsets that contain 9",
+              "correct": true
+            },
+            {
+              "text": "{9}"
+            },
+            {
+              "text": "∅"
+            }
+          ],
+          "reason": "{9}, {7,9}, {8,9}, {7,8,9}."
+        },
+        {
+          "type": "ask",
+          "question": "A ∩ B = A means…",
+          "options": [
+            {
+              "text": "A ⊆ B",
+              "correct": true
+            },
+            {
+              "text": "B ⊆ A"
+            },
+            {
+              "text": "A = ∅"
+            }
+          ],
+          "reason": "Everything in A is also in B."
+        },
+        {
+          "type": "ask",
+          "question": "Σ from i = 1 to 5 of (2i + 1) =",
+          "options": [
+            {
+              "text": "3 + 5 + 7 + 9 + 11 = 35",
+              "correct": true
+            },
+            {
+              "text": "2 + 4 + 6 + 8 + 10 = 30"
+            },
+            {
+              "text": "11"
+            }
+          ],
+          "reason": "Plug i = 1 … 5, then add."
+        },
+        {
+          "type": "show",
+          "title": "Venn proof (Test 1 Q12)",
+          "lines": [
+            "A ∩ (B − C) = (A ∩ B) − (A ∩ C)?",
+            "left: shade the part in A and B, outside C",
+            "right: shade A ∩ B, then remove the part in C",
+            "same region → equal. Write that sentence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-15",
+      "topic": "Logic",
+      "name": "Connectives and if-then",
+      "description": "Truth tables, converse, contrapositive",
+      "steps": [
+        {
+          "type": "show",
+          "title": "p → q is a promise",
+          "lines": [
+            "p  q | p → q",
+            "T  T |   T",
+            "T  F |   F   ← promise broken",
+            "F  T |   T",
+            "F  F |   T   ← never tested",
+            "p → q ≡ ¬p ∨ q"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "→ is false only for T → F"
+        },
+        {
+          "type": "ask",
+          "question": "p = F, q = F. p → q is…",
+          "options": [
+            {
+              "text": "True",
+              "correct": true
+            },
+            {
+              "text": "False"
+            }
+          ],
+          "reason": "The promise was never tested."
+        },
+        {
+          "type": "ask",
+          "question": "Contrapositive of p → q",
+          "options": [
+            {
+              "text": "¬q → ¬p",
+              "correct": true
+            },
+            {
+              "text": "q → p"
+            },
+            {
+              "text": "¬p → ¬q"
+            }
+          ],
+          "reason": "q → p is the converse, ¬p → ¬q the inverse. Only the contrapositive always matches."
+        },
+        {
+          "type": "ask",
+          "question": "\"p only if q\" means",
+          "options": [
+            {
+              "text": "p → q",
+              "correct": true
+            },
+            {
+              "text": "q → p"
+            }
+          ],
+          "reason": "\"only if\" points at the condition after it."
+        },
+        {
+          "type": "ask",
+          "question": "\"q is necessary for p\" means",
+          "options": [
+            {
+              "text": "p → q",
+              "correct": true
+            },
+            {
+              "text": "q → p"
+            }
+          ],
+          "reason": "Necessary = it must follow."
+        },
+        {
+          "type": "ask",
+          "question": "p ⊕ q (xor) is true when",
+          "options": [
+            {
+              "text": "exactly one is true",
+              "correct": true
+            },
+            {
+              "text": "at least one is true"
+            },
+            {
+              "text": "both are true"
+            }
+          ],
+          "reason": "Or, but not both."
+        },
+        {
+          "type": "ask",
+          "question": "3 variables: how many truth table rows?",
+          "options": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "9"
+            }
+          ],
+          "reason": "2³ = 8. Fill one labelled column at a time."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-16",
+      "topic": "Logic",
+      "name": "Equivalences (no table)",
+      "description": "Name a law each line",
+      "steps": [
+        {
+          "type": "show",
+          "title": "¬(p ∧ (¬p ∨ q)) ≡ ¬p ∨ ¬q",
+          "lines": [
+            "¬(p ∧ (¬p ∨ q))",
+            "≡ ¬((p ∧ ¬p) ∨ (p ∧ q))   distributive",
+            "≡ ¬(F ∨ (p ∧ q))          complement",
+            "≡ ¬(p ∧ q)                identity",
+            "≡ ¬p ∨ ¬q                 De Morgan"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Turn → into ¬p ∨ q first, then name a law on every line"
+        },
+        {
+          "type": "ask",
+          "question": "¬(p ∨ q) ≡",
+          "options": [
+            {
+              "text": "¬p ∧ ¬q",
+              "correct": true
+            },
+            {
+              "text": "¬p ∨ ¬q"
+            },
+            {
+              "text": "p ∧ q"
+            }
+          ],
+          "reason": "De Morgan flips ∨ to ∧."
+        },
+        {
+          "type": "ask",
+          "question": "p ∧ ¬p ≡",
+          "options": [
+            {
+              "text": "F",
+              "correct": true
+            },
+            {
+              "text": "T"
+            },
+            {
+              "text": "p"
+            }
+          ],
+          "reason": "Complement law."
+        },
+        {
+          "type": "ask",
+          "question": "¬(p → q) ≡",
+          "options": [
+            {
+              "text": "p ∧ ¬q",
+              "correct": true
+            },
+            {
+              "text": "¬p → ¬q"
+            },
+            {
+              "text": "¬p ∨ q"
+            }
+          ],
+          "reason": "The only way to break the promise."
+        },
+        {
+          "type": "ask",
+          "question": "p ∨ (p ∧ q) ≡",
+          "options": [
+            {
+              "text": "p (absorption)",
+              "correct": true
+            },
+            {
+              "text": "q"
+            },
+            {
+              "text": "p ∧ q"
+            }
+          ],
+          "reason": "If p is true it's true; if p is false both parts are false."
+        },
+        {
+          "type": "ask",
+          "question": "Is (p ∧ q) → p a tautology?",
+          "options": [
+            {
+              "text": "Yes: ¬p ∨ ¬q ∨ p = T",
+              "correct": true
+            },
+            {
+              "text": "No"
+            }
+          ],
+          "reason": "Rewrite →, De Morgan, then ¬p ∨ p = T."
+        },
+        {
+          "type": "ask",
+          "question": "(p → q) → r vs p → (q → r): equivalent?",
+          "options": [
+            {
+              "text": "No: p = F, r = F breaks it",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Left: T → F = F. Right: F → … = T."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-17",
+      "topic": "Logic",
+      "name": "Quantifiers",
+      "description": "∀, ∃, negating, order",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Negating",
+          "lines": [
+            "¬∀x P(x) ≡ ∃x ¬P(x)",
+            "¬∃x P(x) ≡ ∀x ¬P(x)",
+            "\"all snakes are poisonous\"",
+            "→ \"some snake is not poisonous\""
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Flip every quantifier left to right, then negate the inside"
+        },
+        {
+          "type": "ask",
+          "question": "Negate \"there is an honest politician\"",
+          "options": [
+            {
+              "text": "All politicians are dishonest",
+              "correct": true
+            },
+            {
+              "text": "Some politician is dishonest"
+            },
+            {
+              "text": "No one is a politician"
+            }
+          ],
+          "reason": "∃ becomes ∀, honest becomes not honest."
+        },
+        {
+          "type": "ask",
+          "question": "Negate ∀x (x² > x)",
+          "options": [
+            {
+              "text": "∃x (x² ≤ x)",
+              "correct": true
+            },
+            {
+              "text": "∀x (x² ≤ x)"
+            },
+            {
+              "text": "∃x (x² < x)"
+            }
+          ],
+          "reason": "> flips to ≤, not <."
+        },
+        {
+          "type": "ask",
+          "question": "Negate ∃x ∀y P(x, y)",
+          "options": [
+            {
+              "text": "∀x ∃y ¬P(x, y)",
+              "correct": true
+            },
+            {
+              "text": "∃x ∃y ¬P(x, y)"
+            },
+            {
+              "text": "∀x ∀y ¬P(x, y)"
+            }
+          ],
+          "reason": "Flip both quantifiers, negate P."
+        },
+        {
+          "type": "ask",
+          "question": "∀x ∃y (x + y = 0) over the reals",
+          "options": [
+            {
+              "text": "True: take y = −x",
+              "correct": true
+            },
+            {
+              "text": "False"
+            }
+          ],
+          "reason": "y may depend on x."
+        },
+        {
+          "type": "ask",
+          "question": "∃x ∀y (x + y = 0)",
+          "options": [
+            {
+              "text": "False: no single x works for every y",
+              "correct": true
+            },
+            {
+              "text": "True"
+            }
+          ],
+          "reason": "Order matters."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-18",
+      "topic": "Logic",
+      "name": "Rules of inference",
+      "description": "Numbered proofs from premises",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Know each rule by its shape",
+          "lines": [
+            "modus ponens      p, p → q        ⊢ q",
+            "modus tollens     ¬q, p → q       ⊢ ¬p",
+            "hyp. syllogism    p → q, q → r    ⊢ p → r",
+            "disj. syllogism   p ∨ q, ¬p       ⊢ q",
+            "with ∃: instantiate FIRST (EI, a new name c), then UI at that same c"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Number every line, write the rule and the line numbers used"
+        },
+        {
+          "type": "ask",
+          "question": "Given ¬q and p → q. Conclude?",
+          "options": [
+            {
+              "text": "¬p (modus tollens)",
+              "correct": true
+            },
+            {
+              "text": "q"
+            },
+            {
+              "text": "p"
+            }
+          ],
+          "reason": "q didn't happen, so p can't have."
+        },
+        {
+          "type": "ask",
+          "question": "Given p ∨ q and ¬p. Rule?",
+          "options": [
+            {
+              "text": "disjunctive syllogism → q",
+              "correct": true
+            },
+            {
+              "text": "modus ponens"
+            },
+            {
+              "text": "addition"
+            }
+          ],
+          "reason": "One option is ruled out."
+        },
+        {
+          "type": "ask",
+          "question": "P ⇒ Q, R ⇒ S, ¬Q ∨ ¬S. Conclude ¬P ∨ ¬R by…",
+          "options": [
+            {
+              "text": "destructive dilemma",
+              "correct": true
+            },
+            {
+              "text": "constructive dilemma"
+            },
+            {
+              "text": "resolution"
+            }
+          ],
+          "reason": "Review Q7(a)."
+        },
+        {
+          "type": "ask",
+          "question": "∀x (P(x) ⇒ Q(x)) and ∃x (P(x) ∧ R(x)). First step?",
+          "options": [
+            {
+              "text": "EI: P(c) ∧ R(c) for a new c",
+              "correct": true
+            },
+            {
+              "text": "UI: P(c) ⇒ Q(c)"
+            },
+            {
+              "text": "UG"
+            }
+          ],
+          "reason": "Fix c with the ∃ first."
+        },
+        {
+          "type": "ask",
+          "question": "From P(c) for one SPECIFIC c you may conclude…",
+          "options": [
+            {
+              "text": "∃x P(x) (EG)",
+              "correct": true
+            },
+            {
+              "text": "∀x P(x) (UG)"
+            }
+          ],
+          "reason": "UG needs an arbitrary c."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-19",
+      "topic": "Proofs",
+      "name": "Direct, contrapositive, contradiction",
+      "description": "Pick the method, set it up",
+      "steps": [
+        {
+          "type": "show",
+          "title": "The setups",
+          "lines": [
+            "direct p → q:       assume p, reach q",
+            "contrapositive:     assume ¬q, reach ¬p",
+            "contradiction:      assume the opposite, reach something false",
+            "even = 2k    odd = 2k + 1    square = k²"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Direct: n odd → n² odd",
+          "lines": [
+            "n = 2k + 1",
+            "n² = 4k² + 4k + 1",
+            "   = 2(2k² + 2k) + 1   → odd ✓"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Prove \"if 3n + 2 is odd then n is odd\". Easiest?",
+          "options": [
+            {
+              "text": "contrapositive: assume n is even",
+              "correct": true
+            },
+            {
+              "text": "direct: assume 3n + 2 is odd"
+            }
+          ],
+          "reason": "n = 2k is easy to plug in."
+        },
+        {
+          "type": "ask",
+          "question": "n = 2k → 3n + 2 =",
+          "options": [
+            {
+              "text": "2(3k + 1), even",
+              "correct": true
+            },
+            {
+              "text": "6k + 2, odd"
+            }
+          ],
+          "reason": "So \"n not odd\" gives \"3n + 2 not odd\" ✓"
+        },
+        {
+          "type": "show",
+          "title": "Contradiction: √3 is irrational (your quiz)",
+          "lines": [
+            "assume √3 = a/b in lowest terms (gcd = 1)",
+            "square: 3 = a²/b²  →  3b² = a²   ← go slow",
+            "3 | a² → 3 | a → a = 3k",
+            "3b² = 9k² → b² = 3k² → 3 | b",
+            "both divisible by 3 ✗ gcd = 1 → contradiction"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "3 = a²/b². Next line?",
+          "options": [
+            {
+              "text": "3b² = a²",
+              "correct": true
+            },
+            {
+              "text": "3 = a/b"
+            },
+            {
+              "text": "a² = 3/b²"
+            }
+          ],
+          "reason": "Multiply both sides by b²."
+        },
+        {
+          "type": "ask",
+          "question": "Why does 3 | a² mean 3 | a?",
+          "options": [
+            {
+              "text": "a = 3m + 1 or 3m + 2 makes a² leave remainder 1",
+              "correct": true
+            },
+            {
+              "text": "squares are always odd"
+            }
+          ],
+          "reason": "So a must be a multiple of 3."
+        },
+        {
+          "type": "ask",
+          "question": "(2k + 1) + (2t + 1) =",
+          "options": [
+            {
+              "text": "2(k + t + 1) → even",
+              "correct": true
+            },
+            {
+              "text": "2k + 2t + 1 → odd"
+            }
+          ],
+          "reason": "Use different letters for different numbers."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-20",
+      "topic": "Proofs",
+      "name": "Proof by cases",
+      "description": "Even/odd, remainders, ± splits",
+      "steps": [
+        {
+          "type": "show",
+          "title": "n(n + 1) is even",
+          "lines": [
+            "cases cover everything: n even or n odd",
+            "case 1: n = 2k → 2k(2k + 1) has a factor 2 ✓",
+            "case 2: n = 2k + 1 → (2k+1)(2k+2) = 2(2k+1)(k+1) ✓",
+            "\"In every case it holds, so it is true for all n.\""
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Name the cases, prove each one, finish with \"in every case…\""
+        },
+        {
+          "type": "ask",
+          "question": "n³ − n divisible by 3. Best split?",
+          "options": [
+            {
+              "text": "n = 3k, 3k + 1, 3k + 2",
+              "correct": true
+            },
+            {
+              "text": "n even / odd"
+            },
+            {
+              "text": "n > 0 / n < 0"
+            }
+          ],
+          "reason": "Divisible by 3 → remainders mod 3."
+        },
+        {
+          "type": "ask",
+          "question": "|x| ≥ x for every real x. Split?",
+          "options": [
+            {
+              "text": "x ≥ 0 or x < 0",
+              "correct": true
+            },
+            {
+              "text": "x even or odd"
+            }
+          ],
+          "reason": "Absolute value → sign cases."
+        },
+        {
+          "type": "ask",
+          "question": "x² + y² = 11 has no integer solution. Approach?",
+          "options": [
+            {
+              "text": "try |x| = 0, 1, 2, 3, then |x| ≥ 4 is too big",
+              "correct": true
+            },
+            {
+              "text": "even/odd only"
+            }
+          ],
+          "reason": "y² would be 11, 10, 7, 2: none are squares."
+        },
+        {
+          "type": "ask",
+          "question": "ab(a + b) is even: how many parity cases?",
+          "options": [
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "3"
+            }
+          ],
+          "reason": "both even, both odd, and the two mixed ones."
+        },
+        {
+          "type": "ask",
+          "question": "Common slip?",
+          "options": [
+            {
+              "text": "using the same k for a and b",
+              "correct": true
+            },
+            {
+              "text": "naming the cases first"
+            }
+          ],
+          "reason": "Use k for a and t for b."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-21",
+      "topic": "Proofs",
+      "name": "Induction",
+      "description": "Base, IH, step, strong",
+      "steps": [
+        {
+          "type": "show",
+          "title": "1 + 2 + … + n = n(n + 1)/2",
+          "lines": [
+            "BASE  n = 1:  1 = 1·2/2 ✓",
+            "IH    assume 1 + … + k = k(k + 1)/2",
+            "STEP  1 + … + k + (k + 1)",
+            "      = k(k + 1)/2 + (k + 1)        ← IH used here",
+            "      = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2 ✓",
+            "CONCLUDE  true for all n ≥ 1"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Base, IH, step (mark where the IH is used), conclude"
+        },
+        {
+          "type": "ask",
+          "question": "1 + 3 + … + (2n + 1) = (n + 1)² for n ≥ 0. Base?",
+          "options": [
+            {
+              "text": "n = 0: 1 = 1² ✓",
+              "correct": true
+            },
+            {
+              "text": "n = 1: 1 = 1"
+            },
+            {
+              "text": "n = 1: 4 = 4"
+            }
+          ],
+          "reason": "Start at the smallest n in the statement."
+        },
+        {
+          "type": "ask",
+          "question": "Step: (k + 1)² + (2(k + 1) + 1) =",
+          "options": [
+            {
+              "text": "k² + 4k + 4 = (k + 2)² ✓",
+              "correct": true
+            },
+            {
+              "text": "k² + 2k + 3"
+            },
+            {
+              "text": "(k + 1)² + 2k"
+            }
+          ],
+          "reason": "(k² + 2k + 1) + (2k + 3)."
+        },
+        {
+          "type": "ask",
+          "question": "n! > 2ⁿ for n ≥ 4. Base?",
+          "options": [
+            {
+              "text": "4! = 24 > 16 ✓",
+              "correct": true
+            },
+            {
+              "text": "1! > 2"
+            },
+            {
+              "text": "0! > 1"
+            }
+          ],
+          "reason": "Base = the starting value, 4."
+        },
+        {
+          "type": "ask",
+          "question": "(k + 1)! = (k + 1)·k! > (k + 1)·2ᵏ > …",
+          "options": [
+            {
+              "text": "2 · 2ᵏ = 2ᵏ⁺¹, since k + 1 > 2",
+              "correct": true
+            },
+            {
+              "text": "2ᵏ"
+            }
+          ],
+          "reason": "IH on k!, then k + 1 > 2."
+        },
+        {
+          "type": "show",
+          "title": "Strong induction",
+          "lines": [
+            "a₀ = 1, a₁ = 3, aₙ = 2aₙ₋₁ − aₙ₋₂. Claim aₙ = 2n + 1",
+            "TWO base cases (the rule looks back 2)",
+            "IH: true for ALL values up to k",
+            "aₖ₊₁ = 2(2k + 1) − (2(k − 1) + 1)",
+            "     = 4k + 2 − 2k + 1 = 2k + 3 = 2(k + 1) + 1 ✓"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "When do you need strong induction?",
+          "options": [
+            {
+              "text": "the rule uses more than one earlier term",
+              "correct": true
+            },
+            {
+              "text": "always for sums"
+            }
+          ],
+          "reason": "Then you need several base cases too."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-22",
+      "topic": "Probability",
+      "name": "Basics and sample spaces",
+      "description": "Complement, union, valid S",
+      "steps": [
+        {
+          "type": "show",
+          "title": "The basics",
+          "lines": [
+            "Pr(E) = favourable / total",
+            "Pr(Eᶜ) = 1 − Pr(E)",
+            "Pr(E ∪ F) = Pr(E) + Pr(F) − Pr(E ∩ F)",
+            "deck: 52 cards, 4 suits × 13, 12 face cards"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Union: add, then subtract the overlap once"
+        },
+        {
+          "type": "ask",
+          "question": "Pr(E) = 0.3, Pr(F) = 0.5, independent. Pr(E ∪ F) =",
+          "options": [
+            {
+              "text": "0.3 + 0.5 − 0.15 = 0.65",
+              "correct": true
+            },
+            {
+              "text": "0.8"
+            },
+            {
+              "text": "0.15"
+            }
+          ],
+          "reason": "Overlap = 0.3 × 0.5."
+        },
+        {
+          "type": "ask",
+          "question": "Pr(E ∩ F) = 0.1, Pr(E ∩ Fᶜ) = 0.3. Pr(E) =",
+          "options": [
+            {
+              "text": "0.4",
+              "correct": true
+            },
+            {
+              "text": "0.3"
+            },
+            {
+              "text": "0.2"
+            }
+          ],
+          "reason": "E = the part in F + the part outside F."
+        },
+        {
+          "type": "ask",
+          "question": "Coin with Pr(H) = 1/3, Pr(T) = 1/2. Valid?",
+          "options": [
+            {
+              "text": "No: they don't add to 1",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Pr(S) must be 1."
+        },
+        {
+          "type": "ask",
+          "question": "A sample space must be…",
+          "options": [
+            {
+              "text": "complete AND mutually exclusive",
+              "correct": true
+            },
+            {
+              "text": "just complete"
+            }
+          ],
+          "reason": "Every result fits exactly one element."
+        },
+        {
+          "type": "ask",
+          "question": "Two dice: {sum even, dice different}. Sample space?",
+          "options": [
+            {
+              "text": "No: (3, 1) fits both",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Not mutually exclusive."
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-23",
+      "topic": "Probability",
+      "name": "Conditional and independence",
+      "description": "Given → shrink the world",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Given F → F is the new total",
+          "lines": [
+            "Pr(E | F) = Pr(E ∩ F) / Pr(F)",
+            "pick 1 to 10:  E = {1, 4, 7},  F = odd",
+            "E ∩ F = {1, 7}  → 2/10",
+            "Pr(F) = 5/10",
+            "Pr(E | F) = (2/10)/(5/10) = 2/5"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Conditional: overlap ÷ the given"
+        },
+        {
+          "type": "ask",
+          "question": "60% Hindi, 40% English, 20% both. Pr(Hindi | English)",
+          "options": [
+            {
+              "text": "0.2 / 0.4 = 0.5",
+              "correct": true
+            },
+            {
+              "text": "0.2 / 0.6"
+            },
+            {
+              "text": "0.2"
+            }
+          ],
+          "reason": "Given English → divide by 0.4. (Quiz 9)"
+        },
+        {
+          "type": "ask",
+          "question": "A red card is shown. Pr(queen)?",
+          "options": [
+            {
+              "text": "2/26",
+              "correct": true
+            },
+            {
+              "text": "4/52"
+            },
+            {
+              "text": "2/52"
+            }
+          ],
+          "reason": "26 red cards, 2 red queens."
+        },
+        {
+          "type": "ask",
+          "question": "Independent means…",
+          "options": [
+            {
+              "text": "Pr(E ∩ F) = Pr(E) · Pr(F)",
+              "correct": true
+            },
+            {
+              "text": "Pr(E ∩ F) = 0"
+            }
+          ],
+          "reason": "Pr(E ∩ F) = 0 is mutually exclusive, a different idea."
+        },
+        {
+          "type": "ask",
+          "question": "Pr(club) = 13/52, Pr(face) = 12/52, Pr(both) = 3/52. Independent?",
+          "options": [
+            {
+              "text": "Yes: (13/52)(12/52) = 3/52",
+              "correct": true
+            },
+            {
+              "text": "No"
+            }
+          ],
+          "reason": "The product matches."
+        },
+        {
+          "type": "ask",
+          "question": "Independent, Pr(E) = 0.2, Pr(F) = 0.4. Pr(Eᶜ ∩ Fᶜ) =",
+          "options": [
+            {
+              "text": "0.8 × 0.6 = 0.48",
+              "correct": true
+            },
+            {
+              "text": "0.08"
+            },
+            {
+              "text": "0.52"
+            }
+          ],
+          "reason": "Complements of independent events are independent. (Quiz 9)"
+        }
+      ]
+    },
+    {
+      "id": "cs1020b-24",
+      "topic": "Probability",
+      "name": "Trees and Bayes",
+      "description": "Multiply along, add across",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Suppliers",
+          "lines": [
+            "supplier 1: 40%, 5% defective  → 0.4 × 0.05 = 0.020",
+            "supplier 2: 60%, 8% defective  → 0.6 × 0.08 = 0.048",
+            "Pr(defective) = 0.020 + 0.048 = 0.068",
+            "Bayes: Pr(S1 | defective) = 0.020 / 0.068 = 5/17"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Multiply along a branch, add the branches you want. Bayes = your branch ÷ the total"
+        },
+        {
+          "type": "ask",
+          "question": "Tennis: path W then W, 0.5 then 0.6 =",
+          "options": [
+            {
+              "text": "0.3",
+              "correct": true
+            },
+            {
+              "text": "1.1"
+            },
+            {
+              "text": "0.6"
+            }
+          ],
+          "reason": "Multiply along the branch."
+        },
+        {
+          "type": "ask",
+          "question": "Win paths: WW 0.3, WLW 0.06, LWW 0.09. Pr(win) =",
+          "options": [
+            {
+              "text": "0.45",
+              "correct": true
+            },
+            {
+              "text": "0.3"
+            },
+            {
+              "text": "0.06"
+            }
+          ],
+          "reason": "Add the winning branches."
+        },
+        {
+          "type": "ask",
+          "question": "50% UWO (12% bad), 50% UOT (30% bad). Pr(bad) =",
+          "options": [
+            {
+              "text": "0.5(0.12) + 0.5(0.3) = 0.21",
+              "correct": true
+            },
+            {
+              "text": "0.42"
+            },
+            {
+              "text": "0.18"
+            }
+          ],
+          "reason": "Add both \"bad\" branches."
+        },
+        {
+          "type": "ask",
+          "question": "Pr(supplier 2 | defective) =",
+          "options": [
+            {
+              "text": "0.048 / 0.068 = 12/17",
+              "correct": true
+            },
+            {
+              "text": "0.048"
+            },
+            {
+              "text": "0.6"
+            }
+          ],
+          "reason": "Its branch ÷ the total."
+        },
+        {
+          "type": "ask",
+          "question": "30% own a car, 20% of those have a ticket. Pr(car ∩ ticket) =",
+          "options": [
+            {
+              "text": "0.3 × 0.2 = 0.06",
+              "correct": true
+            },
+            {
+              "text": "0.5"
+            },
+            {
+              "text": "0.2"
+            }
+          ],
+          "reason": "\"Of those\" = conditional → multiply."
+        }
+      ]
+    }
+  ]
+}
