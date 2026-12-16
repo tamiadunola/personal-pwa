@@ -1,1 +1,189 @@
-# personal-pwa
+# Study
+
+A small personal lesson app, one idea at a time. It installs to your phone's home screen and works offline.
+
+Every level has the same flow:
+
+1. **Watch**: a worked example, one line at a time.
+2. **Remember**: one "see this, do this" cue card.
+3. **Your turn**: a new problem in small multiple-choice steps, with instant feedback.
+
+Live app: https://tamiadunola.github.io/personal-pwa/
+
+---
+
+## Adding a new course
+
+1. Make a new file in the `courses` folder, for example `courses/math-1600.json`, in the format below.
+2. Add its file name to the list in `courses/index.json`:
+
+   ```json
+   {
+     "courses": [
+       "cs1020b.json",
+       "math-1600.json"
+     ]
+   }
+   ```
+
+3. Commit and push. GitHub Pages updates in a minute or two. Open the app while online once and the new course is saved for offline use.
+
+You never need to touch `app.js`, `index.html` or `sw.js` to add a course.
+
+### Updating a course without losing progress
+
+Progress is saved on your phone per course, by **level `id`**. So:
+
+- Never change an existing level's `id`, and never change the course's `id`.
+- Add new levels at the **end** of the `levels` list.
+- You can fix typos, reword steps, or change topics freely.
+
+---
+
+## Course file format
+
+```json
+{
+  "id": "math-1600",
+  "title": "MATH 1600",
+  "description": "Linear algebra.",
+  "levels": [
+    {
+      "id": "m1600-01",
+      "topic": "Vectors",
+      "name": "Adding vectors",
+      "description": "Add two vectors one entry at a time.",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Add [1, 2] + [3, 5]",
+          "lines": [
+            "[1, 2] + [3, 5]",
+            "first:  1 + 3 = 4",
+            "second: 2 + 5 = 7",
+            "= [4, 7]"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "See two vectors added? Add the matching entries."
+        },
+        {
+          "type": "ask",
+          "lines": ["[2, 0] + [1, 4]"],
+          "question": "What is the first entry?",
+          "options": [
+            { "text": "3", "correct": true },
+            { "text": "2" },
+            { "text": "6" }
+          ],
+          "reason": "Add the first entries: 2 + 1 = 3."
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Fields
+
+**Course**
+
+| Field | What it is |
+|---|---|
+| `id` | Short unique id for the course. Never change it once you've started. |
+| `title` | Name shown on the home screen. |
+| `description` | Optional one line. |
+| `levels` | List of levels, in order. |
+
+**Level**
+
+| Field | What it is |
+|---|---|
+| `id` | Unique id within the course, e.g. `m1600-01`. Never change it. |
+| `topic` | Topic group name. Levels with the same topic are listed together. |
+| `name` | Short level name. |
+| `description` | One line about what the level teaches. |
+| `steps` | List of steps (below). |
+
+**Steps** (there are three kinds)
+
+| `type` | Fields | Shows as |
+|---|---|---|
+| `show` | `title`, `lines` (list of strings) | **Watch.** A worked example in a grey monospace box, one line per tap. |
+| `cue` | `text` (one sentence) | **Remember.** The pink "see this, do this" card. |
+| `ask` | `question`, `options`, `reason`, optional `lines` | **Your turn.** Multiple choice. `options` is 2 to 4 items like `{ "text": "...", "correct": true }`; exactly one is correct. The app shuffles them. `reason` is shown after the right answer. Optional `lines` shows the problem in a grey box above the question. |
+
+### Text tips
+
+- Wrap code or math in backticks to show it in monospace inside a question, option or reason: `` "`x = 3`" ``.
+- In `lines`, each string is its own line. Spaces are kept, so you can line things up.
+- Keep text short. One idea per step.
+
+### Checking a file
+
+If a course doesn't show up, the JSON probably has a typo (often a missing or extra comma). Paste it into https://jsonlint.com to find the line.
+
+---
+
+## Prompt for generating a course with another AI chat
+
+Copy this into a new chat, fill in the top two lines, and attach your notes or slides:
+
+```text
+Course: <COURSE CODE AND NAME>
+Topics to cover: <LIST, OR "based on the attached notes">
+
+Make a course file for my study app as one JSON code block, in exactly this format:
+
+{
+  "id": "<short-lowercase-id>",
+  "title": "<Course title>",
+  "description": "<one line>",
+  "levels": [
+    {
+      "id": "<course-id>-01",
+      "topic": "<topic group>",
+      "name": "<short name>",
+      "description": "<one line>",
+      "steps": [
+        { "type": "show", "title": "<worked example title>", "lines": ["<line 1>", "<line 2>", "..."] },
+        { "type": "cue", "text": "<one-sentence 'see this, do this' rule>" },
+        { "type": "ask", "lines": ["<the new problem>"], "question": "<small step question>",
+          "options": [ { "text": "<right>", "correct": true }, { "text": "<wrong>" }, { "text": "<wrong>" } ],
+          "reason": "<one short sentence why>" }
+      ]
+    }
+  ]
+}
+
+Rules:
+- Every level is: one "show" step, then one "cue" step, then 3 to 6 "ask" steps.
+- The "show" step is a fully worked example, one small move per line. Draw out every step. No skipped algebra.
+- The "cue" is one sentence: "See X? Do Y."
+- The "ask" steps walk through a NEW problem of the same kind, one small decision per step.
+- Each "ask" has 2 to 4 options, exactly one with "correct": true. Wrong options should be common mistakes.
+- "reason" is one short sentence.
+- Short text everywhere. One idea per level. Worked example before any rule.
+- Level ids are "<course-id>-01", "<course-id>-02", ... and must be unique.
+- Put code or math inside questions/options/reasons in `backticks`.
+- Output valid JSON only, no comments.
+```
+
+---
+
+## How it works (for future you)
+
+| File | Purpose |
+|---|---|
+| `index.html` | The single page. |
+| `app.js` | Screens, routing, progress saving. |
+| `styles.css` | Look and feel, light and dark mode. |
+| `sw.js` | Service worker: caches everything so the app works offline. |
+| `manifest.webmanifest` | Tells the phone the app's name, icon and colours so it can be installed. |
+| `courses/` | Course content. |
+| `fonts/`, `icons/` | Self-hosted Outfit and Inter fonts (so they work offline), and app icons. |
+
+Progress is stored in the browser's `localStorage` under `study.progress.v1.<course id>`. Deleting the app from your home screen (or clearing Safari/Chrome website data) clears it.
+
+To run locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
