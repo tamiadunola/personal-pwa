@@ -58,6 +58,18 @@
     return a;
   }
 
+  /* ---------- Course covers and app icon (Appearance) ---------- */
+  const COVERS_KEY = "study.covers.v1";
+  const ICON_KEY = "study.icon";
+  function getCovers() {
+    try { return JSON.parse(localStorage.getItem(COVERS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function setCover(id, patch) {
+    const all = getCovers();
+    all[id] = { ...(all[id] || {}), ...patch };
+    localStorage.setItem(COVERS_KEY, JSON.stringify(all));
+  }
+
   /* ---------- Theme ---------- */
 
   function applyTheme() {
@@ -68,6 +80,10 @@
     const a = localStorage.getItem(ACCENT_KEY) || "pink";
     if (a === "pink") root.removeAttribute("data-accent");
     else root.setAttribute("data-accent", a);
+    // Home-screen icon used when you next "Add to Home Screen" (iPhone reads this link then).
+    const ic = localStorage.getItem(ICON_KEY) || "photo";
+    const link = document.querySelector('link[rel="apple-touch-icon"]');
+    if (link) link.href = ic === "minimal" ? `icons/minimal-${a}.png` : "icons/apple-touch-icon.png";
   }
 
   /* ---------- Progress (localStorage) ---------- */
@@ -140,6 +156,8 @@
   function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
     if (parts[0] === "settings") return { settings: true };
+    if (parts[0] === "review") return { review: true };
+    if (parts[0] === "make") return { make: true };
     if (parts[0] === "c" && parts[1]) return { course: parts[1], level: parts[2] || null };
     return {};
   }
@@ -147,13 +165,32 @@
   const courseHash = (cid) => "#/c/" + encodeURIComponent(cid);
   const levelHash = (cid, lid) => courseHash(cid) + "/" + encodeURIComponent(lid);
 
+  // Gentle slide-in when the screen (or step) changes, not on every tap.
+  let lastScreen = "";
   function render() {
+    stepRef = null;
+    renderRoute();
+    const key = location.hash + "|" + (levelState ? levelState.i + (levelState.finished ? "done" : "") : "") + "|" + (reviewState ? reviewState.idx : "");
+    app.classList.remove("enter");
+    if (key !== lastScreen) {
+      lastScreen = key;
+      void app.offsetWidth;
+      app.classList.add("enter");
+    }
+  }
+
+  function renderRoute() {
     const r = route();
     if (r.settings) return renderSettings();
+    if (r.review) return renderReview();
+    reviewState = null;
+    if (r.make) return renderMake();
     if (!r.course) return renderHome();
     const course = findCourse(r.course);
     if (!course) return renderHome();
     if (!r.level) return renderCourse(course);
+    if (r.level === "_remember") return renderRemember(course);
+    if (r.level === "_notes") return renderNotes(course);
     const level = course.levels.find((l) => l.id === r.level);
     if (!level) return renderCourse(course);
     return renderLevel(course, level);
@@ -199,13 +236,29 @@
     saveActivity(a);
   }
 
+  // Streak, with one automatic "freeze" per week (Mon-Sun): a single missed
+  // day is covered as long as you studied the day before it.
   function streakInfo(a) {
     const studied = (d) => (a.days[dayKey(d)] || {}).levels > 0;
     const now = new Date();
     const doneToday = studied(now);
+    const frozen = new Set(), usedWeeks = new Set();
     let d = doneToday ? now : addDays(now, -1), n = 0;
-    while (studied(d)) { n++; d = addDays(d, -1); }
-    return { current: n, doneToday, best: Math.max(a.best || 0, n) };
+    for (let guard = 0; guard < 3660; guard++) {
+      if (studied(d)) { n++; d = addDays(d, -1); continue; }
+      // A missed day: use this week's freeze if the day before it was studied.
+      const wk = dayKey(weekStart(d));
+      if (!usedWeeks.has(wk) && studied(addDays(d, -1))) {
+        usedWeeks.add(wk); frozen.add(dayKey(d)); d = addDays(d, -1); continue;
+      }
+      break;
+    }
+    const thisWeek = dayKey(weekStart(now));
+    return {
+      current: n, doneToday, best: Math.max(a.best || 0, n), frozen,
+      freezeLeft: !usedWeeks.has(thisWeek),
+      yesterdayFrozen: frozen.has(dayKey(addDays(now, -1))),
+    };
   }
 
   function weekStats(a, start) {
@@ -293,6 +346,85 @@
     return null;
   }
 
+  /* ---------- Notes on steps ---------- */
+  const NOTES_KEY = "study.notes.v1";
+  const stepKey = (c, l, i) => c + "|" + l + "|" + i;
+  function getNotes() {
+    try { return JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function setNote(key, text) {
+    const n = getNotes();
+    if (text && text.trim()) n[key] = { text: text.trim(), at: Date.now() };
+    else delete n[key];
+    localStorage.setItem(NOTES_KEY, JSON.stringify(n));
+  }
+  let noteEdit = null; // key of the note being edited, if any
+
+  /* ---------- Review: questions you missed ----------
+   * A question goes on the list when you pick a wrong option or tap "Show me".
+   * It comes off when you get it right on the first try (in review or in the level). */
+  const REVIEW_KEY = "study.review.v1";
+  function getReview() {
+    try { return JSON.parse(localStorage.getItem(REVIEW_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveReview(r) { localStorage.setItem(REVIEW_KEY, JSON.stringify(r)); }
+  let stepRef = null; // { c, l, i } of the question on screen
+  function noteMiss() {
+    if (!stepRef) return;
+    const r = getReview(), k = stepKey(stepRef.c, stepRef.l, stepRef.i);
+    r[k] = { c: stepRef.c, l: stepRef.l, i: stepRef.i, at: (r[k] && r[k].at) || Date.now(), misses: ((r[k] && r[k].misses) || 0) + 1 };
+    saveReview(r);
+  }
+  function clearMiss() {
+    if (!stepRef) return;
+    const r = getReview(), k = stepKey(stepRef.c, stepRef.l, stepRef.i);
+    if (r[k]) { delete r[k]; saveReview(r); }
+  }
+  // Review items that still match real questions (content can change).
+  function reviewItems() {
+    const r = getReview();
+    return Object.values(r)
+      .map((it) => {
+        const c = findCourse(it.c), l = c && c.levels.find((x) => x.id === it.l), st = l && l.steps[it.i];
+        return st && (st.type === "ask" || st.type === "tap") ? { ...it, course: c, level: l, step: st } : null;
+      })
+      .filter(Boolean)
+      .sort((x, y) => x.at - y.at);
+  }
+
+  /* ---------- Haptics ----------
+   * Android: vibrate. iPhone (iOS 18+): toggling a hidden switch gives a light tap. */
+  let hapticEl = null;
+  function haptic() {
+    try {
+      if (navigator.vibrate) { navigator.vibrate(12); return; }
+      if (!hapticEl) {
+        hapticEl = document.createElement("label");
+        hapticEl.className = "haptic";
+        hapticEl.setAttribute("aria-hidden", "true");
+        hapticEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+        document.body.appendChild(hapticEl);
+      }
+      hapticEl.click();
+    } catch (e) { /* no haptics, no problem */ }
+  }
+
+  /* ---------- Milestones ---------- */
+  function totalDone() {
+    return courses.reduce((n, c) => n + doneCount(c, getProgress(c.id)), 0);
+  }
+  function milestoneFor(course, level) {
+    const p = getProgress(course.id);
+    if (course.levels.every((l) => p.done[l.id])) return `You finished all of ${course.title}. Incredible.`;
+    const topic = course.levels.filter((l) => l.topic === level.topic);
+    if (topic.length > 1 && topic.every((l) => p.done[l.id])) return `Every ${level.topic} level, done.`;
+    const a = getActivity(), sk = streakInfo(a);
+    if ((today(a).levels === 1) && [3, 7, 14, 30, 50, 100].includes(sk.current)) return `${sk.current}-day streak. Look at you go.`;
+    const t = totalDone();
+    const totals = { 1: "Your first level. The hardest one is done.", 10: "10 levels done. That's real progress.", 25: "25 levels done. You're building something.", 50: "50 levels. Seriously impressive.", 100: "100 levels. Legendary." };
+    return totals[t] || "";
+  }
+
   /* ---------- Home ---------- */
 
   function renderHome() {
@@ -309,6 +441,15 @@
     const recap = pendingRecap(a);
     const next = courses.length ? continueTarget() : null;
 
+    // Mon-Sun row: filled = studied, ring = covered by the weekly freeze.
+    const ws = weekStart(now);
+    const weekRow = `<div class="week" aria-label="This week">${["M", "T", "W", "T", "F", "S", "S"].map((d, i) => {
+      const day = addDays(ws, i), k = dayKey(day);
+      const studied = (a.days[k] || {}).levels > 0;
+      const cls = ["wd", studied ? "on" : "", streak.frozen.has(k) ? "frz" : "", k === dayKey(now) ? "today" : "", day > now ? "future" : ""].join(" ");
+      return `<span class="${cls}"><i>${studied ? icon.check : ""}</i><b>${d}</b></span>`;
+    }).join("")}</div>`;
+
     // Stats row: label + value, quiet.
     const stats = `
       <div class="stats">
@@ -316,13 +457,16 @@
         <div class="stat"><p class="stat-value">${fmtMins(week.mins)}</p><p class="stat-label">this week</p></div>
         <div class="stat"><p class="stat-value">${week.levels}</p><p class="stat-label">levels this week</p></div>
       </div>
+      ${weekRow}
       <p class="streak-note">${
         streak.doneToday
           ? "Today counts. Nice."
-          : streak.current
-            ? "Finish one level today to keep your streak."
-            : "Finish one level today to start a streak."
-      }${streak.best > 1 ? ` Best: ${streak.best} days.` : ""}</p>`;
+          : streak.yesterdayFrozen
+            ? "Yesterday was covered by your weekly freeze. Finish a level today to keep going."
+            : streak.current
+              ? "Finish one level today to keep your streak."
+              : "Finish one level today to start a streak."
+      }${streak.freezeLeft ? " 1 freeze left this week." : " Freeze used this week."}${streak.best > 1 ? ` Best: ${streak.best} days.` : ""}</p>`;
 
     let recapHtml = "";
     if (recap) {
@@ -350,6 +494,15 @@
       nextHtml = `<p class="all-done">Every level is done. Replay anything below.</p>`;
     }
 
+    const toReview = courses.length ? reviewItems().length : 0;
+    const reviewHtml = toReview
+      ? `<button class="review-card" data-act="review">
+          <span><span class="review-title">Quick review</span>
+          <span class="review-meta">${toReview} question${toReview === 1 ? "" : "s"} to revisit · ${Math.min(toReview, REVIEW_SIZE)} at a time</span></span>
+          <span class="continue-arrow">${icon.arrow}</span>
+        </button>`
+      : "";
+
     let list;
     if (loadError) list = '<p class="empty">Couldn\'t load courses. Check your connection and reopen the app.</p>';
     else if (!courses.length) list = '<p class="empty">No courses yet. Add a file to the courses folder.</p>';
@@ -361,8 +514,11 @@
         .map((c, i) => {
           const p = getProgress(c.id);
           const dots = c.levels.map((l) => `<i class="${p.done[l.id] ? "on" : ""}"></i>`).join("");
-          return `<a class="cover v${[1, 3, 2, 0][i % 4]}" href="${courseHash(c.id)}">
-            <span class="cover-mark" aria-hidden="true">${esc(c.title.trim().charAt(0))}</span>
+          const cv = getCovers()[c.id] || {};
+          const shade = cv.shade != null && cv.shade !== "" ? cv.shade : [1, 3, 2, 0][i % 4];
+          const mark = (cv.mark || c.title.trim().charAt(0)).slice(0, 2);
+          return `<a class="cover v${shade}" href="${courseHash(c.id)}">
+            <span class="cover-mark${mark.length > 1 ? " two" : ""}" aria-hidden="true">${esc(mark)}</span>
             <h2 class="cover-title">${esc(c.title)}</h2>
             <p class="cover-desc">${esc(c.description)}</p>
             <div class="cover-foot">
@@ -383,14 +539,19 @@
       ${stats}
       ${recapHtml}
       ${nextHtml}
+      ${reviewHtml}
       <h3 class="section-label">Your courses</h3>
-      <div class="covers">${list}</div>`;
+      <div class="covers">${list}</div>
+      <div class="home-foot"><button class="text-btn" data-act="make">Make a new course</button></div>`;
 
     app.querySelector('[data-act="settings"]').onclick = () => go("#/settings");
     const c = app.querySelector('[data-act="continue"]');
     if (c) c.onclick = () => go(levelHash(next.course.id, next.level.id));
+    const rv = app.querySelector('[data-act="review"]');
+    if (rv) rv.onclick = () => { reviewState = null; go("#/review"); };
+    app.querySelector('[data-act="make"]').onclick = () => go("#/make");
     const ok = app.querySelector('[data-act="recap-ok"]');
-    if (ok) ok.onclick = () => { localStorage.setItem(RECAP_KEY, recap.key); renderHome(); };
+    if (ok) ok.onclick = () => { localStorage.setItem(RECAP_KEY, recap.key); render(); };
     window.scrollTo(0, 0);
   }
 
@@ -406,6 +567,22 @@
         <span class="swatch-name">${a.name}</span>
       </button>`
     ).join("");
+    const iconChoice = localStorage.getItem(ICON_KEY) || "photo";
+    const covers = getCovers();
+    const coversHtml = courses.filter((c) => !c.id.startsWith("preview-")).reverse().map((c, i) => {
+      const cv = covers[c.id] || {};
+      const cur = cv.shade != null && cv.shade !== "" ? Number(cv.shade) : null;
+      const shades = [0, 1, 2, 3].map((v) =>
+        `<button class="shade v${v}${cur === v ? " on" : ""}" data-cover="${esc(c.id)}" data-shade="${v}" aria-label="Shade ${v + 1}"></button>`).join("");
+      return `<div class="cover-set">
+        <p class="cover-set-name">${esc(c.title)}</p>
+        <div class="cover-set-row">
+          <button class="shade-auto${cur === null ? " on" : ""}" data-cover="${esc(c.id)}" data-shade="">Auto</button>
+          ${shades}
+          <input class="mark-input" data-mark="${esc(c.id)}" maxlength="2" placeholder="${esc(c.title.trim().charAt(0))}" value="${esc(cv.mark || "")}" aria-label="Cover letter for ${esc(c.title)}">
+        </div>
+      </div>`;
+    }).join("");
     const modes = ["auto", "light", "dark"]
       .map((m) => `<button class="seg${m === mode ? " on" : ""}" data-mode="${m}" aria-pressed="${m === mode}">${m[0].toUpperCase() + m.slice(1)}</button>`)
       .join("");
@@ -422,15 +599,32 @@
       <div class="swatches">${swatches}</div>
       <h3 class="setting-label">Mode</h3>
       <div class="segs">${modes}</div>
-      <p class="setting-note">Auto follows your phone's light or dark setting.</p>`;
+      <p class="setting-note">Auto follows your phone's light or dark setting.</p>
+      <h3 class="setting-label">Course covers</h3>
+      ${coversHtml || '<p class="setting-note">No courses yet.</p>'}
+      <h3 class="setting-label">App icon</h3>
+      <div class="icon-picks">
+        <button class="icon-pick${iconChoice === "photo" ? " on" : ""}" data-icon="photo"><img src="icons/apple-touch-icon.png" alt=""><span>Photo</span></button>
+        <button class="icon-pick${iconChoice === "minimal" ? " on" : ""}" data-icon="minimal"><img src="icons/minimal-${accent}.png" alt=""><span>Minimal</span></button>
+      </div>
+      <p class="setting-note">Minimal uses your colour. To apply a new icon on iPhone, delete the app from your home screen, open the site in Safari and add it again. Your progress stays.</p>`;
 
     app.querySelector('[data-act="home"]').onclick = () => go("#/");
     app.querySelector('[data-act="name"]').oninput = (e) => localStorage.setItem(NAME_KEY, e.target.value);
     app.querySelectorAll("[data-accent]").forEach((b) => {
-      b.onclick = () => { localStorage.setItem(ACCENT_KEY, b.dataset.accent); applyTheme(); renderSettings(); };
+      b.onclick = () => { localStorage.setItem(ACCENT_KEY, b.dataset.accent); applyTheme(); render(); };
     });
     app.querySelectorAll("[data-mode]").forEach((b) => {
-      b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.mode); applyTheme(); renderSettings(); };
+      b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.mode); applyTheme(); render(); };
+    });
+    app.querySelectorAll("[data-shade]").forEach((b) => {
+      b.onclick = () => { setCover(b.dataset.cover, { shade: b.dataset.shade === "" ? "" : Number(b.dataset.shade) }); render(); };
+    });
+    app.querySelectorAll("[data-mark]").forEach((inp) => {
+      inp.oninput = () => setCover(inp.dataset.mark, { mark: inp.value.trim() });
+    });
+    app.querySelectorAll("[data-icon]").forEach((b) => {
+      b.onclick = () => { localStorage.setItem(ICON_KEY, b.dataset.icon); applyTheme(); render(); };
     });
   }
 
@@ -440,6 +634,7 @@
     levelState = null;
     const p = getProgress(course.id);
     const cur = currentLevelId(course, p);
+    const noteCount = Object.keys(getNotes()).filter((k) => k.startsWith(course.id + "|")).length;
 
     const chips = course.levels
       .map((l, i) => {
@@ -480,10 +675,16 @@
       <h1 class="course-title">${esc(course.title)}</h1>
       <p class="course-count"><strong>${doneCount(course, p)} of ${course.levels.length}</strong> levels done</p>
       <div class="chips">${chips}</div>
+      <div class="pills">
+        <button class="pill" data-act="remember">Remember cards</button>
+        <button class="pill" data-act="notes">Your notes${noteCount ? ` · ${noteCount}` : ""}</button>
+      </div>
       ${topics}
       <div class="course-foot"><button class="text-btn" data-act="reset">Reset progress</button></div>`;
 
     app.querySelector('[data-act="home"]').onclick = () => go("#/");
+    app.querySelector('[data-act="remember"]').onclick = () => go(courseHash(course.id) + "/_remember");
+    app.querySelector('[data-act="notes"]').onclick = () => go(courseHash(course.id) + "/_notes");
     app.querySelectorAll("[data-level]").forEach((b) => {
       b.onclick = () => go(levelHash(course.id, b.dataset.level));
     });
@@ -494,6 +695,390 @@
       }
     };
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- Make a course: prompt helper + checker ---------- */
+
+  const COURSE_TYPES = [
+    {
+      id: "math", name: "Math & proofs", desc: "Counting, algebra, calculus, logic, proofs",
+      rules: [
+        "Worked examples: every algebra or arithmetic move on its own line. Line up the = signs with spaces. Put the rule used at the end of a line when it helps (e.g. \"distributive\").",
+        "Your-turn steps: one move per step: \"What's the first move?\", \"What's the next line?\", then the final answer.",
+        "Wrong options are real slips: sign errors, off-by-one, the wrong formula, forgetting a case.",
+        "Proofs: separate steps for choosing the method, writing the setup line, each next line, and the conclusion sentence.",
+      ],
+    },
+    {
+      id: "stats", name: "Statistics & data", desc: "Tests, models, R or software output",
+      rules: [
+        "Worked examples can show software output (R, Python) line by line, with columns lined up using spaces.",
+        "Use \"tap\" steps to practise reading output: the learner taps the right number in the output.",
+        "When a question is about checking conditions, you may add \"plot\" to an ask step (values below).",
+        "Interpretation questions use the course's exact wording conventions from the materials.",
+        "Wrong options are the classic traps: SE vs estimate, P-value misreadings, wrong df, paired vs independent.",
+      ],
+      extras: true,
+    },
+    {
+      id: "code", name: "Coding & algorithms", desc: "Programming, data structures, tracing code",
+      rules: [
+        "Worked examples: show the code exactly, one line per line with its indentation, then a trace like \"i | total\" one row per line.",
+        "Your-turn steps: predict the output, the next value of a variable, which line has the bug, or the running time.",
+        "Put code inside questions and options in `backticks`.",
+        "Use the programming language the course uses.",
+        "Wrong options are common bugs: off-by-one, wrong loop bound, = vs ==, forgetting the base case.",
+      ],
+    },
+    {
+      id: "concepts", name: "Concepts & theory", desc: "Definitions, theories, biology, psych, business",
+      rules: [
+        "Worked examples start with a concrete scenario, then label it: \"→ this is X, because ...\".",
+        "Cue cards follow the pattern \"See [clue]? Think [concept].\"",
+        "Your-turn steps: classify a new scenario, pick the example that fits, or tell apart two terms that are easy to mix up.",
+        "Wrong options are the terms students commonly confuse with the right one.",
+      ],
+    },
+    {
+      id: "calc", name: "Formulas & calculations", desc: "Physics, chemistry, economics, finance",
+      rules: [
+        "Worked examples: list what's known (with units), pick the formula, substitute, compute, check the units. Each on its own line.",
+        "Your-turn steps: which formula, what to plug in, one calculation step, the unit, the final answer.",
+        "Wrong options are unit mistakes, a missed conversion, the wrong formula, or a rounding slip.",
+      ],
+    },
+  ];
+
+  function buildPrompt(type, courseName) {
+    const name = courseName.trim() || "<COURSE CODE AND NAME>";
+    const idHint = (courseName.trim() || "course").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 14) || "course";
+    const extras = type.extras ? `
+Extra step types you may use in this course:
+- Tap: { "type": "tap", "question": "Tap the slope.", "output": "            Estimate\\n(Intercept)   [[1.24]]\\nx             [[0.18]]", "answer": "0.18", "reason": "<one short sentence>" }
+  Wrap each tappable value in [[double brackets]]. "answer" must exactly match one of them. Use \\n for new lines.
+- Plot on an ask step: add "plot": "qqgood" | "qqheavy" | "fan" | "curve" | "strip" (good QQ plot, heavy-tailed QQ plot, fan-shaped residuals, curved residuals, stripchart where one group is more spread out).
+` : "";
+    return `Make a course file for my study app from the course materials I'm attaching / pasting below.
+
+Course: ${name}
+Course type: ${type.name}
+
+How I learn: I'm a bottom-up learner. I need a worked example before any rule, every step drawn out, one idea at a time, short text, and instant feedback.
+
+Output ONE JSON code block in exactly this format and nothing else:
+
+{
+  "id": "${idHint}",
+  "title": "${name.replace(/"/g, "'")}",
+  "description": "<one line about the course>",
+  "levels": [
+    {
+      "id": "${idHint}-01",
+      "topic": "<topic group>",
+      "name": "<short level name>",
+      "description": "<one line>",
+      "steps": [
+        { "type": "show", "title": "<worked example title>", "lines": ["<line 1>", "<line 2>"] },
+        { "type": "cue", "text": "<one sentence: See X? Do Y.>" },
+        { "type": "ask", "lines": ["<the new problem, optional>"], "question": "<one small step>",
+          "options": [ { "text": "<right>", "correct": true }, { "text": "<wrong>" }, { "text": "<wrong>" } ],
+          "reason": "<one short sentence why>" }
+      ]
+    }
+  ]
+}
+${extras}
+Rules for every level:
+- Order: one "show" step, then one "cue" step, then 3 to 6 "ask" steps on a NEW problem of the same kind. A level may have a second "show" step before more asks.
+- "ask" steps: 2 to 4 options, exactly one with "correct": true. Wrong options must be believable mistakes.
+- "reason" is one short sentence.
+- Short text everywhere. One idea per level.
+- Level ids are "${idHint}-01", "${idHint}-02", ... and must be unique. Group levels into topics in the order the course teaches them.
+- Valid JSON only: no comments, no trailing commas.
+
+How to teach this type of course:
+${type.rules.map((r) => "- " + r).join("\n")}
+
+Aim for 10 to 25 levels covering everything in the materials. If you run out of space, stop after a whole level, tell me the last level id, and I'll ask you to continue from there.`;
+  }
+
+  // Plain-words problems in a course file.
+  function checkCourse(text) {
+    const errors = [], warnings = [];
+    let c;
+    try {
+      c = JSON.parse(text);
+    } catch (e) {
+      // Browsers word JSON errors differently, so look for the usual mistakes ourselves.
+      const lineAt = (pos) => text.slice(0, pos).split("\n").length;
+      const hints = [];
+      const trailing = /,(\s*[\]}])/.exec(text);
+      if (trailing) hints.push(`There's an extra comma before a closing bracket on line ${lineAt(trailing.index)}.`);
+      const smart = /[“”]/.exec(text);
+      if (smart) hints.push(`Curly quotes “ ” on line ${lineAt(smart.index)} need to be straight quotes ".`);
+      const pos = /position (\d+)/.exec(e.message) || /column (\d+)/.exec(e.message);
+      const lineMsg = /line (\d+)/.exec(e.message);
+      const where = lineMsg ? ` near line ${lineMsg[1]}` : pos && !/column/.test(pos[0]) ? ` near line ${lineAt(Number(pos[1]))}` : "";
+      const base = `This isn't valid JSON${where}. Usually a missing or extra comma, quote or bracket.`;
+      return { errors: hints.length ? hints.concat([base]) : [base], warnings };
+    }
+    if (!c || typeof c !== "object" || Array.isArray(c)) return { errors: ["The file should start with { and be one course object."], warnings };
+    if (!c.id) errors.push('Missing "id" for the course.');
+    else if (!/^[a-z0-9-]+$/.test(c.id)) warnings.push(`The course id "${c.id}" should be lowercase letters, numbers and dashes only.`);
+    if (c.id && findCourse(String(c.id)) ) warnings.push(`You already have a course with id "${c.id}". Give the new one a different id, unless it's meant to replace that course.`);
+    if (!c.title) errors.push('Missing "title" for the course.');
+    if (!Array.isArray(c.levels) || !c.levels.length) { errors.push('"levels" should be a list with at least one level.'); return { errors, warnings }; }
+    const ids = new Set();
+    const plots = ["qqgood", "qqheavy", "fan", "curve", "strip"];
+    let steps = 0;
+    c.levels.forEach((l, li) => {
+      const where = `Level ${li + 1}${l && l.name ? ` (${l.name})` : ""}`;
+      if (!l || typeof l !== "object") { errors.push(`${where} isn't an object.`); return; }
+      if (!l.id) errors.push(`${where}: missing "id".`);
+      else if (ids.has(l.id)) errors.push(`${where}: the id "${l.id}" is used twice.`);
+      else ids.add(l.id);
+      if (!l.name) errors.push(`${where}: missing "name".`);
+      if (!l.topic) warnings.push(`${where}: no "topic", so it'll be grouped under "Levels".`);
+      if (!Array.isArray(l.steps) || !l.steps.length) { errors.push(`${where}: no steps.`); return; }
+      if (!l.steps.some((st) => st && st.type === "show")) warnings.push(`${where}: no worked example ("show" step).`);
+      l.steps.forEach((st, si) => {
+        steps++;
+        const w = `${where}, step ${si + 1}`;
+        if (!st || !st.type) { errors.push(`${w}: missing "type".`); return; }
+        if (st.type === "show") {
+          if (!Array.isArray(st.lines) || !st.lines.length) errors.push(`${w}: a "show" step needs "lines" (a list of text lines).`);
+        } else if (st.type === "cue") {
+          if (!st.text) errors.push(`${w}: a "cue" step needs "text".`);
+        } else if (st.type === "ask") {
+          if (!st.question) errors.push(`${w}: missing "question".`);
+          const o = st.options;
+          if (!Array.isArray(o) || o.length < 2 || o.length > 4) errors.push(`${w}: needs 2 to 4 options.`);
+          else {
+            const right = o.filter((x) => x && x.correct === true).length;
+            if (right === 0) errors.push(`${w}: no option is marked "correct": true.`);
+            if (right > 1) errors.push(`${w}: more than one option is marked correct.`);
+            if (o.some((x) => !x || !x.text)) errors.push(`${w}: an option is missing its "text".`);
+          }
+          if (!st.reason) warnings.push(`${w}: no "reason" shown after the answer.`);
+          if (st.plot && !plots.includes(st.plot)) errors.push(`${w}: "plot" must be one of ${plots.join(", ")}.`);
+        } else if (st.type === "tap") {
+          const toks = [...String(st.output || "").matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]);
+          if (!st.question) errors.push(`${w}: missing "question".`);
+          if (!toks.length) errors.push(`${w}: "output" needs values wrapped in [[double brackets]].`);
+          else if (!toks.includes(st.answer)) errors.push(`${w}: "answer" doesn't match any [[bracketed]] value.`);
+        } else if (st.type === "sim") {
+          if (typeof st.observed !== "number" || typeof st.sd !== "number") errors.push(`${w}: a "sim" step needs numbers for "observed" and "sd".`);
+        } else errors.push(`${w}: unknown type "${st.type}". Use show, cue or ask.`);
+      });
+    });
+    return { errors, warnings, course: c, summary: `${c.levels.length} levels, ${steps} steps` };
+  }
+
+  let makeState = { type: "math", name: "", copied: false, checkText: "", result: null };
+
+  function renderMake() {
+    levelState = null;
+    const ms = makeState;
+    const type = COURSE_TYPES.find((t) => t.id === ms.type) || COURSE_TYPES[0];
+    const prompt = buildPrompt(type, ms.name);
+    const r = ms.result;
+    let resultHtml = "";
+    if (r) {
+      if (!r.errors.length)
+        resultHtml = `<div class="check ok"><p class="fb-label">Looks good</p><p>${esc(r.summary)}.${r.warnings.length ? " A few small things:" : ""}</p>
+          ${r.warnings.length ? `<ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+          <button class="btn secondary" data-act="preview">Preview it</button></div>`;
+      else
+        resultHtml = `<div class="check bad"><p class="fb-label">${r.errors.length} thing${r.errors.length === 1 ? "" : "s"} to fix</p>
+          <ul>${r.errors.slice(0, 12).map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+          ${r.errors.length > 12 ? `<p>…and ${r.errors.length - 12} more.</p>` : ""}
+          ${r.warnings.length ? `<p class="check-sub">Also:</p><ul>${r.warnings.slice(0, 6).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+          <p class="check-sub">Tip: paste these problems back into the AI chat and ask it to fix them.</p></div>`;
+    }
+
+    app.innerHTML = `
+      <div class="topbar"><button class="icon-btn" data-act="home" aria-label="Home">${icon.back}</button></div>
+      <h1 class="course-title">Make a course</h1>
+      <p class="course-count">Pick the kind of course, copy the prompt, and paste it into any AI chat with your notes, slides or past tests.</p>
+
+      <h3 class="setting-label">1 · Kind of course</h3>
+      <div class="types">${COURSE_TYPES.map((t) => `<button class="type${t.id === type.id ? " on" : ""}" data-type="${t.id}">
+        <span class="type-name">${esc(t.name)}</span><span class="type-desc">${esc(t.desc)}</span></button>`).join("")}</div>
+
+      <h3 class="setting-label">2 · Course name</h3>
+      <input class="name-input" data-act="cname" type="text" placeholder="e.g. MATH 1600 Linear Algebra" value="${esc(ms.name)}">
+
+      <h3 class="setting-label">3 · Copy the prompt</h3>
+      <button class="btn primary wide" data-act="copy">${ms.copied ? "Copied" : "Copy prompt"}</button>
+      <details class="mini"><summary>See the prompt</summary><pre class="prompt">${esc(prompt)}</pre></details>
+      <p class="setting-note">Paste it into a new AI chat, attach or paste your course materials under it, and send. You'll get back a course file.</p>
+
+      <h3 class="setting-label">4 · Check the file</h3>
+      <textarea class="check-input" data-act="ctext" rows="6" placeholder="Paste the course file the AI gave you">${esc(ms.checkText)}</textarea>
+      <button class="btn secondary wide" data-act="check">Check it</button>
+      ${resultHtml}
+      <p class="setting-note">When it looks good, send the file to Claude to add it, or add it to the courses folder on GitHub (see the README).</p>`;
+
+    app.querySelector('[data-act="home"]').onclick = () => go("#/");
+    app.querySelectorAll("[data-type]").forEach((b) => { b.onclick = () => { ms.type = b.dataset.type; ms.copied = false; render(); }; });
+    app.querySelector('[data-act="cname"]').oninput = (e) => { ms.name = e.target.value; ms.copied = false; };
+    app.querySelector('[data-act="ctext"]').oninput = (e) => { ms.checkText = e.target.value; };
+    app.querySelector('[data-act="copy"]').onclick = async () => {
+      const text = buildPrompt(type, ms.name);
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (e2) { /* ignore */ }
+        t.remove();
+      }
+      ms.copied = true; haptic(); render();
+    };
+    app.querySelector('[data-act="check"]').onclick = () => {
+      const t = ms.checkText.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+      ms.result = t ? checkCourse(t) : { errors: ["Paste a course file first."], warnings: [] };
+      render();
+    };
+    const pv = app.querySelector('[data-act="preview"]');
+    if (pv) pv.onclick = () => {
+      const c = normaliseCourse(ms.result.course, "preview.json");
+      c.id = "preview-" + c.id;
+      c.title = "Preview: " + c.title;
+      courses = courses.filter((x) => x.id !== c.id).concat(c);
+      go(courseHash(c.id));
+    };
+  }
+
+  /* ---------- Remember cards (all cue cards of a course) ---------- */
+
+  function renderRemember(course) {
+    levelState = null;
+    const groups = [];
+    course.levels.forEach((l) => {
+      const cues = l.steps.filter((st) => st.type === "cue");
+      if (!cues.length) return;
+      let g = groups.find((x) => x.topic === l.topic);
+      if (!g) groups.push((g = { topic: l.topic, items: [] }));
+      cues.forEach((c) => g.items.push({ l, text: c.text }));
+    });
+    app.innerHTML = `
+      <div class="topbar"><button class="icon-btn" data-act="back" aria-label="Back to course">${icon.back}</button></div>
+      <h1 class="course-title">Remember cards</h1>
+      <p class="course-count">${esc(course.title)} · every "see this, do this" rule</p>
+      ${groups.map((g) => `<section class="topic"><h3>${esc(g.topic)}</h3>
+        ${g.items.map((it) => `<button class="cue cue-card" data-level="${esc(it.l.id)}">
+          <span class="cue-label">${esc(it.l.name)}</span><p>${fmt(it.text)}</p></button>`).join("")}
+      </section>`).join("") || '<p class="empty">No remember cards in this course yet.</p>'}`;
+    app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
+    app.querySelectorAll("[data-level]").forEach((b) => { b.onclick = () => go(levelHash(course.id, b.dataset.level)); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Your notes (per course) ---------- */
+
+  function renderNotes(course) {
+    levelState = null;
+    const notes = getNotes();
+    const items = [];
+    course.levels.forEach((l) => l.steps.forEach((st, i) => {
+      const n = notes[stepKey(course.id, l.id, i)];
+      if (n) items.push({ l, i, st, n });
+    }));
+    app.innerHTML = `
+      <div class="topbar"><button class="icon-btn" data-act="back" aria-label="Back to course">${icon.back}</button></div>
+      <h1 class="course-title">Your notes</h1>
+      <p class="course-count">${esc(course.title)}</p>
+      ${items.length ? items.map((it, k) => `<button class="note note-item" data-k="${k}">
+          <span class="note-label">${esc(it.l.name)} · step ${it.i + 1}</span>
+          <span class="note-from">${fmt(it.st.question || it.st.title || it.st.text || "")}</span>
+          <span class="note-text">${esc(it.n.text)}</span>
+        </button>`).join("")
+        : '<p class="empty">No notes yet. Tap "+ Note" on any step to add one.</p>'}`;
+    app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
+    app.querySelectorAll("[data-k]").forEach((b) => {
+      const it = items[Number(b.dataset.k)];
+      b.onclick = () => goLevelAt(course, it.l, it.i);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Quick review ---------- */
+
+  let reviewState = null;
+  const REVIEW_SIZE = 5;
+
+  // The steps just before a question, so follow-up questions make sense on their own.
+  function earlierSteps(level, i) {
+    let start = i - 1;
+    while (start >= 0 && level.steps[start].type !== "show") start--;
+    const out = [];
+    for (let j = Math.max(start, 0); j < i; j++) {
+      const st = level.steps[j];
+      if (st.type === "show" && j === start) out.push(`<li><strong>${fmt(st.title || "Worked example")}</strong></li>`);
+      else if (st.type === "ask") {
+        const right = (st.options || []).find((o) => o.correct);
+        out.push(`<li>${fmt(st.question)} <span class="earlier-ans">→ ${fmt(right ? right.text : "")}</span></li>`);
+      } else if (st.type === "tap") out.push(`<li>${fmt(st.question)} <span class="earlier-ans">→ ${esc(st.answer)}</span></li>`);
+    }
+    return out;
+  }
+
+  function renderReview() {
+    levelState = null;
+    if (!reviewState) {
+      const items = reviewItems().slice(0, REVIEW_SIZE);
+      if (!items.length) { go("#/"); return; }
+      reviewState = { items, idx: 0, step: null, cleared: 0 };
+    }
+    const rs = reviewState;
+    if (rs.idx >= rs.items.length) {
+      const left = reviewItems().length;
+      app.innerHTML = `
+        <div class="topbar"><button class="icon-btn" data-act="home" aria-label="Home">${icon.back}</button>
+          <div class="progress"><div style="width:100%"></div></div></div>
+        <div class="done-screen">
+          <div class="done-mark">${icon.check}</div>
+          <h1>Review done</h1>
+          <p>${rs.cleared} cleared${left ? ` · ${left} still to revisit` : ""}</p>
+          ${!left ? `<p class="milestone">Your review list is empty. Nice work.</p>` : ""}
+        </div>
+        <div class="actions">
+          ${left ? `<button class="btn primary" data-act="again">Review ${Math.min(left, REVIEW_SIZE)} more</button>` : ""}
+          <button class="btn ${left ? "ghost" : "primary"}" data-act="home2">Back home</button>
+        </div>`;
+      app.querySelector('[data-act="home"]').onclick = () => { reviewState = null; go("#/"); };
+      app.querySelector('[data-act="home2"]').onclick = () => { reviewState = null; go("#/"); };
+      const again = app.querySelector('[data-act="again"]');
+      if (again) again.onclick = () => { reviewState = null; render(); };
+      return;
+    }
+    const it = rs.items[rs.idx];
+    if (!rs.step) rs.step = initStep(it.step);
+    stepRef = { c: it.c, l: it.l, i: it.i };
+    const cue = it.level.steps.find((st) => st.type === "cue");
+    const earlier = earlierSteps(it.level, it.i);
+    const pct = Math.round((rs.idx / rs.items.length) * 100);
+    const body = it.step.type === "tap" ? tapBody(it.step, rs.step) : askBody(it.step, rs.step);
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" data-act="home" aria-label="Home">${icon.back}</button>
+        <div class="progress"><div style="width:${pct}%"></div></div>
+        <button class="text-btn" data-act="skip">Skip</button>
+      </div>
+      <p class="phase">Review</p>
+      <p class="review-from">${esc(it.level.name)} · ${esc(it.course.title)}</p>
+      ${cue ? `<details class="mini"><summary>Remember</summary><p>${fmt(cue.text)}</p></details>` : ""}
+      ${earlier.length ? `<details class="mini"><summary>Earlier steps in this problem</summary><ul>${earlier.join("")}</ul></details>` : ""}
+      <div class="stage">${body}</div>`;
+    const next = () => {
+      if (rs.step.solved && !rs.step.wrong.length) rs.cleared++;
+      rs.idx++; rs.step = null; render(); window.scrollTo(0, 0);
+    };
+    app.querySelector('[data-act="home"]').onclick = () => { reviewState = null; go("#/"); };
+    app.querySelector('[data-act="skip"]').onclick = () => { rs.idx++; rs.step = null; render(); };
+    bindStep(it.course, it.level, it.step, rs.step);
+    const c = app.querySelector('[data-act="continue"]');
+    if (c) c.onclick = next;
   }
 
   /* ---------- Level ---------- */
@@ -513,6 +1098,7 @@
 
     const step = level.steps[st.i];
     if (!st.step) st.step = initStep(step);
+    stepRef = { c: course.id, l: level.id, i: st.i };
 
     const pct = Math.round((st.i / level.steps.length) * 100);
     const top = `
@@ -532,14 +1118,40 @@
 
     // Previous step: lets you look back at earlier parts of a problem.
     // Each step keeps its state, so answered questions still show their answer.
-    const prev = st.i > 0 ? `<button class="btn ghost prev-step" data-act="prev">← Previous step</button>` : "";
-    app.innerHTML = top + `<div class="stage">${body}${prev}</div>`;
+    const prev = st.i > 0 ? `<button class="btn ghost" data-act="prev">← Previous step</button>` : "";
+    const nk = stepKey(course.id, level.id, st.i);
+    const note = getNotes()[nk];
+    let noteHtml = "";
+    if (noteEdit === nk)
+      noteHtml = `<div class="note editing">
+          <p class="note-label">Your note</p>
+          <textarea class="note-input" data-act="note-text" rows="3" placeholder="A reminder for future you">${esc(note ? note.text : "")}</textarea>
+          <div class="row"><button class="btn ghost" data-act="note-cancel">Cancel</button><button class="btn secondary" data-act="note-save">Save note</button></div>
+        </div>`;
+    else if (note)
+      noteHtml = `<button class="note" data-act="note-edit"><span class="note-label">Your note</span><span class="note-text">${esc(note.text)}</span></button>`;
+    const noteBtn = noteEdit === nk || note ? "" : `<button class="btn ghost" data-act="note-edit">+ Note</button>`;
+    const foot = prev || noteBtn ? `<div class="step-foot">${prev || "<span></span>"}${noteBtn}</div>` : "";
+    app.innerHTML = top + `<div class="stage">${body}${noteHtml}${foot}</div>`;
 
     app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
     app.querySelector('[data-act="skip"]').onclick = () => nextStep(course, level);
     const pb = app.querySelector('[data-act="prev"]');
-    if (pb) pb.onclick = () => prevStep();
+    if (pb) pb.onclick = () => { noteEdit = null; prevStep(); };
+    app.querySelectorAll('[data-act="note-edit"]').forEach((b) => { b.onclick = () => { noteEdit = nk; render(); const t = app.querySelector(".note-input"); if (t) t.focus(); }; });
+    const ns = app.querySelector('[data-act="note-save"]');
+    if (ns) ns.onclick = () => { setNote(nk, app.querySelector(".note-input").value); noteEdit = null; render(); };
+    const nc = app.querySelector('[data-act="note-cancel"]');
+    if (nc) nc.onclick = () => { noteEdit = null; render(); };
     bindStep(course, level, step, st.step);
+  }
+
+  // Open a level at a given step (used by notes).
+  function goLevelAt(course, level, i) {
+    levelState = { courseId: course.id, levelId: level.id, i, step: null, states: [], finished: false };
+    noteEdit = null;
+    go(levelHash(course.id, level.id));
+    render();
   }
 
   function initStep(step) {
@@ -556,6 +1168,7 @@
   }
 
   function nextStep(course, level) {
+    noteEdit = null;
     const st = levelState;
     st.states[st.i] = st.step;
     st.i += 1;
@@ -768,12 +1381,12 @@
         b.onclick = () => {
           const t = b.dataset.tok;
           if (s.solved || s.revealed) return;
-          if (t === step.answer) s.solved = true;
-          else if (!s.wrong.includes(t)) s.wrong.push(t);
+          if (t === step.answer) { s.solved = true; haptic(); if (!s.wrong.length) clearMiss(); }
+          else if (!s.wrong.includes(t)) { s.wrong.push(t); noteMiss(); }
           render();
         };
       });
-      on("showme", () => { s.revealed = true; render(); });
+      on("showme", () => { s.revealed = true; noteMiss(); render(); });
     }
     if (step.type === "sim") {
       on("shuffle", () => {
@@ -788,12 +1401,12 @@
           const idx = Number(b.dataset.opt);
           const opt = s.order.find((o) => o.idx === idx);
           if (!opt || s.solved || s.revealed) return;
-          if (opt.correct) s.solved = true;
-          else if (!s.wrong.includes(idx)) s.wrong.push(idx);
+          if (opt.correct) { s.solved = true; haptic(); if (!s.wrong.length) clearMiss(); }
+          else if (!s.wrong.includes(idx)) { s.wrong.push(idx); noteMiss(); }
           render();
         };
       });
-      on("showme", () => { s.revealed = true; render(); });
+      on("showme", () => { s.revealed = true; noteMiss(); render(); });
     }
   }
 
@@ -804,11 +1417,13 @@
       st.finished = true;
       p.done[level.id] = Date.now();
       recordLevelDone();
+      haptic();
       const idx = course.levels.findIndex((l) => l.id === level.id);
       const after = course.levels.slice(idx + 1).find((l) => !p.done[l.id]);
       const any = course.levels.find((l) => !p.done[l.id]);
       p.current = (after || any || {}).id || null;
       saveProgress(course.id, p);
+      st.milestone = milestoneFor(course, level);
     }
     const idx = course.levels.findIndex((l) => l.id === level.id);
     const next = course.levels[idx + 1];
@@ -822,6 +1437,7 @@
         <div class="done-mark">${icon.check}</div>
         <h1>Level done</h1>
         <p>${doneCount(course, p)} of ${course.levels.length} levels done</p>
+        ${st.milestone ? `<p class="milestone">${esc(st.milestone)}</p>` : ""}
       </div>
       <div class="actions">
         ${next ? `<button class="btn primary" data-act="next">Next level</button>` : ""}

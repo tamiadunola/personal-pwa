@@ -136,7 +136,11 @@ If a course doesn't show up, the JSON probably has a typo (often a missing or ex
 
 ---
 
-## Prompt for generating a course with another AI chat
+## Easiest way: the in-app helper
+
+On the home screen, tap **Make a new course**. Pick the kind of course (math & proofs, statistics & data, coding, concepts & theory, or formulas & calculations), type the course name and tap **Copy prompt**. Paste it into any AI chat with your notes, slides or past tests. Then paste the file it gives you back into **Check the file**: it tells you in plain words if anything needs fixing, and **Preview it** lets you try the course before adding it.
+
+## Prompt for generating a course with another AI chat (manual version)
 
 Copy this into a new chat, fill in the top two lines, and attach your notes or slides:
 
@@ -190,6 +194,15 @@ All of this is saved on your phone only.
 - **Time:** counts while the app is open, on screen, and you've tapped in the last 2 minutes. Background time and idle time don't count.
 - **Weekly recap:** weeks run Monday to Sunday. On Sunday the home screen shows "Your week". If you didn't open the app on Sunday, "Last week" waits for you until you tap Thanks.
 - **Your name** for the greeting is set on the Appearance screen (gear icon).
+
+## Other features
+
+- **Streak freeze:** one missed day per week (Monday to Sunday) is covered automatically, as long as you studied the day before it. The week row on the home screen shows it as a dashed circle.
+- **Quick review:** questions you got wrong or tapped "Show me" on are saved. The home screen offers them back 5 at a time, with the level's Remember card and the earlier steps of the problem. Getting one right on the first try clears it.
+- **Notes:** tap "+ Note" on any step. All notes for a course are under "Your notes" on the course page, and tapping one jumps back to that step.
+- **Remember cards:** every "see this, do this" rule for a course, on one page.
+- **Milestones:** a small message on the Level done screen for firsts, finished topics, finished courses, streaks and level counts.
+- **Appearance:** colour, light/dark, your name, each course's cover shade and letter, and the app icon (photo or minimal).
 
 ## How it works (for future you)
 
