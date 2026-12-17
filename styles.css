@@ -429,3 +429,6 @@ code {
 .sim i.ext { background: var(--accent); opacity: 1; }
 .sim b { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--text); }
 .sim-count { font-weight: 600; margin-top: 12px; }
+
+/* "← Previous step" sits under the main buttons, quiet */
+.prev-step { align-self: center; margin-top: 4px; }

@@ -245,7 +245,7 @@
 
   function renderLevel(course, level) {
     if (!levelState || levelState.courseId !== course.id || levelState.levelId !== level.id) {
-      levelState = { courseId: course.id, levelId: level.id, i: 0, step: null, finished: false };
+      levelState = { courseId: course.id, levelId: level.id, i: 0, step: null, states: [], finished: false };
       const p = getProgress(course.id);
       p.current = level.id;
       saveProgress(course.id, p);
@@ -272,10 +272,15 @@
     else if (step.type === "sim") body = simBody(step, st.step);
     else body = askBody(step, st.step);
 
-    app.innerHTML = top + `<div class="stage">${body}</div>`;
+    // Previous step: lets you look back at earlier parts of a problem.
+    // Each step keeps its state, so answered questions still show their answer.
+    const prev = st.i > 0 ? `<button class="btn ghost prev-step" data-act="prev">← Previous step</button>` : "";
+    app.innerHTML = top + `<div class="stage">${body}${prev}</div>`;
 
     app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
     app.querySelector('[data-act="skip"]').onclick = () => nextStep(course, level);
+    const pb = app.querySelector('[data-act="prev"]');
+    if (pb) pb.onclick = () => prevStep();
     bindStep(course, level, step, st.step);
   }
 
@@ -293,8 +298,22 @@
   }
 
   function nextStep(course, level) {
-    levelState.i += 1;
-    levelState.step = null;
+    const st = levelState;
+    st.states[st.i] = st.step;
+    st.i += 1;
+    st.step = st.states[st.i] || null;
+    if (st.step) st.step.animate = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function prevStep() {
+    const st = levelState;
+    if (st.i === 0) return;
+    st.states[st.i] = st.step;
+    st.i -= 1;
+    st.step = st.states[st.i] || null;
+    if (st.step) st.step.animate = false;
     render();
     window.scrollTo(0, 0);
   }
