@@ -432,3 +432,55 @@ code {
 
 /* "← Previous step" sits under the main buttons, quiet */
 .prev-step { align-self: center; margin-top: 4px; }
+
+/* ---------- Colour themes (Appearance screen) ---------- */
+/* Pink is the default, defined at the top of this file. */
+:root[data-accent="lavender"] { --accent: #8a63d2; --accent-soft: #f1ecfb; --accent-line: #d9ccf3; }
+:root[data-accent="blue"] { --accent: #3d7be0; --accent-soft: #eaf1fc; --accent-line: #c6d9f6; }
+:root[data-accent="teal"] { --accent: #24909a; --accent-soft: #e6f4f5; --accent-line: #bfe2e5; }
+:root[data-accent="coral"] { --accent: #dc6338; --accent-soft: #fdefe9; --accent-line: #f7cdbd; }
+:root[data-accent="graphite"] { --accent: #4a4a55; --accent-soft: #f0f0f3; --accent-line: #d6d6dc; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-accent="lavender"] { --accent: #a98bec; --accent-soft: #2c2540; --accent-line: #4d3f72; }
+  :root:not([data-theme="light"])[data-accent="blue"] { --accent: #6c9cf0; --accent-soft: #1f2a3d; --accent-line: #34496d; }
+  :root:not([data-theme="light"])[data-accent="teal"] { --accent: #4fc0c9; --accent-soft: #1a3134; --accent-line: #2e5559; }
+  :root:not([data-theme="light"])[data-accent="coral"] { --accent: #f2916d; --accent-soft: #3a261f; --accent-line: #6a4233; }
+  :root:not([data-theme="light"])[data-accent="graphite"] { --accent: #c9c7d1; --accent-soft: #2a2830; --accent-line: #45424e; }
+}
+:root[data-theme="dark"][data-accent="lavender"] { --accent: #a98bec; --accent-soft: #2c2540; --accent-line: #4d3f72; }
+:root[data-theme="dark"][data-accent="blue"] { --accent: #6c9cf0; --accent-soft: #1f2a3d; --accent-line: #34496d; }
+:root[data-theme="dark"][data-accent="teal"] { --accent: #4fc0c9; --accent-soft: #1a3134; --accent-line: #2e5559; }
+:root[data-theme="dark"][data-accent="coral"] { --accent: #f2916d; --accent-soft: #3a261f; --accent-line: #6a4233; }
+:root[data-theme="dark"][data-accent="graphite"] { --accent: #c9c7d1; --accent-soft: #2a2830; --accent-line: #45424e; }
+
+.setting-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 30px 0 14px;
+}
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+.swatch {
+  border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 6px 0; border-radius: 16px;
+}
+.swatch:active { background: var(--box); }
+.swatch .dot {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.swatch .dot svg { width: 24px; height: 24px; }
+.swatch.on .dot { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px var(--accent); }
+.swatch-name { font-size: 15px; color: var(--muted); }
+.swatch.on .swatch-name { color: var(--text); font-weight: 500; }
+.segs { display: flex; gap: 6px; background: var(--box); padding: 5px; border-radius: 16px; }
+.seg {
+  flex: 1; min-height: 46px; border: 0; border-radius: 12px;
+  background: none; color: var(--muted); font-weight: 500; cursor: pointer;
+}
+.seg.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.setting-note { color: var(--muted); font-size: 15px; margin-top: 12px; }

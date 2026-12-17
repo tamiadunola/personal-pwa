@@ -10,6 +10,17 @@
   const app = document.getElementById("app");
   const PROGRESS_PREFIX = "study.progress.v1.";
   const THEME_KEY = "study.theme";
+  const ACCENT_KEY = "study.accent";
+
+  // Colour themes. Swatch colours here; the full light/dark palettes live in styles.css.
+  const ACCENTS = [
+    { id: "pink", name: "Pink", swatch: "#e0517f" },
+    { id: "lavender", name: "Lavender", swatch: "#8a63d2" },
+    { id: "blue", name: "Blue", swatch: "#3d7be0" },
+    { id: "teal", name: "Teal", swatch: "#24909a" },
+    { id: "coral", name: "Coral", swatch: "#dc6338" },
+    { id: "graphite", name: "Graphite", swatch: "#4a4a55" },
+  ];
 
   let courses = [];          // loaded course objects, in index order
   let loadError = null;
@@ -48,17 +59,13 @@
   /* ---------- Theme ---------- */
 
   function applyTheme() {
+    const root = document.documentElement;
     const t = localStorage.getItem(THEME_KEY) || "auto";
-    if (t === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", t);
-    return t;
-  }
-  function cycleTheme() {
-    const order = ["auto", "light", "dark"];
-    const cur = localStorage.getItem(THEME_KEY) || "auto";
-    localStorage.setItem(THEME_KEY, order[(order.indexOf(cur) + 1) % order.length]);
-    applyTheme();
-    render();
+    if (t === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", t);
+    const a = localStorage.getItem(ACCENT_KEY) || "pink";
+    if (a === "pink") root.removeAttribute("data-accent");
+    else root.setAttribute("data-accent", a);
   }
 
   /* ---------- Progress (localStorage) ---------- */
@@ -130,6 +137,7 @@
 
   function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    if (parts[0] === "settings") return { settings: true };
     if (parts[0] === "c" && parts[1]) return { course: parts[1], level: parts[2] || null };
     return {};
   }
@@ -139,6 +147,7 @@
 
   function render() {
     const r = route();
+    if (r.settings) return renderSettings();
     if (!r.course) return renderHome();
     const course = findCourse(r.course);
     if (!course) return renderHome();
@@ -152,13 +161,14 @@
 
   function renderHome() {
     levelState = null;
-    const theme = localStorage.getItem(THEME_KEY) || "auto";
-    const themeLabel = { auto: "Theme: auto", light: "Theme: light", dark: "Theme: dark" }[theme];
     let list;
     if (loadError) list = '<p class="empty">Couldn\'t load courses. Check your connection and reopen the app.</p>';
     else if (!courses.length) list = '<p class="empty">No courses yet. Add a file to the courses folder.</p>';
     else
+      // Newest course first: the last file in courses/index.json shows on top.
       list = courses
+        .slice()
+        .reverse()
         .map((c) => {
           const p = getProgress(c.id);
           return `<a class="card" href="${courseHash(c.id)}">
@@ -172,9 +182,45 @@
       <h1 class="app-title">Study</h1>
       <p class="subtitle">One small idea at a time.</p>
       <div class="course-list">${list}</div>
-      <div class="home-foot"><button class="text-btn" data-act="theme">${themeLabel}</button></div>`;
-    app.querySelector('[data-act="theme"]').onclick = cycleTheme;
+      <div class="home-foot"><button class="text-btn" data-act="settings">Appearance</button></div>`;
+    app.querySelector('[data-act="settings"]').onclick = () => go("#/settings");
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- Appearance ---------- */
+
+  function renderSettings() {
+    levelState = null;
+    const accent = localStorage.getItem(ACCENT_KEY) || "pink";
+    const mode = localStorage.getItem(THEME_KEY) || "auto";
+    const swatches = ACCENTS.map(
+      (a) => `<button class="swatch${a.id === accent ? " on" : ""}" data-accent="${a.id}" aria-pressed="${a.id === accent}">
+        <span class="dot" style="background:${a.swatch}">${a.id === accent ? icon.check : ""}</span>
+        <span class="swatch-name">${a.name}</span>
+      </button>`
+    ).join("");
+    const modes = ["auto", "light", "dark"]
+      .map((m) => `<button class="seg${m === mode ? " on" : ""}" data-mode="${m}" aria-pressed="${m === mode}">${m[0].toUpperCase() + m.slice(1)}</button>`)
+      .join("");
+
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" data-act="home" aria-label="Back">${icon.back}</button>
+      </div>
+      <h1 class="course-title">Appearance</h1>
+      <h3 class="setting-label">Colour</h3>
+      <div class="swatches">${swatches}</div>
+      <h3 class="setting-label">Mode</h3>
+      <div class="segs">${modes}</div>
+      <p class="setting-note">Auto follows your phone's light or dark setting.</p>`;
+
+    app.querySelector('[data-act="home"]').onclick = () => go("#/");
+    app.querySelectorAll("[data-accent]").forEach((b) => {
+      b.onclick = () => { localStorage.setItem(ACCENT_KEY, b.dataset.accent); applyTheme(); renderSettings(); };
+    });
+    app.querySelectorAll("[data-mode]").forEach((b) => {
+      b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.mode); applyTheme(); renderSettings(); };
+    });
   }
 
   /* ---------- Course ---------- */

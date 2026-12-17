@@ -15,7 +15,7 @@ Live app: https://tamiadunola.github.io/personal-pwa/
 ## Adding a new course
 
 1. Make a new file in the `courses` folder, for example `courses/math-1600.json`, in the format below.
-2. Add its file name to the list in `courses/index.json`:
+2. Add its file name to the **end** of the list in `courses/index.json` (the app shows the newest course at the top of the home screen):
 
    ```json
    {
