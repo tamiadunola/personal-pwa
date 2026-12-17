@@ -1,0 +1,1762 @@
+{
+  "id": "stats2244",
+  "title": "STATS 2244",
+  "description": "Intro statistics: study design, sampling, models, bootstrapping, tests, ANOVA, regression.",
+  "levels": [
+    {
+      "id": "stats2244-01",
+      "topic": "Read the scenario",
+      "name": "Goals and variables",
+      "description": "Causative, descriptive, predictive",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Match the verb in the question to the goal",
+          "lines": [
+            "\"Does X improve / change / cause Y?\"     → CAUSATIVE",
+            "\"What percent / what is the mean …?\"    → DESCRIPTIVE",
+            "\"How much will … / build a model to …\"  → PREDICTIVE",
+            "",
+            "response    = the outcome you measure",
+            "explanatory = what you think explains it (factor)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Read the question's verb first: it tells you the goal"
+        },
+        {
+          "type": "ask",
+          "question": "\"Does a study app raise first-year midterm scores?\" Goal?",
+          "options": [
+            {
+              "text": "Causative",
+              "correct": true
+            },
+            {
+              "text": "Descriptive"
+            },
+            {
+              "text": "Predictive"
+            }
+          ],
+          "reason": "\"Raise\" = does changing X change Y."
+        },
+        {
+          "type": "ask",
+          "question": "\"What proportion of Western students own a car?\" Goal?",
+          "options": [
+            {
+              "text": "Descriptive",
+              "correct": true
+            },
+            {
+              "text": "Causative"
+            },
+            {
+              "text": "Predictive"
+            }
+          ],
+          "reason": "Estimating a number for the population. (W26 Q13 was exactly this.)"
+        },
+        {
+          "type": "ask",
+          "question": "\"How much debt will a student have at graduation, from their program and year?\" Goal?",
+          "options": [
+            {
+              "text": "Predictive",
+              "correct": true
+            },
+            {
+              "text": "Descriptive"
+            },
+            {
+              "text": "Causative"
+            }
+          ],
+          "reason": "Building a model to predict Y for a unit."
+        },
+        {
+          "type": "ask",
+          "question": "Phones on the desk vs in another room, then quiz grade. The response is…",
+          "options": [
+            {
+              "text": "quiz grade",
+              "correct": true
+            },
+            {
+              "text": "phone location"
+            },
+            {
+              "text": "the students"
+            }
+          ],
+          "reason": "Response = the outcome measured. Phone location is the explanatory variable."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-02",
+      "topic": "Read the scenario",
+      "name": "Population, frame, sample",
+      "description": "And parameter vs estimate vs estimator",
+      "steps": [
+        {
+          "type": "show",
+          "title": "ER nurse study (SU26 Q1)",
+          "lines": [
+            "want to know about:   ER nurses in North America   → POPULATION",
+            "list drawn from:      ER nurses in the Johns Hopkins database   → FRAME",
+            "who actually replied: the 420 respondents   → SAMPLE",
+            "",
+            "frame = the actual LIST or source you pick from"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Population = who you want. Frame = the list you pick from. Sample = who you got"
+        },
+        {
+          "type": "ask",
+          "question": "Want: all Western science undergrads. Emailed: the CS mailing list. The CS list is…",
+          "options": [
+            {
+              "text": "the sampling frame",
+              "correct": true
+            },
+            {
+              "text": "the population"
+            },
+            {
+              "text": "the sample"
+            }
+          ],
+          "reason": "The list you actually drew from."
+        },
+        {
+          "type": "ask",
+          "question": "Same study: which bias is clearest?",
+          "options": [
+            {
+              "text": "undercoverage (frame leaves out non-CS students)",
+              "correct": true
+            },
+            {
+              "text": "sampling bias"
+            },
+            {
+              "text": "confounding"
+            }
+          ],
+          "reason": "Undercoverage = a FRAME problem. Sampling bias = favouring units when picking from the frame."
+        },
+        {
+          "type": "ask",
+          "question": "Earbud study: Best Buy's earbud companies were the pool, 5 were chosen. Best Buy's companies are…",
+          "options": [
+            {
+              "text": "the sampling frame",
+              "correct": true
+            },
+            {
+              "text": "the population"
+            },
+            {
+              "text": "the sample"
+            }
+          ],
+          "reason": "W26 Q12. Population = all earbud companies."
+        },
+        {
+          "type": "show",
+          "title": "Three words she separates",
+          "lines": [
+            "parameter  = the true population number (fixed, unknown)   e.g. μ, p, β",
+            "estimator  = the RULE / formula   e.g. the sample proportion",
+            "estimate   = the NUMBER from one sample   e.g. 0.34"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "A survey finds 0.34 of shoppers prefer brand A, used as a best guess for all shoppers. 0.34 is…",
+          "options": [
+            {
+              "text": "an estimate",
+              "correct": true
+            },
+            {
+              "text": "the estimator"
+            },
+            {
+              "text": "the parameter"
+            }
+          ],
+          "reason": "SU26 Q6. \"Statistic\" is true but too broad: pick the most specific word."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-03",
+      "topic": "Read the scenario",
+      "name": "Sampling strategies",
+      "description": "SRS, stratified, systematic, cluster",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Spot the strategy",
+          "lines": [
+            "SRS          every sample of size n equally likely",
+            "stratified   split into groups, take SOME from EVERY group",
+            "cluster      split into groups, take ALL from SOME groups",
+            "systematic   random start, then every k-th  (k = N/n)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Some from every group = stratified. All from some groups = cluster"
+        },
+        {
+          "type": "ask",
+          "question": "40 of 5,000 projects picked at random, then EVERY file in each checked.",
+          "options": [
+            {
+              "text": "cluster",
+              "correct": true
+            },
+            {
+              "text": "stratified"
+            },
+            {
+              "text": "systematic"
+            }
+          ],
+          "reason": "SU26 Q2. All units from some groups."
+        },
+        {
+          "type": "ask",
+          "question": "Random start day, then every two weeks.",
+          "options": [
+            {
+              "text": "systematic",
+              "correct": true
+            },
+            {
+              "text": "SRS"
+            },
+            {
+              "text": "cluster"
+            }
+          ],
+          "reason": "W26 Q4."
+        },
+        {
+          "type": "ask",
+          "question": "4,000 patients in arrival order, random start, then every 20th.",
+          "options": [
+            {
+              "text": "systematic",
+              "correct": true
+            },
+            {
+              "text": "stratified"
+            },
+            {
+              "text": "SRS"
+            }
+          ],
+          "reason": "Random start + fixed gap."
+        },
+        {
+          "type": "show",
+          "title": "Probability vs random (she separates these)",
+          "lines": [
+            "PROBABILITY sampling = impartial chance picks the units",
+            "   inside it:  RANDOM     = every unit has the SAME chance",
+            "               NON-RANDOM = chances are unequal",
+            "NON-PROBABILITY = haphazard or purposeful (no chance used)"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Group by age (65–74, 75+), take a HIGHER percentage from 75+. Her label?",
+          "options": [
+            {
+              "text": "non-random sampling",
+              "correct": true
+            },
+            {
+              "text": "random sampling"
+            },
+            {
+              "text": "non-probability sampling"
+            }
+          ],
+          "reason": "SU26 Q18: chance is used (probability), but the chances are unequal → non-random."
+        },
+        {
+          "type": "ask",
+          "question": "Logins (85,000) sampled instead of users (15,000) with a random generator. Label?",
+          "options": [
+            {
+              "text": "non-random probability sampling",
+              "correct": true
+            },
+            {
+              "text": "simple random sampling"
+            },
+            {
+              "text": "non-probability sampling"
+            }
+          ],
+          "reason": "Activity 1: frequent users get more chances, so unequal chances."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-04",
+      "topic": "Read the scenario",
+      "name": "Study design",
+      "description": "Confounding, blocking, covariates",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Confounder = TWO conditions",
+          "lines": [
+            "1. associated with the factor of interest",
+            "AND",
+            "2. related to the response",
+            "→ you can't separate its effect from the factor",
+            "",
+            "ex: growers CHOSE their treatment, coastal growers chose the extract.",
+            "weather ↔ treatment ✓   weather ↔ yield ✓   → confounding (SU26 Q4)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Confounder: linked to BOTH the factor and the response"
+        },
+        {
+          "type": "ask",
+          "question": "Bikers vs walkers, heart rate. Bikers are younger, and younger people have lower heart rates. Age is…",
+          "options": [
+            {
+              "text": "a confounding variable",
+              "correct": true
+            },
+            {
+              "text": "a covariate"
+            },
+            {
+              "text": "the response"
+            }
+          ],
+          "reason": "Linked to the factor (biking) AND the response."
+        },
+        {
+          "type": "ask",
+          "question": "Steepness affects heart rate, but every steepness level appears at every distance. Confounder for distance?",
+          "options": [
+            {
+              "text": "No: it isn't linked to distance (condition 1 fails)",
+              "correct": true
+            },
+            {
+              "text": "Yes: it affects heart rate"
+            }
+          ],
+          "reason": "Your midterm Q10. Both conditions are needed."
+        },
+        {
+          "type": "show",
+          "title": "Three tools",
+          "lines": [
+            "replication    many units per group → rules out chance",
+            "control        hold constant / BLOCK / record a covariate",
+            "randomization  chance assigns treatments → handles UNKNOWN variables",
+            "",
+            "block   = groups used when ASSIGNING treatments",
+            "stratum = groups used when SELECTING the sample"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Shell-length groups formed AFTER selection, treatments randomized inside each group. Shell length is a…",
+          "options": [
+            {
+              "text": "blocking variable",
+              "correct": true
+            },
+            {
+              "text": "stratifying variable"
+            },
+            {
+              "text": "covariate"
+            }
+          ],
+          "reason": "SU26 Q3. Formed for assignment, not selection."
+        },
+        {
+          "type": "ask",
+          "question": "Vitamin D intake is recorded, but it isn't the factor or the response. It's a…",
+          "options": [
+            {
+              "text": "covariate",
+              "correct": true
+            },
+            {
+              "text": "confounder"
+            },
+            {
+              "text": "block"
+            }
+          ],
+          "reason": "SU26 Q18. Just recorded."
+        },
+        {
+          "type": "show",
+          "title": "Blocking design (your midterm Q8)",
+          "lines": [
+            "question: does flower type affect honey production?",
+            "worry variable: microclimate (valley vs hilltop)",
+            "1. split hives into BLOCKS by microclimate",
+            "2. INSIDE each block, randomly assign flower type",
+            "3. measure honey production",
+            "the block = worry variable. the factor = what you assign inside"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Streak app vs plain tracker, fitness after 6 months. Best blocking variable?",
+          "options": [
+            {
+              "text": "baseline fitness",
+              "correct": true
+            },
+            {
+              "text": "app type"
+            },
+            {
+              "text": "fitness after 6 months"
+            }
+          ],
+          "reason": "SU26 Q19. Block on what strongly affects the response but isn't the factor."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-05",
+      "topic": "Read the scenario",
+      "name": "Comparison groups",
+      "description": "Independent vs matched / paired",
+      "steps": [
+        {
+          "type": "show",
+          "title": "The question to ask",
+          "lines": [
+            "Is each response LINKED 1-to-1 to another response?",
+            "  same unit measured under every condition → MATCHED / PAIRED",
+            "  different units in each group            → INDEPENDENT",
+            "then count the groups: two, or more than two"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Same units under every condition = paired. Different units = independent"
+        },
+        {
+          "type": "ask",
+          "question": "Three algorithms, every house run through all three.",
+          "options": [
+            {
+              "text": "more than two matched groups",
+              "correct": true
+            },
+            {
+              "text": "more than two independent groups"
+            },
+            {
+              "text": "two paired groups"
+            }
+          ],
+          "reason": "SU26 Q7. Each house links its three values."
+        },
+        {
+          "type": "ask",
+          "question": "Three packaging types, each portion in one bag only, weighed at start and end.",
+          "options": [
+            {
+              "text": "more than two independent groups",
+              "correct": true
+            },
+            {
+              "text": "more than two matched groups"
+            }
+          ],
+          "reason": "W26 Q6. Weighing twice only builds the response (mass lost)."
+        },
+        {
+          "type": "ask",
+          "question": "25 hikers on low-ozone days, 25 DIFFERENT hikers on high-ozone days.",
+          "options": [
+            {
+              "text": "two independent groups",
+              "correct": true
+            },
+            {
+              "text": "two paired groups"
+            }
+          ],
+          "reason": "Self-assessment 11.4 Q7."
+        },
+        {
+          "type": "ask",
+          "question": "Same children do a task in quiet and with music.",
+          "options": [
+            {
+              "text": "two paired groups",
+              "correct": true
+            },
+            {
+              "text": "two independent groups"
+            }
+          ],
+          "reason": "W26 Q11. Analyse one column of differences."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-06",
+      "topic": "Summaries and graphs",
+      "name": "Which graph, which summary",
+      "description": "Types of variables decide it",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Pick by variable types",
+          "lines": [
+            "two categorical              → mosaic plot, side-by-side bar",
+            "one quantitative             → histogram, boxplot, stripchart",
+            "quant response + categories  → means plot or boxplot (never a bar graph)",
+            "two quantitative             → scatterplot",
+            "ordered rating 1–5           → categorical: percentages + bar graph"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Name each variable's type first, then the graph picks itself"
+        },
+        {
+          "type": "ask",
+          "question": "Two categorical variables.",
+          "options": [
+            {
+              "text": "mosaic plot",
+              "correct": true
+            },
+            {
+              "text": "means plot"
+            },
+            {
+              "text": "scatterplot"
+            }
+          ],
+          "reason": "SU26 Q5."
+        },
+        {
+          "type": "ask",
+          "question": "Visit count across three study locations.",
+          "options": [
+            {
+              "text": "means plot",
+              "correct": true
+            },
+            {
+              "text": "bar graph"
+            },
+            {
+              "text": "histogram"
+            }
+          ],
+          "reason": "W26 Q2. Quantitative response across categories."
+        },
+        {
+          "type": "ask",
+          "question": "Tiredness on a 1–5 scale, cardio (30 people) vs strength (70).",
+          "options": [
+            {
+              "text": "percentages within each workout type",
+              "correct": true
+            },
+            {
+              "text": "mean and SD"
+            },
+            {
+              "text": "counts"
+            }
+          ],
+          "reason": "W26 Q10. Ordered categories, and the groups differ in size."
+        },
+        {
+          "type": "show",
+          "title": "Centre and spread",
+          "lines": [
+            "symmetric, no outliers → mean + SD",
+            "skewed or outliers     → median + IQR   (resistant)",
+            "pair them: mean with SD, median with IQR"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Sleep hours: one peak, long right tail, a few extreme outliers.",
+          "options": [
+            {
+              "text": "median and IQR",
+              "correct": true
+            },
+            {
+              "text": "mean and SD"
+            },
+            {
+              "text": "mean and IQR"
+            }
+          ],
+          "reason": "Resistant measures for skew."
+        },
+        {
+          "type": "ask",
+          "question": "A figure caption should…",
+          "options": [
+            {
+              "text": "describe the data, define abbreviations, give n",
+              "correct": true
+            },
+            {
+              "text": "say what the graph shows"
+            },
+            {
+              "text": "interpret the result"
+            }
+          ],
+          "reason": "Captions never interpret."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-07",
+      "topic": "Models and estimators",
+      "name": "Models and residuals",
+      "description": "SS, indicators, comparing models",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Free recall (%): sober 60, 70, 50   alcohol 40, 30, 50",
+          "lines": [
+            "EMPTY model: predict the overall mean = 300/6 = 50",
+            "residuals (Y − Ŷ):  10, 20, 0, −10, −20, 0",
+            "SS = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
+            "",
+            "TWO-GROUP model:  Y = b₀ + b₁·I   (I = 1 alcohol)",
+            "b₀ = sober mean = 60   b₁ = 40 − 60 = −20",
+            "residuals: 0, 10, −10, 0, −10, 10 → SS = 400"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Residual = actual − predicted. SS = add the squared residuals"
+        },
+        {
+          "type": "ask",
+          "question": "How much of the variation does condition explain?",
+          "options": [
+            {
+              "text": "(1000 − 400)/1000 = 60%",
+              "correct": true
+            },
+            {
+              "text": "400/1000 = 40%"
+            },
+            {
+              "text": "1000 − 400 = 600%"
+            }
+          ],
+          "reason": "Drop in SS ÷ original SS."
+        },
+        {
+          "type": "ask",
+          "question": "Three groups (sober, alcohol, MBO). How many indicator variables?",
+          "options": [
+            {
+              "text": "2  (k − 1)",
+              "correct": true
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "1"
+            }
+          ],
+          "reason": "Sober = (0, 0), alcohol = (1, 0), MBO = (0, 1)."
+        },
+        {
+          "type": "ask",
+          "question": "Variance from SS?",
+          "options": [
+            {
+              "text": "SS / (n − 1)",
+              "correct": true
+            },
+            {
+              "text": "SS / n"
+            },
+            {
+              "text": "√SS"
+            }
+          ],
+          "reason": "Adjusts for sample size."
+        },
+        {
+          "type": "ask",
+          "question": "A classmate says the two-group model's variance 110 beats the three-group 125. Fair?",
+          "options": [
+            {
+              "text": "No: two-group dropped the MBO rows, so different data",
+              "correct": true
+            },
+            {
+              "text": "Yes: smaller is better"
+            }
+          ],
+          "reason": "Compare models on the same observations."
+        },
+        {
+          "type": "show",
+          "title": "Regression line",
+          "lines": [
+            "Ŷ = b₀ + b₁x",
+            "b₁ = change in MEAN Y per 1-unit increase in x",
+            "b₀ = predicted Y when x = 0 (may make no sense)"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Finger length: Ŷ = 1.1328 + 0.8679x. Observed 7.5 at x = 7.25. Residual?",
+          "options": [
+            {
+              "text": "7.5 − 7.425 = 0.075",
+              "correct": true
+            },
+            {
+              "text": "7.425 − 7.5"
+            },
+            {
+              "text": "0.8679"
+            }
+          ],
+          "reason": "Self-assessment 12.4 Q3. Predicted = 1.1328 + 0.8679 × 7.25 = 7.425."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-08",
+      "topic": "Models and estimators",
+      "name": "Estimators",
+      "description": "Bias, variance, MSE, n vs n − 1",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Judge an estimator",
+          "lines": [
+            "bias      → from the EXPECTED VALUE   E(θ̂) = θ means unbiased",
+            "precision → from the VARIANCE         smaller = more precise",
+            "MSE = Var + Bias²   (smaller is better)",
+            "",
+            "sample variance ÷ (n − 1): unbiased",
+            "MLE variance    ÷ n:       biased low, by (n − 1)/n"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Bias lives in the expected value. Precision lives in the variance"
+        },
+        {
+          "type": "ask",
+          "question": "Option 1: E = θ, Var = σ²/(2n+1). Option 2: E = θ − σ², Var = σ²/(2n−1). Better?",
+          "options": [
+            {
+              "text": "Option 1: unbiased and lower variance",
+              "correct": true
+            },
+            {
+              "text": "Option 2: higher variance"
+            },
+            {
+              "text": "Same"
+            }
+          ],
+          "reason": "SU26 Q13."
+        },
+        {
+          "type": "ask",
+          "question": "A histogram of 1000 sample proportions (one per quadrat) approximates the…",
+          "options": [
+            {
+              "text": "sampling distribution of the estimator",
+              "correct": true
+            },
+            {
+              "text": "empirical distribution of one sample"
+            },
+            {
+              "text": "population"
+            }
+          ],
+          "reason": "SU26 Q8. Many estimates = sampling distribution."
+        },
+        {
+          "type": "ask",
+          "question": "n = 15. The ÷n variance estimator averages to…",
+          "options": [
+            {
+              "text": "14/15 of σ² (too low)",
+              "correct": true
+            },
+            {
+              "text": "σ² exactly"
+            },
+            {
+              "text": "15/14 of σ²"
+            }
+          ],
+          "reason": "(n − 1)/n × σ²."
+        },
+        {
+          "type": "show",
+          "title": "Pivotal quantity (changed this term)",
+          "lines": [
+            "must contain BOTH the parameter θ AND the sample data",
+            "so θ can be isolated in P(a < Q < b) = 0.95",
+            "Ȳ/(s/√n)   no θ    ✗",
+            "θ/√(n+1)   no data ✗"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Which can be a pivotal quantity?",
+          "options": [
+            {
+              "text": "Q = (n/2)(θ − ΣYᵢ)",
+              "correct": true
+            },
+            {
+              "text": "Ȳ/√n"
+            },
+            {
+              "text": "θ/√(n + 1)"
+            }
+          ],
+          "reason": "SU26 Q14. Only one has both θ and the data."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-09",
+      "topic": "Models and estimators",
+      "name": "Bootstrapping",
+      "description": "SE and percentile intervals",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Recipe",
+          "lines": [
+            "1. resample n values FROM YOUR SAMPLE, WITH replacement",
+            "2. compute the estimate",
+            "3. repeat (her demo: 1000 times)",
+            "SE = sd of the bootstrap estimates  → report 51.7% ± 1.1",
+            "90% interval: quantile(x, c(0.05, 0.95))",
+            "95% interval: quantile(x, c(0.025, 0.975))"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Bootstrap = resample your own sample, with replacement, same n"
+        },
+        {
+          "type": "ask",
+          "question": "1000 resamples, n = 80: mean of means 36.8, sd of means 2.4. Report…",
+          "options": [
+            {
+              "text": "36.8 ± 2.4",
+              "correct": true
+            },
+            {
+              "text": "36.8 ± 0.03"
+            },
+            {
+              "text": "2.4 ± 36.8"
+            }
+          ],
+          "reason": "The SE is the sd of the bootstrap estimates."
+        },
+        {
+          "type": "ask",
+          "question": "Quantiles for a 95% percentile interval?",
+          "options": [
+            {
+              "text": "0.025 and 0.975",
+              "correct": true
+            },
+            {
+              "text": "0.05 and 0.95"
+            },
+            {
+              "text": "0 and 0.95"
+            }
+          ],
+          "reason": "2.5% cut from each end."
+        },
+        {
+          "type": "ask",
+          "question": "Same study with n = 320 instead of 80. The SE…",
+          "options": [
+            {
+              "text": "shrinks to about half",
+              "correct": true
+            },
+            {
+              "text": "doubles"
+            },
+            {
+              "text": "stays the same"
+            }
+          ],
+          "reason": "4× the data → SE about 1/√4 = ½."
+        },
+        {
+          "type": "ask",
+          "question": "Which is true of a non-parametric bootstrap?",
+          "options": [
+            {
+              "text": "resamples come from the original sample, with replacement, size n",
+              "correct": true
+            },
+            {
+              "text": "resamples come from the population"
+            },
+            {
+              "text": "it assumes Normal data"
+            }
+          ],
+          "reason": "No shape assumed."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-10",
+      "topic": "Inference",
+      "name": "Hypotheses and P-values",
+      "description": "Her wording and format",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Hypotheses",
+          "lines": [
+            "always about PARAMETERS (μ, β), never ȳ",
+            "H₀ gets the \"=\" sign",
+            "Hₐ direction comes from the prediction:",
+            "  \"differs\" → ≠    \"higher\" → >    \"shorter / lower\" → <"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "AI vs traditional, AI predicted to give SHORTER times.",
+          "options": [
+            {
+              "text": "H₀: μ_AI − μ_Trad = 0,  Hₐ: μ_AI − μ_Trad < 0",
+              "correct": true
+            },
+            {
+              "text": "Hₐ: ȳ_AI < ȳ_Trad"
+            },
+            {
+              "text": "Hₐ: μ_AI − μ_Trad ≠ 0"
+            }
+          ],
+          "reason": "SU26 Q9."
+        },
+        {
+          "type": "ask",
+          "question": "Debt is $19,500. The council thinks it's much less.",
+          "options": [
+            {
+              "text": "Hₐ: μ < 19500",
+              "correct": true
+            },
+            {
+              "text": "Hₐ: ȳ < 19500"
+            },
+            {
+              "text": "Hₐ: μ ≤ 19500"
+            }
+          ],
+          "reason": "Self-assessment 11.4 Q6."
+        },
+        {
+          "type": "show",
+          "title": "P-value: say it like this",
+          "lines": [
+            "\"If H₀ were true, the probability of sample results",
+            " at least as extreme as ours is ___.\"",
+            "NOT: the chance H₀ is true. NOT: the chance of repeating it."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "P-value = how surprising our SAMPLE is, assuming H₀"
+        },
+        {
+          "type": "ask",
+          "question": "P = 0.08, green tea and running time. Correct reading?",
+          "options": [
+            {
+              "text": "8% chance of a difference at least this large, assuming green tea has no effect",
+              "correct": true
+            },
+            {
+              "text": "8% chance green tea has no effect"
+            },
+            {
+              "text": "8% chance the true means differ"
+            }
+          ],
+          "reason": "W26 Q7."
+        },
+        {
+          "type": "show",
+          "title": "Her conclusion format (no \"significant\", no 0.05)",
+          "lines": [
+            "[claim about the parameter, in context] (P = __, n = __, mean = __, s = __)",
+            "ex: \"Aromatherapy foot massage does not decrease mean systolic",
+            "     blood pressure (P = 0.0214, n = 51, mean = −2.2 mmHg, s = 7.6).\""
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Why does she ban \"statistically significant at 0.05\"?",
+          "options": [
+            {
+              "text": "0.05 is arbitrary, and \"significant\" can sound like \"important\"",
+              "correct": true
+            },
+            {
+              "text": "it's too short"
+            },
+            {
+              "text": "P-values are always wrong"
+            }
+          ],
+          "reason": "State the exact P-value and context instead."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-11",
+      "topic": "Inference",
+      "name": "Randomization tests",
+      "description": "Shuffle, count, P-value",
+      "steps": [
+        {
+          "type": "show",
+          "title": "The shuffle recipe",
+          "lines": [
+            "1. count the observations in each group",
+            "2. shuffle the group labels WITHOUT replacement (same group sizes)",
+            "3. compute the test statistic",
+            "4. repeat 1000 times → null distribution",
+            "P-value = share of shuffles at or beyond the observed value"
+          ]
+        },
+        {
+          "type": "sim",
+          "title": "Shuffle the labels and watch the null distribution build",
+          "text": "Observed difference (alcohol − sober): −9.6 points. Pink bars are as extreme or more.",
+          "observed": -9.6,
+          "observedLabel": "−9.6",
+          "sd": 4.9,
+          "min": -15,
+          "max": 15,
+          "tail": "left",
+          "minShuffles": 500
+        },
+        {
+          "type": "cue",
+          "text": "Shuffle labels (no replacement) → null distribution → count the extremes"
+        },
+        {
+          "type": "ask",
+          "question": "1000 shuffles, 26 at or below the observed value (left-tailed). P = ?",
+          "options": [
+            {
+              "text": "0.026",
+              "correct": true
+            },
+            {
+              "text": "26"
+            },
+            {
+              "text": "0.974"
+            }
+          ],
+          "reason": "26 ÷ 1000."
+        },
+        {
+          "type": "ask",
+          "question": "Why does shuffling work?",
+          "options": [
+            {
+              "text": "if H₀ is true, the labels mean nothing, so any arrangement is equally likely",
+              "correct": true
+            },
+            {
+              "text": "it makes the sample bigger"
+            },
+            {
+              "text": "it removes outliers"
+            }
+          ],
+          "reason": "That's the whole idea."
+        },
+        {
+          "type": "ask",
+          "question": "Bootstrap vs randomization test: which is right?",
+          "options": [
+            {
+              "text": "bootstrap = with replacement, for SE/intervals. randomization = shuffle without replacement, for P-values",
+              "correct": true
+            },
+            {
+              "text": "both resample with replacement"
+            },
+            {
+              "text": "both give P-values"
+            }
+          ],
+          "reason": "Likely compare question."
+        },
+        {
+          "type": "ask",
+          "question": "Regression slope randomization test: what gets shuffled?",
+          "options": [
+            {
+              "text": "the x values across the y values",
+              "correct": true
+            },
+            {
+              "text": "the y values with replacement"
+            },
+            {
+              "text": "the residuals"
+            }
+          ],
+          "reason": "Breaks the pairs, so H₀: β₁ = 0 holds."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-12",
+      "topic": "Inference",
+      "name": "Which test?",
+      "description": "Read the design, pick the procedure",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Decide from the variables",
+          "lines": [
+            "quant response, 2 independent groups  → two-sample (Welch) t test",
+            "quant response, paired                → one-sample t on the CHANGES",
+            "quant response, 3+ groups             → one-factor ANOVA (then Tukey)",
+            "two quantitative variables            → t test for the regression slope",
+            "conditions fail                       → randomization test (or bootstrap CI)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Count the groups and check for pairing, then pick the test"
+        },
+        {
+          "type": "ask",
+          "question": "Number of background tasks vs battery life.",
+          "options": [
+            {
+              "text": "t test for the slope of a regression",
+              "correct": true
+            },
+            {
+              "text": "two-sample t test"
+            },
+            {
+              "text": "ANOVA"
+            }
+          ],
+          "reason": "W26 Q8. Both quantitative."
+        },
+        {
+          "type": "ask",
+          "question": "Commute time for bike, bus and drive (20 each).",
+          "options": [
+            {
+              "text": "one-factor ANOVA",
+              "correct": true
+            },
+            {
+              "text": "two-sample t test"
+            },
+            {
+              "text": "paired t test"
+            }
+          ],
+          "reason": "Three independent groups."
+        },
+        {
+          "type": "ask",
+          "question": "Same students, quiz with phone on desk and in another room.",
+          "options": [
+            {
+              "text": "one-sample t test on the changes",
+              "correct": true
+            },
+            {
+              "text": "Welch two-sample t test"
+            },
+            {
+              "text": "ANOVA"
+            }
+          ],
+          "reason": "Paired → one column of changes."
+        },
+        {
+          "type": "ask",
+          "question": "ANOVA conditions fail badly (QQ plots curve). What now?",
+          "options": [
+            {
+              "text": "randomization test shuffling the group labels",
+              "correct": true
+            },
+            {
+              "text": "ignore it"
+            },
+            {
+              "text": "Tukey HSD"
+            }
+          ],
+          "reason": "Doesn't need Normality."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-13",
+      "topic": "Inference",
+      "name": "ANOVA",
+      "description": "F, df, conditions, Tukey",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Diamond prices by lab (GEM, INT, DHC)",
+          "lines": [
+            "H₀: μ_GEM = μ_INT = μ_DHC",
+            "Hₐ: at least one mean differs",
+            "F = MS between / MS within   (big F → evidence)",
+            "df = (k − 1, N − k) = (2, 305)",
+            "ANOVA says SOMETHING differs, not which → Tukey HSD"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "df = (groups − 1, total − groups). Then Tukey for which pairs"
+        },
+        {
+          "type": "ask",
+          "question": "4 fertilizers, 10 plants each. df?",
+          "options": [
+            {
+              "text": "(3, 36)",
+              "correct": true
+            },
+            {
+              "text": "(4, 40)"
+            },
+            {
+              "text": "(3, 39)"
+            }
+          ],
+          "reason": "k = 4, N = 40."
+        },
+        {
+          "type": "ask",
+          "question": "P = 0.001. Can you say B beats A?",
+          "options": [
+            {
+              "text": "No: run Tukey HSD next",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "ANOVA only says at least one differs."
+        },
+        {
+          "type": "ask",
+          "question": "Every QQ plot hugs the line. The stripchart looks like this. Which condition fails?",
+          "options": [
+            {
+              "text": "constant variance",
+              "correct": true
+            },
+            {
+              "text": "Normality"
+            },
+            {
+              "text": "independence"
+            }
+          ],
+          "reason": "Group 3 is about twice as spread out.",
+          "plot": "strip"
+        },
+        {
+          "type": "ask",
+          "question": "A group's QQ plot looks like this. Normality?",
+          "options": [
+            {
+              "text": "fails: the ends peel away (heavy tails)",
+              "correct": true
+            },
+            {
+              "text": "passes"
+            }
+          ],
+          "reason": "Bottom-left below the line, top-right above it.",
+          "plot": "qqheavy"
+        },
+        {
+          "type": "ask",
+          "question": "This QQ plot?",
+          "options": [
+            {
+              "text": "passes: points hug the line",
+              "correct": true
+            },
+            {
+              "text": "fails"
+            }
+          ],
+          "reason": "Close to the line the whole way.",
+          "plot": "qqgood"
+        }
+      ]
+    },
+    {
+      "id": "stats2244-14",
+      "topic": "Inference",
+      "name": "Regression inference",
+      "description": "Read lm, check conditions",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Practice output (oxygen rate vs temperature, n = 30)",
+          "lines": [
+            "            Estimate Std. Error t value Pr(>|t|)",
+            "(Intercept)   1.2405     0.3120   3.976  0.00045",
+            "temperature   0.1852     0.0215   8.614  2.3e-09",
+            "",
+            "line uses the ESTIMATE column:",
+            "oxygen-hat = 1.2405 + 0.1852 × temperature"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap the slope.",
+          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   [[1.2405]]     [[0.3120]]   [[3.976]]  0.00045\ntemperature   [[0.1852]]     [[0.0215]]   [[8.614]]  2.3e-09",
+          "answer": "0.1852",
+          "reason": "Estimate column, temperature row. (SU26 Q15 traps: Std. Error or t value.)"
+        },
+        {
+          "type": "tap",
+          "question": "Tap the P-value for H₀: β₁ = 0.",
+          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   1.2405     0.3120   3.976  [[0.00045]]\ntemperature   0.1852     0.0215   8.614  [[2.3e-09]]",
+          "answer": "2.3e-09",
+          "reason": "Temperature row, Pr(>|t|)."
+        },
+        {
+          "type": "ask",
+          "question": "Interpret the slope.",
+          "options": [
+            {
+              "text": "each extra degree goes with an average increase of 0.1852 in MEAN oxygen rate",
+              "correct": true
+            },
+            {
+              "text": "each fish's oxygen rises by 0.1852"
+            },
+            {
+              "text": "oxygen is 0.1852 at 0 degrees"
+            }
+          ],
+          "reason": "Always say \"mean\" for the slope."
+        },
+        {
+          "type": "ask",
+          "question": "df for the slope t test, n = 30?",
+          "options": [
+            {
+              "text": "28  (n − 2)",
+              "correct": true
+            },
+            {
+              "text": "29"
+            },
+            {
+              "text": "30"
+            }
+          ],
+          "reason": "Two estimates (b₀, b₁)."
+        },
+        {
+          "type": "ask",
+          "question": "Residual plot looks like this. Which condition fails?",
+          "options": [
+            {
+              "text": "constant variance (fan shape)",
+              "correct": true
+            },
+            {
+              "text": "linearity"
+            },
+            {
+              "text": "Normality"
+            }
+          ],
+          "reason": "Spread grows with x.",
+          "plot": "fan"
+        },
+        {
+          "type": "ask",
+          "question": "This residual plot?",
+          "options": [
+            {
+              "text": "linearity fails (curved pattern)",
+              "correct": true
+            },
+            {
+              "text": "constant variance fails"
+            },
+            {
+              "text": "all fine"
+            }
+          ],
+          "reason": "A U-shape means a straight line doesn't fit.",
+          "plot": "curve"
+        },
+        {
+          "type": "ask",
+          "question": "Conditions fail. What do you use?",
+          "options": [
+            {
+              "text": "bootstrap CI or randomization test",
+              "correct": true
+            },
+            {
+              "text": "the t CI anyway"
+            },
+            {
+              "text": "Tukey HSD"
+            }
+          ],
+          "reason": "Don't trust t-based results."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-15",
+      "topic": "Inference",
+      "name": "t procedures",
+      "description": "Welch vs paired output",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Independent (Welch) output, phones",
+          "lines": [
+            "Welch Two Sample t-test",
+            "t = −3.9864, df = 57.987, p-value = 0.0001901",
+            "95 percent CI: −5.308  −1.759",
+            "mean on desk 15.80   mean other room 19.33",
+            "",
+            "\"Welch\" + decimal df → two INDEPENDENT groups",
+            "CI all negative → excludes 0 → desk mean is lower"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap what tells you these are two independent groups.",
+          "output": "[[Welch Two Sample t-test]]\nt = [[-3.9864]], df = [[57.987]], p-value = [[0.0001901]]",
+          "answer": "Welch Two Sample t-test",
+          "reason": "\"Welch Two Sample\" (and the decimal df) = independent groups."
+        },
+        {
+          "type": "ask",
+          "question": "Interpret the CI (−5.308, −1.759).",
+          "options": [
+            {
+              "text": "95% confident the desk mean is 1.8 to 5.3 points below the room mean",
+              "correct": true
+            },
+            {
+              "text": "95% of students score in this range"
+            },
+            {
+              "text": "95% chance the true difference is in it"
+            }
+          ],
+          "reason": "Confidence is about the method; μ is fixed."
+        },
+        {
+          "type": "show",
+          "title": "Paired output",
+          "lines": [
+            "One Sample t-test   data: change   (desk − room)",
+            "t = −10.052, df = 29, p-value = 5.861e-11",
+            "95 percent CI: −4.172  −2.761",
+            "mean of x = −3.467",
+            "df = n − 1 → n = 30 students"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap the mean change.",
+          "output": "One Sample t-test\nt = [[-10.052]], df = [[29]], p-value = [[5.861e-11]]\nmean of x\n  [[-3.467]]",
+          "answer": "-3.467",
+          "reason": "\"mean of x\" = mean of the changes."
+        },
+        {
+          "type": "ask",
+          "question": "Normality check for two INDEPENDENT groups?",
+          "options": [
+            {
+              "text": "two separate QQ plots, one per group",
+              "correct": true
+            },
+            {
+              "text": "one combined QQ plot"
+            },
+            {
+              "text": "one QQ plot of the changes"
+            }
+          ],
+          "reason": "SU26 Q11. A combined plot can bend just because the means differ."
+        },
+        {
+          "type": "ask",
+          "question": "Normality check for PAIRED data?",
+          "options": [
+            {
+              "text": "one QQ plot of the differences",
+              "correct": true
+            },
+            {
+              "text": "two QQ plots"
+            },
+            {
+              "text": "a stripchart"
+            }
+          ],
+          "reason": "W26 Q11."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-16",
+      "topic": "Lab topics",
+      "name": "R data and tidy data",
+      "description": "L2.2, L2.3, L5.2",
+      "steps": [
+        {
+          "type": "show",
+          "title": "R basics",
+          "lines": [
+            "vector     1-D, ALL the same type    c(...)   [4] = 4th element",
+            "matrix     2-D, all the same type    [row, col], fills by column",
+            "data frame 2-D, columns can differ    [row, col]",
+            "factor     categories with an ORDER  factor(x, levels = c(...))"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "\"Low Dose\", \"Medium Dose\", \"High Dose\" in a specific order. Data type?",
+          "options": [
+            {
+              "text": "factor",
+              "correct": true
+            },
+            {
+              "text": "character"
+            },
+            {
+              "text": "numeric"
+            }
+          ],
+          "reason": "Your midterm Q2. Character loses the order."
+        },
+        {
+          "type": "ask",
+          "question": "c(1, \"a\", TRUE) becomes…",
+          "options": [
+            {
+              "text": "all characters",
+              "correct": true
+            },
+            {
+              "text": "numeric"
+            },
+            {
+              "text": "an error"
+            }
+          ],
+          "reason": "A vector holds one type."
+        },
+        {
+          "type": "ask",
+          "question": "Best column name?",
+          "options": [
+            {
+              "text": "mass_kg",
+              "correct": true
+            },
+            {
+              "text": "body mass"
+            },
+            {
+              "text": "2024_height"
+            }
+          ],
+          "reason": "Letter first, no spaces or symbols."
+        },
+        {
+          "type": "show",
+          "title": "Tidy data: 3 rules",
+          "lines": [
+            "1. each variable has its own column",
+            "2. each observation has its own row",
+            "3. each value has its own cell",
+            "symptoms_before | symptoms_after  ✗  (time hidden in the names)"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Columns: participant, symptoms_before, symptoms_after. Tidy?",
+          "options": [
+            {
+              "text": "No: time is a variable hidden in the names, and one row holds two observations",
+              "correct": true
+            },
+            {
+              "text": "Yes"
+            }
+          ],
+          "reason": "Rules 1 and 2 are both broken. Tidy: participant, time, symptoms."
+        },
+        {
+          "type": "ask",
+          "question": "Metadata is…",
+          "options": [
+            {
+              "text": "data about the data: variable key with units, where stored, warnings",
+              "correct": true
+            },
+            {
+              "text": "the cleaned data"
+            },
+            {
+              "text": "the R code"
+            }
+          ],
+          "reason": "So someone else can use the data."
+        }
+      ]
+    },
+    {
+      "id": "stats2244-17",
+      "topic": "Lab topics",
+      "name": "Reading R output",
+      "description": "aov, Tukey, confint",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Practice aov output (4 fertilizers, 10 each)",
+          "lines": [
+            "            Df Sum Sq Mean Sq F value Pr(>F)",
+            "fertilizer   3    120      40       4  0.015",
+            "Residuals   36    360      10",
+            "",
+            "Mean Sq = Sum Sq / Df     F = 40 / 10 = 4"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap the P-value for H₀: all means equal.",
+          "output": "            Df Sum Sq Mean Sq F value Pr(>F)\nfertilizer   [[3]]    [[120]]      [[40]]       [[4]]  [[0.015]]\nResiduals   [[36]]    [[360]]      [[10]]",
+          "answer": "0.015",
+          "reason": "Pr(>F)."
+        },
+        {
+          "type": "show",
+          "title": "Practice TukeyHSD",
+          "lines": [
+            "        diff    lwr   upr  p adj",
+            "B-A     3.1   0.12  6.08  0.039",
+            "C-A     1.0  -1.98  3.98  0.80",
+            "C-B    -2.1  -5.08  0.88  0.24",
+            "a pair differs if its CI does NOT contain 0"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap the pair that differs.",
+          "output": "        diff    lwr   upr  p adj\n[[B-A]]     3.1   0.12  6.08  0.039\n[[C-A]]     1.0  -1.98  3.98  0.80\n[[C-B]]    -2.1  -5.08  0.88  0.24",
+          "answer": "B-A",
+          "reason": "Only B-A's interval (0.12, 6.08) excludes 0. Check every row."
+        },
+        {
+          "type": "ask",
+          "question": "In \"B-A 3.1\", which mean is higher?",
+          "options": [
+            {
+              "text": "B, by 3.1",
+              "correct": true
+            },
+            {
+              "text": "A, by 3.1"
+            }
+          ],
+          "reason": "B minus A is positive."
+        },
+        {
+          "type": "show",
+          "title": "Practice confint (95%)",
+          "lines": [
+            "               2.5 %   97.5 %",
+            "(Intercept)   0.602    1.879",
+            "temperature   0.141    0.229",
+            "slope CI excludes 0 → agrees with the small P-value"
+          ]
+        },
+        {
+          "type": "tap",
+          "question": "Tap the upper limit for the slope.",
+          "output": "               2.5 %   97.5 %\n(Intercept)   [[0.602]]    [[1.879]]\ntemperature   [[0.141]]    [[0.229]]",
+          "answer": "0.229",
+          "reason": "Temperature row, 97.5 % column."
+        }
+      ]
+    }
+  ]
+}

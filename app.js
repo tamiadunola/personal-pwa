@@ -116,7 +116,7 @@
       topic: l.topic || "Levels",
       name: l.name || "Level " + (i + 1),
       description: l.description || "",
-      steps: (l.steps || []).filter((s) => s && ["show", "cue", "ask"].includes(s.type)),
+      steps: (l.steps || []).filter((s) => s && ["show", "cue", "ask", "tap", "sim"].includes(s.type)),
     }));
     return { id, title: c.title || id, description: c.description || "", levels };
   }
@@ -241,7 +241,7 @@
 
   /* ---------- Level ---------- */
 
-  const PHASE = { show: "Watch", cue: "Remember", ask: "Your turn" };
+  const PHASE = { show: "Watch", cue: "Remember", ask: "Your turn", tap: "Your turn", sim: "Try it" };
 
   function renderLevel(course, level) {
     if (!levelState || levelState.courseId !== course.id || levelState.levelId !== level.id) {
@@ -268,6 +268,8 @@
     let body = "";
     if (step.type === "show") body = showBody(step, st.step);
     else if (step.type === "cue") body = cueBody(step);
+    else if (step.type === "tap") body = tapBody(step, st.step);
+    else if (step.type === "sim") body = simBody(step, st.step);
     else body = askBody(step, st.step);
 
     app.innerHTML = top + `<div class="stage">${body}</div>`;
@@ -278,6 +280,8 @@
   }
 
   function initStep(step) {
+    if (step.type === "tap") return { wrong: [], solved: false, revealed: false };
+    if (step.type === "sim") return { vals: [], rand: rnd((Date.now() % 100000) + 7) };
     if (step.type === "show") return { shown: 1 };
     if (step.type === "ask") {
       const opts = (step.options || []).map((o, idx) =>
@@ -344,6 +348,7 @@
     return `
       ${step.lines && step.lines.length ? `<div class="lines">${step.lines.map((ln) => `<div class="${lineClass(ln)}">${esc(ln) || "&nbsp;"}</div>`).join("")}</div>` : ""}
       <p class="question">${fmt(step.question)}</p>
+      ${step.plot ? plotSvg(step.plot) : ""}
       <div class="options">${opts}</div>
       ${hint}${feedback}
       <div class="actions">
@@ -351,6 +356,123 @@
           ? `<button class="btn primary" data-act="continue">Continue</button>`
           : `<button class="btn ghost" data-act="showme">Show me</button>`}
       </div>`;
+  }
+
+  // Feedback box shared by "ask" and "tap" steps.
+  function feedbackHtml(step, s) {
+    if (s.solved)
+      return `<div class="feedback"><p class="fb-label">Right</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
+    if (s.revealed)
+      return `<div class="feedback shown"><p class="fb-label">Here's the answer</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
+    return "";
+  }
+
+  // Tap: tap the right value inside a block of output. [[x]] marks a tappable value.
+  function tapBody(step, s) {
+    const done = s.solved || s.revealed;
+    const out = esc(step.output || "").replace(/\[\[(.+?)\]\]/g, (m, t) => {
+      const wrong = s.wrong.includes(t);
+      const right = done && t === step.answer;
+      const cls = ["tok", wrong ? "wrong" : "", right ? "right" : ""].join(" ");
+      return `<button class="${cls}" data-tok="${t}" ${wrong || done ? "disabled" : ""}>${t}</button>`;
+    });
+    const hint = !done && s.wrong.length ? `<p class="hint">Not quite. Try another one.</p>` : "";
+    return `
+      <p class="question">${fmt(step.question)}</p>
+      <div class="lines tap-out">${out}</div>
+      ${hint}${feedbackHtml(step, s)}
+      <div class="actions">
+        ${done
+          ? `<button class="btn primary" data-act="continue">Continue</button>`
+          : `<button class="btn ghost" data-act="showme">Show me</button>`}
+      </div>`;
+  }
+
+  // Sim: a shuffle simulator that builds a null distribution 100 shuffles at a time.
+  function simBody(step, s) {
+    const obs = Number(step.observed), sd = Number(step.sd) || 1;
+    const lo = Number(step.min ?? -3 * sd), hi = Number(step.max ?? 3 * sd), nb = 24;
+    const right = step.tail === "right";
+    const bins = new Array(nb).fill(0);
+    s.vals.forEach((v) => {
+      const i = Math.floor(((v - lo) / (hi - lo)) * nb);
+      if (i >= 0 && i < nb) bins[i]++;
+    });
+    const mx = Math.max(1, ...bins);
+    const ext = s.vals.filter((v) => (right ? v >= obs : v <= obs)).length;
+    const bw = (hi - lo) / nb;
+    const bars = bins
+      .map((c, i) => {
+        const mid = lo + (i + 0.5) * bw;
+        const pink = right ? mid >= obs : mid <= obs;
+        return `<i class="${pink ? "ext" : ""}" style="height:${(c / mx) * 100}%"></i>`;
+      })
+      .join("");
+    const label = step.observedLabel || String(obs);
+    const need = Number(step.minShuffles ?? 500);
+    return `
+      ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
+      ${step.text ? `<p class="sim-sub">${fmt(step.text)}</p>` : ""}
+      <div class="sim">${bars}<b style="left:${((obs - lo) / (hi - lo)) * 100}%"></b></div>
+      <p class="sim-count">${s.vals.length} shuffles · ${ext} ${right ? "at or above" : "at or below"} the observed ${esc(label)}${
+        s.vals.length ? ` → P ≈ ${(ext / s.vals.length).toFixed(3)}` : ""}</p>
+      <div class="actions">
+        <button class="btn ${s.vals.length >= need ? "secondary" : "primary"}" data-act="shuffle">Shuffle 100 times</button>
+        ${s.vals.length >= need ? `<button class="btn primary" data-act="continue">Continue</button>` : ""}
+      </div>`;
+  }
+
+  /* Small seeded random numbers, and drawn plots for "ask" steps
+     (plot: "qqgood", "qqheavy", "fan", "curve", "strip"). */
+  function rnd(seed) {
+    let x = seed;
+    return () => { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; };
+  }
+  function nrm(r) {
+    let u = 0, v = 0;
+    while (!u) u = r();
+    while (!v) v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function plotSvg(t) {
+    const W = 260, H = 170, P = 26;
+    const r = rnd(t.length * 97 + 11 + (t === "fan" ? 41 : 0));
+    let pts = [], extra = "", xl = "", yl = "";
+    const X = (v) => P + v * (W - P - 10), Y = (v) => H - P - v * (H - P - 10);
+    if (t.startsWith("qq")) {
+      xl = "theoretical"; yl = "sample";
+      for (let i = 0; i < 30; i++) {
+        const q = 0.1 + (0.8 * (i + 0.5)) / 30, z = q - 0.5;
+        const v = 0.5 + 0.8 * z + (t === "qqheavy" ? 2.2 * z * z * z : 0), n = (r() - 0.5) * 0.04;
+        pts.push([q, v + n]);
+      }
+      extra = `<line x1="${X(0.05)}" y1="${Y(0.5 + 0.8 * -0.45)}" x2="${X(0.95)}" y2="${Y(0.5 + 0.8 * 0.45)}" stroke="var(--accent)" stroke-width="2"/>`;
+    } else if (t === "fan" || t === "curve") {
+      xl = "x"; yl = "residual";
+      for (let i = 0; i < 45; i++) {
+        const x = r();
+        const sp = t === "fan" ? 0.02 + 0.42 * x * x : 0.08;
+        const base = t === "curve" ? 2.2 * (x - 0.5) * (x - 0.5) - 0.18 : 0;
+        pts.push([x, 0.5 + base + nrm(r) * sp * (t === "fan" ? 0.9 : 0.5)]);
+      }
+      extra = `<line x1="${X(0)}" y1="${Y(0.5)}" x2="${X(1)}" y2="${Y(0.5)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+    } else if (t === "strip") {
+      yl = "response";
+      [0.2, 0.5, 0.8].forEach((g, j) => {
+        for (let i = 0; i < 14; i++) pts.push([g + (r() - 0.5) * 0.08, 0.5 + nrm(r) * (j === 2 ? 0.2 : 0.06)]);
+      });
+      extra = ["1", "2", "3"]
+        .map((s2, j) => `<text x="${X([0.2, 0.5, 0.8][j])}" y="${H - 8}" font-size="11" text-anchor="middle" fill="var(--muted)">${s2}</text>`)
+        .join("");
+    }
+    pts = pts.map(([x, y]) => [x, Math.min(1, Math.max(0, y))]);
+    return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t)} plot">
+      <line x1="${P}" y1="${H - P}" x2="${W - 6}" y2="${H - P}" stroke="var(--muted)"/>
+      <line x1="${P}" y1="6" x2="${P}" y2="${H - P}" stroke="var(--muted)"/>${extra}
+      ${pts.map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3" fill="var(--text)" opacity=".75"/>`).join("")}
+      <text x="${W / 2}" y="${H - 12}" font-size="10" fill="var(--muted)" text-anchor="middle">${xl}</text>
+      <text x="10" y="${H / 2}" font-size="10" fill="var(--muted)" transform="rotate(-90 10 ${H / 2})" text-anchor="middle">${yl}</text>
+    </svg>`;
   }
 
   function bindStep(course, level, step, s) {
@@ -363,6 +485,25 @@
     if (step.type === "show") {
       on("nextline", () => { s.shown += 1; s.animate = true; render(); });
       on("showall", () => { s.shown = (step.lines || []).length; s.animate = false; render(); });
+    }
+    if (step.type === "tap") {
+      app.querySelectorAll("[data-tok]").forEach((b) => {
+        b.onclick = () => {
+          const t = b.dataset.tok;
+          if (s.solved || s.revealed) return;
+          if (t === step.answer) s.solved = true;
+          else if (!s.wrong.includes(t)) s.wrong.push(t);
+          render();
+        };
+      });
+      on("showme", () => { s.revealed = true; render(); });
+    }
+    if (step.type === "sim") {
+      on("shuffle", () => {
+        const sd = Number(step.sd) || 1;
+        for (let i = 0; i < 100; i++) s.vals.push(nrm(s.rand) * sd);
+        render();
+      });
     }
     if (step.type === "ask") {
       app.querySelectorAll("[data-opt]").forEach((b) => {

@@ -114,6 +114,16 @@ Progress is saved on your phone per course, by **level `id`**. So:
 | `cue` | `text` (one sentence) | **Remember.** The pink "see this, do this" card. |
 | `ask` | `question`, `options`, `reason`, optional `lines` | **Your turn.** Multiple choice. `options` is 2 to 4 items like `{ "text": "...", "correct": true }`; exactly one is correct. The app shuffles them. `reason` is shown after the right answer. Optional `lines` shows the problem in a grey box above the question. |
 
+### Optional extra step types
+
+These are used in STATS 2244. You don't need them for a normal course.
+
+| `type` | Fields | Shows as |
+|---|---|---|
+| `tap` | `question`, `output`, `answer`, `reason` | **Your turn.** A block of output (like R output) where you tap the right value. In `output`, wrap each tappable value in double square brackets, e.g. `[[0.1852]]`, and use `\n` for new lines. `answer` must exactly match one bracketed value. |
+| `sim` | `title`, `text`, `observed`, `observedLabel`, `sd`, `min`, `max`, `tail` (`"left"` or `"right"`), `minShuffles` | **Try it.** A shuffle simulator: each tap adds 100 shuffles to a null distribution and shows the P-value so far. Continue appears after `minShuffles`. |
+| `ask` + `plot` | add `"plot": "qqgood"`, `"qqheavy"`, `"fan"`, `"curve"` or `"strip"` to an `ask` step | Draws that plot (good QQ plot, heavy-tailed QQ plot, fan-shaped residuals, curved residuals, or a stripchart with one extra-spread group) under the question. |
+
 ### Text tips
 
 - Wrap code or math in backticks to show it in monospace inside a question, option or reason: `` "`x = 3`" ``.

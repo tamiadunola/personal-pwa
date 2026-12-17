@@ -382,3 +382,50 @@ code {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Extra step types: tap, sim, plots ---------- */
+.tap-out {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 2.5;
+  white-space: pre;
+}
+.tok {
+  font: inherit;
+  border: 0;
+  /* negative margin cancels the padding so table columns stay aligned */
+  padding: 4px 3px;
+  margin: 0 -3px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.tok.wrong { background: var(--off-bg); color: var(--off); text-decoration: line-through; cursor: default; }
+.tok.right { background: var(--good-soft); color: var(--good); outline: 2px solid var(--good); }
+.tok:disabled:not(.right):not(.wrong) { opacity: 0.5; cursor: default; }
+
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  background: var(--box);
+  border-radius: 18px;
+  margin: -6px 0 20px;
+}
+
+.sim-sub { color: var(--muted); margin-bottom: 16px; }
+.sim {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 160px;
+  background: var(--box);
+  border-radius: 18px;
+  padding: 12px;
+}
+.sim i { flex: 1; min-height: 1px; border-radius: 3px 3px 0 0; background: var(--off); opacity: 0.6; }
+.sim i.ext { background: var(--accent); opacity: 1; }
+.sim b { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--text); }
+.sim-count { font-weight: 600; margin-top: 12px; }
