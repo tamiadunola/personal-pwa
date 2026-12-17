@@ -766,3 +766,112 @@ details.mini p { margin-top: 6px; }
 .playlist-link svg, .actions a.btn svg { width: 18px; height: 18px; }
 .feelings .option { font-weight: 500; }
 .feelings .option.right { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+
+/* ---------- Step cards (level + review): one card, fits the screen ---------- */
+#app.fit {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+}
+#app.fit .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 14px; }
+.step-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+  position: relative;
+}
+:root[data-theme="dark"] .step-card { background: color-mix(in srgb, var(--box) 55%, var(--bg)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .step-card { background: color-mix(in srgb, var(--box) 55%, var(--bg)); } }
+.step-card::-webkit-scrollbar { width: 4px; }
+.step-card::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 12px; }
+.phase-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: "Outfit", sans-serif; font-size: 12.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 6px 12px; border-radius: 999px;
+}
+.phase-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.note-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--box); color: var(--muted);
+}
+.note-btn svg { width: 16px; height: 16px; }
+.note-btn:active { color: var(--accent); }
+.step-card .step-title { font-size: 21px; margin-bottom: 12px; }
+.step-card .question { font-size: 18px; margin-bottom: 14px; }
+.step-card .lines { margin-bottom: 14px; padding: 14px 14px; border-radius: 16px; overflow-x: hidden; }
+.step-card .lines .line { font-size: var(--mono-size, 14px); padding: 2px 0 2px 1.6em; }
+.step-card .lines .line.aligned { white-space: pre; width: auto; min-width: 0; }
+.step-card .lines.wrap .line.aligned { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: var(--hang, 1.6em); text-indent: calc(-1 * var(--hang, 1.6em)); }
+.step-card .lines.wrap .line + .line { margin-top: 3px; }
+.step-card .options { gap: 9px; margin-bottom: 12px; }
+.step-card .option {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 10px 14px 10px 10px; font-size: 16px; border-radius: 16px;
+  background: var(--bg);
+}
+.opt-key {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: "Outfit", sans-serif; font-weight: 600; font-size: 14px;
+  background: var(--accent-soft); color: var(--accent);
+  transition: background 0.15s, color 0.15s;
+}
+.opt-key svg { width: 16px; height: 16px; }
+.opt-text { flex: 1; min-width: 0; }
+.option.right .opt-key { background: var(--good); color: #fff; }
+.option.wrong .opt-key { background: transparent; color: var(--off); }
+.option.wrong .opt-text { text-decoration: line-through; text-decoration-thickness: 1px; }
+.option.wrong { text-decoration: none; }
+.feelings .option { padding-left: 16px; }
+.feelings .option.right { border-color: var(--accent); background: var(--accent-soft); }
+.step-card .feedback { margin-bottom: 4px; padding: 12px 14px; font-size: 15.5px; }
+.step-card .hint { margin-bottom: 6px; }
+.step-card .sim { margin-bottom: 10px; }
+.step-card .plot, .step-card svg.plot { max-height: 30vh; }
+.step-card details.mini { margin-bottom: 8px; }
+.step-card .review-from { margin-bottom: 8px; }
+.step-card .note { margin-top: 10px; }
+.note-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.note-row .btn { min-height: 40px; font-size: 15px; padding: 0 16px; }
+
+/* Remember card: the whole card goes soft pink and the cue sits in the middle */
+.step-card.is-cue { flex: 1 1 auto; max-height: 520px; background: var(--accent-soft); border-color: transparent; display: flex; flex-direction: column; }
+.step-card.is-cue .phase-pill { background: var(--bg); }
+.step-card.is-cue .note-btn { background: var(--bg); }
+.cue-inner { margin: auto 0; padding: 8px 6px 24px; }
+.cue-inner .cue-label {
+  font-family: "Outfit", sans-serif; font-size: 12.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;
+}
+.cue-text { font-family: "Outfit", sans-serif; font-size: 22px; font-weight: 500; line-height: 1.4; }
+
+/* One row of buttons, always on screen */
+.actions-row { flex: none; display: flex; gap: 10px; padding-top: 14px; margin-top: auto; }
+.actions-row .btn { flex: 1; min-height: 54px; font-size: 17px; padding: 0 14px; }
+.actions-row .btn.round {
+  flex: 0 0 54px; width: 54px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--box); color: var(--text);
+}
+.actions-row .btn.round svg { width: 22px; height: 22px; }
+.actions-row .btn.ghost { background: var(--box); }
+.actions-row a.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.step-card .tap-out { font-size: var(--mono-size, 13.5px); overflow-x: auto; scrollbar-width: none; }
+.step-card .tap-out::-webkit-scrollbar { display: none; }
+:root[data-theme="dark"] .step-card.is-cue { background: var(--accent-soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .step-card.is-cue { background: var(--accent-soft); } }
+.step-card .lines.table:not(.wrap) .line { white-space: pre; }
+@media (max-width: 420px) {
+  .step-card { padding: 14px 14px 16px; }
+  .step-card .lines { padding: 12px 11px; }
+}

@@ -39,6 +39,8 @@
   const fmt = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
   const icon = {
+    pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -182,6 +184,7 @@
   }
 
   function renderRoute() {
+    app.classList.remove("fit");
     const r = route();
     if (r.settings) return renderSettings();
     if (r.review) return renderReview();
@@ -1147,11 +1150,13 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         <div class="progress"><div style="width:${pct}%"></div></div>
         <button class="text-btn" data-act="skip">Skip</button>
       </div>
-      <p class="phase">Review</p>
-      <p class="review-from">${esc(it.level.name)} · ${esc(it.course.title)}</p>
-      ${cue ? `<details class="mini"><summary>Remember</summary><p>${fmt(cue.text)}</p></details>` : ""}
-      ${earlier.length ? `<details class="mini"><summary>Earlier steps in this problem</summary><ul>${earlier.join("")}</ul></details>` : ""}
-      <div class="stage">${body}</div>`;
+      ${stepCard({
+        phase: "Review",
+        sub: `<p class="review-from">${esc(it.level.name)} · ${esc(it.course.title)}</p>
+          ${cue ? `<details class="mini"><summary>Remember</summary><p>${fmt(cue.text)}</p></details>` : ""}
+          ${earlier.length ? `<details class="mini"><summary>Earlier steps in this problem</summary><ul>${earlier.join("")}</ul></details>` : ""}`,
+        main: body.main, actions: body.actions,
+      })}`;
     const next = () => {
       if (rs.step.solved && !rs.step.wrong.length) rs.cleared++;
       rs.idx++; rs.step = null; render(); window.scrollTo(0, 0);
@@ -1161,6 +1166,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     bindStep(it.course, it.level, it.step, rs.step);
     const c = app.querySelector('[data-act="continue"]');
     if (c) c.onclick = next;
+    fitLines();
   }
 
   /* ---------- Level ---------- */
@@ -1190,8 +1196,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         <button class="icon-btn" data-act="back" aria-label="Back to course">${icon.back}</button>
         <div class="progress" role="progressbar" aria-valuenow="${st.i}" aria-valuemax="${level.steps.length}"><div style="width:${pct}%"></div></div>
         <button class="text-btn" data-act="skip">Skip</button>
-      </div>
-      <p class="phase">${PHASE[step.type]}</p>`;
+      </div>`;
 
     let body = "";
     if (step.type === "show") body = showBody(step, st.step);
@@ -1202,7 +1207,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
 
     // Previous step: lets you look back at earlier parts of a problem.
     // Each step keeps its state, so answered questions still show their answer.
-    const prev = st.i > 0 ? `<button class="btn ghost" data-act="prev">← Previous step</button>` : "";
+    const prev = st.i > 0 ? `<button class="btn round" data-act="prev" aria-label="Previous step">${icon.back}</button>` : "";
     const nk = stepKey(course.id, level.id, st.i);
     const note = getNotes()[nk];
     let noteHtml = "";
@@ -1210,13 +1215,15 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       noteHtml = `<div class="note editing">
           <p class="note-label">Your note</p>
           <textarea class="note-input" data-act="note-text" rows="3" placeholder="A reminder for future you">${esc(note ? note.text : "")}</textarea>
-          <div class="row"><button class="btn ghost" data-act="note-cancel">Cancel</button><button class="btn secondary" data-act="note-save">Save note</button></div>
+          <div class="note-row"><button class="btn ghost" data-act="note-cancel">Cancel</button><button class="btn secondary" data-act="note-save">Save</button></div>
         </div>`;
     else if (note)
       noteHtml = `<button class="note" data-act="note-edit"><span class="note-label">Your note</span><span class="note-text">${esc(note.text)}</span></button>`;
-    const noteBtn = noteEdit === nk || note ? "" : `<button class="btn ghost" data-act="note-edit">+ Note</button>`;
-    const foot = prev || noteBtn ? `<div class="step-foot">${prev || "<span></span>"}${noteBtn}</div>` : "";
-    app.innerHTML = top + `<div class="stage">${body}${noteHtml}${foot}</div>`;
+    const noteBtn = noteEdit === nk || note ? "" : `<button class="note-btn" data-act="note-edit" aria-label="Add a note">${icon.pencil}</button>`;
+    app.innerHTML = top + stepCard({
+      phase: PHASE[step.type], cls: step.type === "cue" ? "is-cue" : "",
+      corner: noteBtn, main: body.main + noteHtml, actions: prev + body.actions,
+    });
 
     app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
     app.querySelector('[data-act="skip"]').onclick = () => nextStep(course, level);
@@ -1228,6 +1235,20 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const nc = app.querySelector('[data-act="note-cancel"]');
     if (nc) nc.onclick = () => { noteEdit = null; render(); };
     bindStep(course, level, step, st.step);
+    fitLines();
+  }
+
+  // One step = one card, with a row of buttons pinned to the bottom.
+  function stepCard({ phase, cls = "", corner = "", sub = "", main, actions }) {
+    app.classList.add("fit");
+    return `<div class="stage">
+      <div class="step-card ${cls}">
+        <div class="card-head"><span class="phase-pill">${phase}</span>${corner}</div>
+        ${sub}
+        ${main}
+      </div>
+      <div class="actions-row">${actions}</div>
+    </div>`;
   }
 
   // "Emotion first": one tap about how starting feels, and a kind reply.
@@ -1251,15 +1272,14 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         <div class="spacer"></div>
         <button class="text-btn" data-act="start">Skip</button>
       </div>
-      <p class="phase">Before you start</p>
-      <h2 class="step-title">How do you feel about studying right now?</h2>
-      <div class="options feelings">${FEELINGS.map((f) =>
-        `<button class="option${picked && picked.id === f.id ? " right" : ""}" data-feel="${f.id}" ${picked ? "disabled" : ""}>${f.label}</button>`).join("")}</div>
-      ${reply ? `<div class="feedback shown"><p>${esc(reply)}</p></div>` : ""}
-      <div class="actions">
-        ${picked ? `<button class="btn primary" data-act="start">Start</button>` : ""}
-        ${playlist ? `<a class="btn ghost" href="${esc(playlist)}" target="_blank" rel="noopener">${icon.music}Play your study playlist</a>` : ""}
-      </div>`;
+      ${stepCard({
+        phase: "Before you start",
+        main: `<h2 class="step-title">How do you feel about studying right now?</h2>
+          <div class="options feelings">${FEELINGS.map((f) =>
+            `<button class="option${picked && picked.id === f.id ? " right" : ""}" data-feel="${f.id}" ${picked ? "disabled" : ""}><span class="opt-text">${f.label}</span></button>`).join("")}</div>
+          ${reply ? `<div class="feedback shown"><p>${esc(reply)}</p></div>` : ""}`,
+        actions: `${playlist ? `<a class="btn ghost${picked ? "" : " solo"}" href="${esc(playlist)}" target="_blank" rel="noopener">${icon.music}Playlist</a>` : ""}${picked ? `<button class="btn primary" data-act="start">Start</button>` : ""}`,
+      })}`;
     app.querySelector('[data-act="back"]').onclick = () => go("#/");
     app.querySelectorAll('[data-act="start"]').forEach((b) => {
       b.onclick = () => { localStorage.setItem(CHECKIN_KEY, dayKey(new Date())); st.checkin = null; render(); };
@@ -1318,63 +1338,89 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     window.scrollTo(0, 0);
   }
 
+  // A grey box of worked-example lines. data-cols = the longest table row of
+  // the whole step, so the font is sized once and doesn't jump as lines appear.
+  function linesBox(visible, all, newIdx) {
+    const cols = Math.max(0, ...all.filter((l) => /\S {2,}\S/.test(l)).map((l) => l.length));
+    // 3+ columns (regression output etc.) read badly wrapped, so they may shrink further first
+    const table = all.some((l) => (l.match(/\S {2,}(?=\S)/g) || []).length >= 2);
+    return `<div class="lines${table ? " table" : ""}" data-cols="${cols}">${visible
+      .map((ln, k) => {
+        // where the second column starts, so a wrapped row can hang under it
+        const m = /^\s*\S.*?\s{2,}(?=\S)/.exec(ln);
+        const hang = m && m[0].length <= 16 ? ` style="--hang:${m[0].length}ch"` : "";
+        return `<div class="${lineClass(ln)}${k === newIdx ? " new" : ""}"${hang}>${esc(ln) || "&nbsp;"}</div>`;
+      })
+      .join("")}</div>`;
+  }
+
+  // Shrink monospace text so table rows fit the box width: no sideways scrolling.
+  // If they still wouldn't fit at 11px, let them wrap instead.
+  function fitLines() {
+    app.querySelectorAll(".lines[data-cols]").forEach((box) => {
+      if (!Number(box.dataset.cols)) return;
+      box.classList.remove("wrap");
+      let size = 14;
+      const set = (v) => box.style.setProperty("--mono-size", v + "px");
+      set(size);
+      // Tap tables can't wrap (you tap cells in columns), so they may shrink a little further.
+      const tap = box.classList.contains("tap-out");
+      const min = tap ? 9 : box.classList.contains("table") ? 9.5 : 11.5;
+      while (box.scrollWidth > box.clientWidth + 1 && size > min) set((size -= 0.5));
+      // Too wide even when small: keep a readable size and wrap each row under its second column.
+      if (!tap && box.scrollWidth > box.clientWidth + 1) { set(12.5); box.classList.add("wrap"); }
+    });
+  }
+  window.addEventListener("resize", () => fitLines());
+
   // Watch: worked example, one line at a time.
   function showBody(step, s) {
     const lines = step.lines || [];
     const visible = lines.slice(0, s.shown);
     const allShown = s.shown >= lines.length;
-    return `
+    return {
+      main: `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
-      <div class="lines">${visible
-        .map((ln, k) => `<div class="${lineClass(ln)}${k === s.shown - 1 && s.animate ? " new" : ""}">${esc(ln) || "&nbsp;"}</div>`)
-        .join("")}</div>
-      <div class="actions">
-        ${allShown
-          ? `<button class="btn primary" data-act="continue">Continue</button>`
-          : `<button class="btn primary" data-act="nextline">Next line</button>
-             <button class="btn ghost" data-act="showall">Show all</button>`}
-      </div>`;
+      ${linesBox(visible, lines, s.animate ? s.shown - 1 : -1)}`,
+      actions: allShown
+        ? `<button class="btn primary" data-act="continue">Continue</button>`
+        : `<button class="btn ghost" data-act="showall">Show all</button><button class="btn primary" data-act="nextline">Next line</button>`,
+    };
   }
 
   // Remember: one cue card.
   function cueBody(step) {
-    return `
-      <div class="cue"><p class="cue-label">See this, do this</p><p>${fmt(step.text)}</p></div>
-      <div class="actions"><button class="btn primary" data-act="continue">Got it</button></div>`;
+    return {
+      main: `<div class="cue-inner"><p class="cue-label">See this, do this</p><p class="cue-text">${fmt(step.text)}</p></div>`,
+      actions: `<button class="btn primary" data-act="continue">Got it</button>`,
+    };
   }
 
   // Your turn: multiple choice with instant feedback.
   function askBody(step, s) {
     const done = s.solved || s.revealed;
     const opts = s.order
-      .map((o) => {
+      .map((o, k) => {
         const wrong = s.wrong.includes(o.idx);
         const right = done && o.correct;
         const cls = ["option", wrong ? "wrong" : "", right ? "right" : ""].join(" ");
         const disabled = wrong || done ? "disabled" : "";
-        return `<button class="${cls}" data-opt="${o.idx}" ${disabled}>${fmt(o.text)}</button>`;
+        const key = right ? icon.check : wrong ? icon.cross : "ABCD"[k];
+        return `<button class="${cls}" data-opt="${o.idx}" ${disabled}><span class="opt-key">${key}</span><span class="opt-text">${fmt(o.text)}</span></button>`;
       })
       .join("");
-
-    let feedback = "";
-    if (s.solved)
-      feedback = `<div class="feedback"><p class="fb-label">Right</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
-    else if (s.revealed)
-      feedback = `<div class="feedback shown"><p class="fb-label">Here's the answer</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
-
     const hint = !done && s.wrong.length ? `<p class="hint">Not quite. Try another one.</p>` : "";
-
-    return `
-      ${step.lines && step.lines.length ? `<div class="lines">${step.lines.map((ln) => `<div class="${lineClass(ln)}">${esc(ln) || "&nbsp;"}</div>`).join("")}</div>` : ""}
+    return {
+      main: `
+      ${step.lines && step.lines.length ? linesBox(step.lines, step.lines, -1) : ""}
       <p class="question">${fmt(step.question)}</p>
       ${step.plot ? plotSvg(step.plot) : ""}
       <div class="options">${opts}</div>
-      ${hint}${feedback}
-      <div class="actions">
-        ${done
-          ? `<button class="btn primary" data-act="continue">Continue</button>`
-          : `<button class="btn ghost" data-act="showme">Show me</button>`}
-      </div>`;
+      ${hint}${feedbackHtml(step, s)}`,
+      actions: done
+        ? `<button class="btn primary" data-act="continue">Continue</button>`
+        : `<button class="btn ghost solo" data-act="showme">Show me</button>`,
+    };
   }
 
   // Feedback box shared by "ask" and "tap" steps.
@@ -1396,15 +1442,16 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       return `<button class="${cls}" data-tok="${t}" ${wrong || done ? "disabled" : ""}>${t}</button>`;
     });
     const hint = !done && s.wrong.length ? `<p class="hint">Not quite. Try another one.</p>` : "";
-    return `
+    const longest = Math.max(...String(step.output || "").replace(/\[\[|\]\]/g, "").split("\n").map((l) => l.length));
+    return {
+      main: `
       <p class="question">${fmt(step.question)}</p>
-      <div class="lines tap-out">${out}</div>
-      ${hint}${feedbackHtml(step, s)}
-      <div class="actions">
-        ${done
-          ? `<button class="btn primary" data-act="continue">Continue</button>`
-          : `<button class="btn ghost" data-act="showme">Show me</button>`}
-      </div>`;
+      <div class="lines tap-out" data-cols="${longest}">${out}</div>
+      ${hint}${feedbackHtml(step, s)}`,
+      actions: done
+        ? `<button class="btn primary" data-act="continue">Continue</button>`
+        : `<button class="btn ghost solo" data-act="showme">Show me</button>`,
+    };
   }
 
   // Sim: a shuffle simulator that builds a null distribution 100 shuffles at a time.
@@ -1429,16 +1476,17 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       .join("");
     const label = step.observedLabel || String(obs);
     const need = Number(step.minShuffles ?? 500);
-    return `
+    return {
+      main: `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
       ${step.text ? `<p class="sim-sub">${fmt(step.text)}</p>` : ""}
       <div class="sim">${bars}<b style="left:${((obs - lo) / (hi - lo)) * 100}%"></b></div>
       <p class="sim-count">${s.vals.length} shuffles · ${ext} ${right ? "at or above" : "at or below"} the observed ${esc(label)}${
-        s.vals.length ? ` → P ≈ ${(ext / s.vals.length).toFixed(3)}` : ""}</p>
-      <div class="actions">
-        <button class="btn ${s.vals.length >= need ? "secondary" : "primary"}" data-act="shuffle">Shuffle 100 times</button>
-        ${s.vals.length >= need ? `<button class="btn primary" data-act="continue">Continue</button>` : ""}
-      </div>`;
+        s.vals.length ? ` → P ≈ ${(ext / s.vals.length).toFixed(3)}` : ""}</p>`,
+      actions: s.vals.length >= need
+        ? `<button class="btn ghost" data-act="shuffle">Shuffle more</button><button class="btn primary" data-act="continue">Continue</button>`
+        : `<button class="btn primary" data-act="shuffle">Shuffle 100 times</button>`,
+    };
   }
 
   /* Small seeded random numbers, and drawn plots for "ask" steps
