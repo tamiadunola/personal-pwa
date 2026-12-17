@@ -197,12 +197,20 @@ All of this is saved on your phone only.
 
 ## Other features
 
-- **Streak freeze:** one missed day per week (Monday to Sunday) is covered automatically, as long as you studied the day before it. The week row on the home screen shows it as a dashed circle.
+- **Streak freeze:** one missed day per week (Monday to Sunday) is covered automatically, as long as you studied the day before it. It works quietly in the background.
 - **Quick review:** questions you got wrong or tapped "Show me" on are saved. The home screen offers them back 5 at a time, with the level's Remember card and the earlier steps of the problem. Getting one right on the first try clears it.
 - **Notes:** tap "+ Note" on any step. All notes for a course are under "Your notes" on the course page, and tapping one jumps back to that step.
 - **Remember cards:** every "see this, do this" rule for a course, on one page.
 - **Milestones:** a small message on the Level done screen for firsts, finished topics, finished courses, streaks and level counts.
 - **Appearance:** colour, light/dark, your name, each course's cover shade and letter, and the app icon (photo or minimal).
+
+## Built around procrastination research
+
+- **Just one level:** the home screen offers one level with a time estimate, to make starting feel small.
+- **Feeling check-in:** one tap before the first level of the day (Ready / Meh / Dreading it) with a kind reply. Turn it off in Appearance.
+- **Fresh start:** a missed streak shows "Fresh start" instead of 0, and the weekly recap notices days you started while dreading it.
+- **If-then plan:** "When ___, I'll ___", shown on the home screen.
+- **Study playlist:** a music link that shows up when you start studying.
 
 ## How it works (for future you)
 

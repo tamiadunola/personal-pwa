@@ -39,6 +39,7 @@
   const fmt = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
   const icon = {
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -158,6 +159,7 @@
     if (parts[0] === "settings") return { settings: true };
     if (parts[0] === "review") return { review: true };
     if (parts[0] === "make") return { make: true };
+    if (parts[0] === "plan") return { plan: true };
     if (parts[0] === "c" && parts[1]) return { course: parts[1], level: parts[2] || null };
     return {};
   }
@@ -170,7 +172,7 @@
   function render() {
     stepRef = null;
     renderRoute();
-    const key = location.hash + "|" + (levelState ? levelState.i + (levelState.finished ? "done" : "") : "") + "|" + (reviewState ? reviewState.idx : "");
+    const key = location.hash + "|" + (levelState ? levelState.i + (levelState.finished ? "done" : "") + (levelState.checkin === "ask" ? "ci" : "") : "") + "|" + (reviewState ? reviewState.idx : "");
     app.classList.remove("enter");
     if (key !== lastScreen) {
       lastScreen = key;
@@ -184,7 +186,9 @@
     if (r.settings) return renderSettings();
     if (r.review) return renderReview();
     reviewState = null;
+    if (!r.plan) planDraft = null;
     if (r.make) return renderMake();
+    if (r.plan) return renderPlan();
     if (!r.course) return renderHome();
     const course = findCourse(r.course);
     if (!course) return renderHome();
@@ -262,15 +266,16 @@
   }
 
   function weekStats(a, start) {
-    let secs = 0, levels = 0, days = 0;
+    let secs = 0, levels = 0, days = 0, dread = 0;
     for (let i = 0; i < 7; i++) {
       const r = a.days[dayKey(addDays(start, i))];
       if (!r) continue;
       secs += r.secs || 0;
       levels += r.levels || 0;
+      dread += r.dread || 0;
       if ((r.levels || 0) > 0 || (r.secs || 0) >= 120) days++;
     }
-    return { mins: Math.round(secs / 60), levels, days };
+    return { mins: Math.round(secs / 60), levels, days, dread };
   }
 
   const fmtMins = (m) => (m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""));
@@ -311,6 +316,7 @@
       else if (diff <= -5) compare = "A bit less than the week before. A fresh week is a fresh start.";
       else compare = "Right in line with the week before. Consistency is the whole trick.";
     }
+    if (cur.dread) compare += `${compare ? " " : ""}You started ${cur.dread === 1 ? "once" : cur.dread + " times"} while dreading it. That's the hardest part, and you did it.`;
     return { title, body, compare };
   }
 
@@ -345,6 +351,22 @@
     for (const c of ordered) { const t = tryCourse(c); if (t) return t; }
     return null;
   }
+
+  /* ---------- Research-based nudges ----------
+   * Plan: an "if-then" plan ("When I finish dinner, I'll do one level").
+   * Check-in: one tap, once a day, before the first level ("emotion first").
+   * Playlist: music you only play while studying (temptation bundling). */
+  const PLAN_KEY = "study.plan";
+  const PLAYLIST_KEY = "study.playlist";
+  const CHECKIN_KEY = "study.checkin";
+  const CHECKIN_ON_KEY = "study.checkinOn";
+  function getPlan() {
+    try { const p = JSON.parse(localStorage.getItem(PLAN_KEY)); return p && p.when && p.what ? p : null; } catch (e) { return null; }
+  }
+  const checkinOn = () => localStorage.getItem(CHECKIN_ON_KEY) !== "0";
+  const checkedInToday = () => localStorage.getItem(CHECKIN_KEY) === dayKey(new Date());
+  // About 30 seconds per step, rounded to whole minutes.
+  const levelMins = (level) => Math.max(1, Math.round((level.steps.length * 30) / 60));
 
   /* ---------- Notes on steps ---------- */
   const NOTES_KEY = "study.notes.v1";
@@ -441,32 +463,29 @@
     const recap = pendingRecap(a);
     const next = courses.length ? continueTarget() : null;
 
-    // Mon-Sun row: filled = studied, ring = covered by the weekly freeze.
-    const ws = weekStart(now);
-    const weekRow = `<div class="week" aria-label="This week">${["M", "T", "W", "T", "F", "S", "S"].map((d, i) => {
-      const day = addDays(ws, i), k = dayKey(day);
-      const studied = (a.days[k] || {}).levels > 0;
-      const cls = ["wd", studied ? "on" : "", streak.frozen.has(k) ? "frz" : "", k === dayKey(now) ? "today" : "", day > now ? "future" : ""].join(" ");
-      return `<span class="${cls}"><i>${studied ? icon.check : ""}</i><b>${d}</b></span>`;
-    }).join("")}</div>`;
+    // Self-forgiveness: a broken streak reads as a fresh start, not a zero.
+    const freshStart = !streak.current && !streak.doneToday && Object.keys(a.days).some((k) => (a.days[k].levels || 0) > 0);
 
     // Stats row: label + value, quiet.
     const stats = `
       <div class="stats">
-        <div class="stat"><p class="stat-value">${streak.current}</p><p class="stat-label">day streak</p></div>
+        ${freshStart
+          ? `<div class="stat"><p class="stat-value">Fresh</p><p class="stat-label">start today</p></div>`
+          : `<div class="stat"><p class="stat-value">${streak.current}</p><p class="stat-label">day streak</p></div>`}
         <div class="stat"><p class="stat-value">${fmtMins(week.mins)}</p><p class="stat-label">this week</p></div>
         <div class="stat"><p class="stat-value">${week.levels}</p><p class="stat-label">levels this week</p></div>
       </div>
-      ${weekRow}
       <p class="streak-note">${
         streak.doneToday
           ? "Today counts. Nice."
           : streak.yesterdayFrozen
-            ? "Yesterday was covered by your weekly freeze. Finish a level today to keep going."
+            ? "Yesterday was covered, no stress. One level today keeps it going."
             : streak.current
-              ? "Finish one level today to keep your streak."
-              : "Finish one level today to start a streak."
-      }${streak.freezeLeft ? " 1 freeze left this week." : " Freeze used this week."}${streak.best > 1 ? ` Best: ${streak.best} days.` : ""}</p>`;
+              ? "One level today keeps your streak going."
+              : freshStart
+                ? "Missed days happen. Pick one level, that's all."
+                : "Finish one level to start a streak."
+      }</p>`;
 
     let recapHtml = "";
     if (recap) {
@@ -485,14 +504,20 @@
     if (next) {
       nextHtml = `
         <button class="continue" data-act="continue">
-          <span class="continue-label">${next.resume ? "Pick up where you left off" : "Up next"}</span>
+          <span class="continue-label">${next.resume ? "Pick up where you left off" : "Just one level"}</span>
           <span class="continue-name">${esc(next.level.name)}</span>
-          <span class="continue-meta">${esc(next.course.title)} · level ${next.n} of ${next.course.levels.length}</span>
+          <span class="continue-meta">${esc(next.course.title)} · about ${levelMins(next.level)} min</span>
           <span class="continue-arrow">${icon.arrow}</span>
         </button>`;
     } else if (courses.length) {
       nextHtml = `<p class="all-done">Every level is done. Replay anything below.</p>`;
     }
+
+    const plan = getPlan();
+    const planHtml = plan
+      ? `<button class="plan-line" data-act="plan"><span>Your plan</span>When ${esc(plan.when)}, I'll ${esc(plan.what)}.</button>`
+      : `<button class="plan-line empty" data-act="plan">+ Make a plan: when will you study?</button>`;
+    const playlist = localStorage.getItem(PLAYLIST_KEY) || "";
 
     const toReview = courses.length ? reviewItems().length : 0;
     const reviewHtml = toReview
@@ -536,9 +561,11 @@
         <button class="icon-btn settings-btn" data-act="settings" aria-label="Appearance">${icon.gear}</button>
       </div>
       <h1 class="hello">${hello}${name ? `,<br><span>${esc(name)}</span>` : ""}</h1>
+      ${planHtml}
       ${stats}
       ${recapHtml}
       ${nextHtml}
+      ${playlist && next ? `<a class="playlist-link" href="${esc(playlist)}" target="_blank" rel="noopener">${icon.music}Play your study playlist</a>` : ""}
       ${reviewHtml}
       <h3 class="section-label">Your courses</h3>
       <div class="covers">${list}</div>
@@ -550,6 +577,7 @@
     const rv = app.querySelector('[data-act="review"]');
     if (rv) rv.onclick = () => { reviewState = null; go("#/review"); };
     app.querySelector('[data-act="make"]').onclick = () => go("#/make");
+    app.querySelector('[data-act="plan"]').onclick = () => go("#/plan");
     const ok = app.querySelector('[data-act="recap-ok"]');
     if (ok) ok.onclick = () => { localStorage.setItem(RECAP_KEY, recap.key); render(); };
     window.scrollTo(0, 0);
@@ -595,6 +623,15 @@
       <h3 class="setting-label">Your name</h3>
       <input class="name-input" data-act="name" type="text" maxlength="24" autocomplete="given-name"
         placeholder="For the greeting" value="${esc(localStorage.getItem(NAME_KEY) ?? "Tami")}">
+      <h3 class="setting-label">Study playlist</h3>
+      <input class="name-input" data-act="playlist" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" value="${esc(localStorage.getItem(PLAYLIST_KEY) || "")}">
+      <p class="setting-note">Music you only play while studying. It shows up when you start.</p>
+      <h3 class="setting-label">Feeling check-in</h3>
+      <div class="segs">
+        <button class="seg${checkinOn() ? " on" : ""}" data-checkin="1">On</button>
+        <button class="seg${checkinOn() ? "" : " on"}" data-checkin="0">Off</button>
+      </div>
+      <p class="setting-note">One tap before your first level of the day.</p>
       <h3 class="setting-label">Colour</h3>
       <div class="swatches">${swatches}</div>
       <h3 class="setting-label">Mode</h3>
@@ -611,6 +648,12 @@
 
     app.querySelector('[data-act="home"]').onclick = () => go("#/");
     app.querySelector('[data-act="name"]').oninput = (e) => localStorage.setItem(NAME_KEY, e.target.value);
+    app.querySelector('[data-act="playlist"]').oninput = (e) => {
+      const v = e.target.value.trim();
+      if (!v) localStorage.removeItem(PLAYLIST_KEY);
+      else if (/^https?:\/\//i.test(v)) localStorage.setItem(PLAYLIST_KEY, v);
+    };
+    app.querySelectorAll("[data-checkin]").forEach((b) => { b.onclick = () => { localStorage.setItem(CHECKIN_ON_KEY, b.dataset.checkin); render(); }; });
     app.querySelectorAll("[data-accent]").forEach((b) => {
       b.onclick = () => { localStorage.setItem(ACCENT_KEY, b.dataset.accent); applyTheme(); render(); };
     });
@@ -949,6 +992,45 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     };
   }
 
+  /* ---------- If-then plan ---------- */
+  const WHEN_PICKS = ["I finish dinner", "I get home from class", "I make my coffee", "I sit down on the bus"];
+  const WHAT_PICKS = ["do one level", "do a quick review", "study for 10 minutes"];
+  let planDraft = null;
+  function renderPlan() {
+    levelState = null;
+    if (!planDraft) planDraft = getPlan() || { when: "", what: "do one level" };
+    const d = planDraft;
+    const chips = (list, field) => list.map((t) => `<button class="pill${d[field] === t ? " on" : ""}" data-${field}="${esc(t)}">${esc(t)}</button>`).join("");
+    app.innerHTML = `
+      <div class="topbar"><button class="icon-btn" data-act="back" aria-label="Back">${icon.back}</button></div>
+      <h1 class="course-title">Your plan</h1>
+      <p class="course-count">Deciding the moment ahead of time makes starting almost automatic.</p>
+      <h3 class="setting-label">When…</h3>
+      <div class="pills plan-pills">${chips(WHEN_PICKS, "when")}</div>
+      <input class="name-input" data-act="when" type="text" placeholder="or write your own" value="${esc(WHEN_PICKS.includes(d.when) ? "" : d.when)}">
+      <h3 class="setting-label">I'll…</h3>
+      <div class="pills plan-pills">${chips(WHAT_PICKS, "what")}</div>
+      <div class="cue plan-preview"><p class="cue-label">Your plan</p><p>When ${esc(d.when || "___")}, I'll ${esc(d.what || "___")}.</p></div>
+      <div class="actions">
+        <button class="btn primary" data-act="save" ${d.when && d.what ? "" : "disabled"}>Save plan</button>
+        ${getPlan() ? `<button class="btn ghost" data-act="remove">Remove plan</button>` : ""}
+      </div>`;
+    const leave = () => { planDraft = null; go("#/"); };
+    app.querySelector('[data-act="back"]').onclick = leave;
+    app.querySelectorAll("[data-when]").forEach((b) => { b.onclick = () => { d.when = b.dataset.when; render(); }; });
+    app.querySelectorAll("[data-what]").forEach((b) => { b.onclick = () => { d.what = b.dataset.what; render(); }; });
+    const w = app.querySelector('[data-act="when"]');
+    w.oninput = () => {
+      d.when = w.value.trim();
+      app.querySelector(".plan-preview p:last-child").textContent = `When ${d.when || "___"}, I'll ${d.what || "___"}.`;
+      app.querySelector('[data-act="save"]').disabled = !(d.when && d.what);
+      app.querySelectorAll("[data-when]").forEach((b) => b.classList.remove("on"));
+    };
+    app.querySelector('[data-act="save"]').onclick = () => { localStorage.setItem(PLAN_KEY, JSON.stringify(d)); haptic(); leave(); };
+    const rm = app.querySelector('[data-act="remove"]');
+    if (rm) rm.onclick = () => { localStorage.removeItem(PLAN_KEY); leave(); };
+  }
+
   /* ---------- Remember cards (all cue cards of a course) ---------- */
 
   function renderRemember(course) {
@@ -1088,6 +1170,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   function renderLevel(course, level) {
     if (!levelState || levelState.courseId !== course.id || levelState.levelId !== level.id) {
       levelState = { courseId: course.id, levelId: level.id, i: 0, step: null, states: [], finished: false };
+      if (checkinOn() && !checkedInToday()) levelState.checkin = "ask";
       const p = getProgress(course.id);
       p.current = level.id;
       localStorage.setItem(LAST_KEY, JSON.stringify({ course: course.id, level: level.id }));
@@ -1095,6 +1178,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     }
     const st = levelState;
     if (st.finished || st.i >= level.steps.length) return renderLevelDone(course, level);
+    if (st.checkin) return renderCheckin(course, level);
 
     const step = level.steps[st.i];
     if (!st.step) st.step = initStep(step);
@@ -1144,6 +1228,51 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const nc = app.querySelector('[data-act="note-cancel"]');
     if (nc) nc.onclick = () => { noteEdit = null; render(); };
     bindStep(course, level, step, st.step);
+  }
+
+  // "Emotion first": one tap about how starting feels, and a kind reply.
+  const FEELINGS = [
+    { id: "ready", label: "Ready", reply: "Love that. Let's go." },
+    { id: "meh", label: "Meh", reply: "" },
+    { id: "dread", label: "Dreading it", reply: "That feeling is normal, and it usually fades once you start. Just watch the first example. You can stop after that." },
+  ];
+  function renderCheckin(course, level) {
+    const st = levelState;
+    const playlist = localStorage.getItem(PLAYLIST_KEY) || "";
+    const picked = FEELINGS.find((f) => f.id === st.checkin);
+    const reply = picked
+      ? picked.id === "meh"
+        ? `Fair. This one is about ${levelMins(level)} minutes, and you can skip any step.`
+        : picked.reply
+      : "";
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" data-act="back" aria-label="Back">${icon.back}</button>
+        <div class="spacer"></div>
+        <button class="text-btn" data-act="start">Skip</button>
+      </div>
+      <p class="phase">Before you start</p>
+      <h2 class="step-title">How do you feel about studying right now?</h2>
+      <div class="options feelings">${FEELINGS.map((f) =>
+        `<button class="option${picked && picked.id === f.id ? " right" : ""}" data-feel="${f.id}" ${picked ? "disabled" : ""}>${f.label}</button>`).join("")}</div>
+      ${reply ? `<div class="feedback shown"><p>${esc(reply)}</p></div>` : ""}
+      <div class="actions">
+        ${picked ? `<button class="btn primary" data-act="start">Start</button>` : ""}
+        ${playlist ? `<a class="btn ghost" href="${esc(playlist)}" target="_blank" rel="noopener">${icon.music}Play your study playlist</a>` : ""}
+      </div>`;
+    app.querySelector('[data-act="back"]').onclick = () => go("#/");
+    app.querySelectorAll('[data-act="start"]').forEach((b) => {
+      b.onclick = () => { localStorage.setItem(CHECKIN_KEY, dayKey(new Date())); st.checkin = null; render(); };
+    });
+    app.querySelectorAll("[data-feel]").forEach((b) => {
+      b.onclick = () => {
+        st.checkin = b.dataset.feel;
+        localStorage.setItem(CHECKIN_KEY, dayKey(new Date()));
+        if (b.dataset.feel === "dread") { const a = getActivity(); today(a).dread = (today(a).dread || 0) + 1; saveActivity(a); }
+        haptic();
+        render();
+      };
+    });
   }
 
   // Open a level at a given step (used by notes).
