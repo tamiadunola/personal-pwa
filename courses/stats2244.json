@@ -11,87 +11,91 @@
       "steps": [
         {
           "type": "show",
-          "title": "Match the verb in the question to the goal",
+          "title": "What is the study trying to find out?",
           "lines": [
-            "\"Does X improve / change / cause Y?\"     → CAUSATIVE",
-            "\"What percent / what is the mean …?\"    → DESCRIPTIVE",
-            "\"How much will … / build a model to …\"  → PREDICTIVE",
+            "Look at what the research question asks:",
+            "\"Does changing X change Y?\" (improve, reduce, cause, affect)  → CAUSATIVE",
+            "\"What is the percent / average of something in a population?\"  → DESCRIPTIVE",
+            "\"Estimate Y for one person or unit from other information\"  → PREDICTIVE",
             "",
-            "response    = the outcome you measure",
-            "explanatory = what you think explains it (factor)"
+            "Response variable = the outcome the researchers measure",
+            "Explanatory variable = what they think affects it (the factor)"
           ]
         },
         {
           "type": "cue",
-          "text": "Read the question's verb first: it tells you the goal"
+          "text": "Find the research question in the scenario. Its verb tells you the goal."
         },
         {
           "type": "ask",
-          "question": "\"Does a study app raise first-year midterm scores?\" Goal?",
+          "question": "A researcher is conducting a study to address the Research Question, Does using a study app increase first-year students' midterm scores? She gives the app to some students and not others, then compares their midterm scores. What type of research goal is represented by the researcher's research question?",
           "options": [
             {
-              "text": "Causative",
+              "text": "predictive"
+            },
+            {
+              "text": "causative",
               "correct": true
             },
             {
-              "text": "Descriptive"
-            },
-            {
-              "text": "Predictive"
+              "text": "descriptive"
             }
           ],
-          "reason": "\"Raise\" = does changing X change Y."
+          "reason": "\"Increase\" asks whether changing one thing (using the app) changes another (midterm scores). That is cause and effect, so causative. Descriptive would only estimate a number, like the average score. Predictive would estimate one student's score from their information. (Practice question in her style.)"
         },
         {
           "type": "ask",
-          "question": "\"What proportion of Western students own a car?\" Goal?",
+          "question": "Wireless earbuds are very popular, but one challenge is how long their battery lasts between charges. Wireless earbud companies (e.g. Apple, Bose, JBL, Xiaomi, Jabra, Sony, Samsung, Denon, etc.) advertise battery lifespans such as 30 h or 55 h, but are these claims true? A consumer-advocacy group would like to collect data to address the Research Question, What proportion of wireless earbud companies misreport battery life by more than 10%? The advocacy group reaches out to Best Buy (an electronics store), requesting that they provide sets of wireless earbuds produced by different companies that Best Buy carries in their store. Best Buy randomly selects 5 different companies from their stock, and sends a set of earbuds from each company. The advocacy group charges the received earbuds, then uses them continuously until the battery drains completely; the group records the amount of time (in hours) it takes to drain the battery as a measure of battery life. The group compared the time they recorded to the advertised battery lifespan for each company, noting whether the difference was more than 10%. What type of research goal is represented by the advocacy group's research question?",
           "options": [
             {
-              "text": "Descriptive",
+              "text": "predictive"
+            },
+            {
+              "text": "causative"
+            },
+            {
+              "text": "descriptive",
               "correct": true
-            },
-            {
-              "text": "Causative"
-            },
-            {
-              "text": "Predictive"
             }
           ],
-          "reason": "Estimating a number for the population. (W26 Q13 was exactly this.)"
+          "reason": "From W26 Q13. The group wants to estimate one characteristic of a population: a proportion of companies. That is descriptive. It isn't asking WHY companies misreport (not causative), and it isn't predicting the battery-life accuracy of one new company (not predictive)."
         },
         {
           "type": "ask",
-          "question": "\"How much debt will a student have at graduation, from their program and year?\" Goal?",
+          "question": "A bank is conducting a study to address the Research Question, Can a student's program and year of study be used to estimate how much debt that student will have at graduation? The bank collects program, year of study and final debt for past graduates and builds a model. What type of research goal is represented by the bank's research question?",
           "options": [
             {
-              "text": "Predictive",
+              "text": "predictive",
               "correct": true
             },
             {
-              "text": "Descriptive"
+              "text": "causative"
             },
             {
-              "text": "Causative"
+              "text": "descriptive"
             }
           ],
-          "reason": "Building a model to predict Y for a unit."
+          "reason": "The goal is to estimate Y (debt) for an individual student from other variables, which is prediction. It isn't asking whether the program causes debt. (Practice question in her style.)"
         },
         {
           "type": "ask",
-          "question": "Phones on the desk vs in another room, then quiz grade. The response is…",
+          "question": "Researchers are collecting data to address the Research Question, Does the location of a student's phone during a quiz (on the desk or in another room) affect the student's quiz grade? Students write a quiz either with their phone on the desk or with their phone in another room, and the researchers record each student's quiz grade. What term best describes the variable, quiz grade, based on the information provided?",
           "options": [
             {
-              "text": "quiz grade",
+              "text": "factor of interest"
+            },
+            {
+              "text": "covariate"
+            },
+            {
+              "text": "stratifying variable"
+            },
+            {
+              "text": "response",
               "correct": true
-            },
-            {
-              "text": "phone location"
-            },
-            {
-              "text": "the students"
             }
           ],
-          "reason": "Response = the outcome measured. Phone location is the explanatory variable."
+          "reason": "The response is the outcome that is measured at the end: quiz grade. The factor of interest is phone location, the thing being compared. A covariate is an extra recorded variable, and a stratifying variable is used to pick the sample. Neither fits quiz grade. (Practice question in her style.)"
         }
       ]
     },
@@ -103,95 +107,106 @@
       "steps": [
         {
           "type": "show",
-          "title": "ER nurse study (SU26 Q1)",
+          "title": "Who the study is about (ER nurse study, SU26 Q1)",
           "lines": [
-            "want to know about:   ER nurses in North America   → POPULATION",
-            "list drawn from:      ER nurses in the Johns Hopkins database   → FRAME",
-            "who actually replied: the 420 respondents   → SAMPLE",
+            "Researchers want to learn about ER nurses in North America.",
+            "They randomly picked nurses from the Johns Hopkins database. 420 replied.",
             "",
-            "frame = the actual LIST or source you pick from"
+            "POPULATION = the whole group they want to learn about → ER nurses in North America",
+            "SAMPLING FRAME = the actual list they picked from → ER nurses in the Johns Hopkins database",
+            "SAMPLE = the units they actually got data from → the 420 nurses who replied"
           ]
         },
         {
           "type": "cue",
-          "text": "Population = who you want. Frame = the list you pick from. Sample = who you got"
+          "text": "Population = who they want to learn about. Frame = the list they picked from. Sample = who they got data from."
         },
         {
           "type": "ask",
-          "question": "Want: all Western science undergrads. Emailed: the CS mailing list. The CS list is…",
+          "question": "Hospital administrators are conducting a study to address the Research Question, What proportion of emergency room (ER) nurses in North America experience symptoms of severe work-related burnout? The administrators are partnering with the John Hopkins Health System, a not-for-profit community that has members in multiple hospitals and health centres. The administrators use the John Hopkins database of ER nurses in the Health System. After categorizing those nurses by speciality (e.g. pediatric, intensive care, disaster response, etc.), the administrators randomly select 3 specialities: disaster response, pediatric, and post-anesthesia. From those nurses in those specialities, the administrators contact 50% and administer a questionnaire to assess burnout symptoms. Of the nurses contacted, 420 respond to the questionnaire. Which of the following best describes the sampling frame in this study?",
           "options": [
             {
-              "text": "the sampling frame",
+              "text": "Emergency room nurses working in North America"
+            },
+            {
+              "text": "Emergency room nurses in the John Hopkins database",
               "correct": true
             },
             {
-              "text": "the population"
+              "text": "Emergency room nurses with disaster response, pediatric, and post-anesthesia specialities"
             },
             {
-              "text": "the sample"
+              "text": "Emergency room nurses who responded to the questionnaire provided"
             }
           ],
-          "reason": "The list you actually drew from."
+          "reason": "From SU26 Q1. The sampling frame is the list the nurses were picked from: the John Hopkins database. ER nurses in North America are the population. The three specialities were chosen after the frame was built. The nurses who responded (420) are the sample."
         },
         {
           "type": "ask",
-          "question": "Same study: which bias is clearest?",
+          "question": "The five-lined skink is Ontario's only native lizard species; the 'Carolinian population' lives under woody debris and rocks in natural woodlands, but is also known to inhabit construction sites. Conservation biologists at Queen's University are concerned that this population is at risk because of reduced genetic diversity. These biologists intend to quantify the genetic diversity of the Carolinian population. For natural woodlands in the area known to house the lizard, the biologists will set down a grid (to divide the woodland into search areas), and use systematic sampling along the grid to collect a sample of lizards from under woody debris and rocks. They will take a blood sample from the chosen lizards for genetic analysis. Which of the following statistical problems is most definitely present in the described scenario?",
           "options": [
             {
-              "text": "undercoverage (frame leaves out non-CS students)",
+              "text": "Undercoverage bias",
               "correct": true
             },
             {
-              "text": "sampling bias"
-            },
-            {
-              "text": "confounding"
+              "text": "Confounding"
             }
           ],
-          "reason": "Undercoverage = a FRAME problem. Sampling bias = favouring units when picking from the frame."
+          "reason": "From self-assessment 4.5 Q5. The population includes lizards on construction sites, but the plan only samples woodlands. So part of the population can never be picked: undercoverage. There is no confounding, because the study is only describing genetic diversity and isn't comparing groups or looking at an effect on a response."
         },
         {
           "type": "ask",
-          "question": "Earbud study: Best Buy's earbud companies were the pool, 5 were chosen. Best Buy's companies are…",
+          "question": "Wireless earbuds are very popular, but one challenge is how long their battery lasts between charges. Wireless earbud companies (e.g. Apple, Bose, JBL, Xiaomi, Jabra, Sony, Samsung, Denon, etc.) advertise battery lifespans such as 30 h or 55 h, but are these claims true? A consumer-advocacy group would like to collect data to address the Research Question, What proportion of wireless earbud companies misreport battery life by more than 10%? The advocacy group reaches out to Best Buy (an electronics store), requesting that they provide sets of wireless earbuds produced by different companies that Best Buy carries in their store. Best Buy randomly selects 5 different companies from their stock, and sends a set of earbuds from each company. The advocacy group charges the received earbuds, then uses them continuously until the battery drains completely; the group records the amount of time (in hours) it takes to drain the battery as a measure of battery life. The group compared the time they recorded to the advertised battery lifespan for each company, noting whether the difference was more than 10%. Which of the following descriptions is the sampling frame used by the consumer-advocacy group?",
           "options": [
             {
-              "text": "the sampling frame",
+              "text": "Wireless earbuds"
+            },
+            {
+              "text": "Companies that make wireless earbuds"
+            },
+            {
+              "text": "Wireless earbud companies that Best Buy carries in their store.",
               "correct": true
             },
             {
-              "text": "the population"
-            },
-            {
-              "text": "the sample"
+              "text": "Five sets of earbuds that Best Buy provided from their store."
             }
           ],
-          "reason": "W26 Q12. Population = all earbud companies."
+          "reason": "From W26 Q12. The research question is about companies. All companies that make earbuds are the population. Only the companies Best Buy carries had a chance to be picked, so that list is the sampling frame. The five sets of earbuds are the sample."
         },
         {
           "type": "show",
-          "title": "Three words she separates",
+          "title": "Words that sound alike (she tests these)",
           "lines": [
-            "parameter  = the true population number (fixed, unknown)   e.g. μ, p, β",
-            "estimator  = the RULE / formula   e.g. the sample proportion",
-            "estimate   = the NUMBER from one sample   e.g. 0.34"
+            "PARAMETER = the true number for the whole population (fixed, but unknown)",
+            "   e.g. the true proportion of ALL shoppers who prefer brand A",
+            "ESTIMATOR = the formula or rule you apply to a sample",
+            "   e.g. \"the sample proportion\" (number who prefer A ÷ n)",
+            "ESTIMATE = the actual number you get from your one sample",
+            "   e.g. 0.34",
+            "STATISTIC = any number calculated from a sample (true, but less specific)"
           ]
         },
         {
           "type": "ask",
-          "question": "A survey finds 0.34 of shoppers prefer brand A, used as a best guess for all shoppers. 0.34 is…",
+          "question": "A cybersecurity researcher at Instagram is collecting data for the Research Question, What proportion of Instagram user accounts have enabled multi-factor authentication (MFA)? The researcher randomly selects 1,000 accounts from the Instagram user account database. After reviewing the user profiles, she finds that 340 accounts have MFA enabled. She calculates the proportion of users with MFA, and obtains the value 0.34. The researcher reports this proportion to Instagram's executive board as a best guess of the actual proportion of MFA-enabled accounts, suggesting that Instagram work to promote implementing MFA among users to improve security. Which of the following vocabulary terms best describes the value 0.34 in this context?",
           "options": [
             {
-              "text": "an estimate",
+              "text": "statistic"
+            },
+            {
+              "text": "parameter"
+            },
+            {
+              "text": "estimate",
               "correct": true
             },
             {
-              "text": "the estimator"
-            },
-            {
-              "text": "the parameter"
+              "text": "estimator"
             }
           ],
-          "reason": "SU26 Q6. \"Statistic\" is true but too broad: pick the most specific word."
+          "reason": "From SU26 Q6. 0.34 is the number from her one sample, used as a guess for the population, so it's an estimate. \"Statistic\" is also true but less specific. The estimator is the formula (the sample proportion). The parameter is the true, unknown proportion for all accounts."
         }
       ]
     },
@@ -203,112 +218,123 @@
       "steps": [
         {
           "type": "show",
-          "title": "Spot the strategy",
+          "title": "Sampling strategies (how the units were picked)",
           "lines": [
-            "SRS          every sample of size n equally likely",
-            "stratified   split into groups, take SOME from EVERY group",
-            "cluster      split into groups, take ALL from SOME groups",
-            "systematic   random start, then every k-th  (k = N/n)"
+            "SIMPLE RANDOM (SRS): pick units straight from the whole list, all equally likely",
+            "STRATIFIED: split into groups by a trait, randomly pick SOME from EVERY group",
+            "CLUSTER: split into groups, randomly pick SOME groups, take EVERY unit in them",
+            "SYSTEMATIC: random starting point, then every k-th unit (k = N ÷ n)"
           ]
         },
         {
           "type": "cue",
-          "text": "Some from every group = stratified. All from some groups = cluster"
+          "text": "Some from every group = stratified. Everyone from some groups = cluster."
         },
         {
           "type": "ask",
-          "question": "40 of 5,000 projects picked at random, then EVERY file in each checked.",
+          "question": "A software engineer is conducting a study to address the Research Question, What proportion of source code files in open-source software repositories contain critical security vulnerabilities? The engineer obtains access to a platform hosting 5,000 independent open-source software projects. The engineer randomly selects 40 of the software projects. For each of the selected projects, the engineer reviews each source code file contained within the project for security vulnerabilities. Which of the following best describes the sampling strategy used by the engineer?",
           "options": [
             {
-              "text": "cluster",
+              "text": "cluster sampling",
               "correct": true
             },
+            {
+              "text": "stratified sampling"
+            },
+            {
+              "text": "systematic sampling"
+            },
+            {
+              "text": "simple random sampling"
+            }
+          ],
+          "reason": "From SU26 Q2. The projects are the groups. Only some projects were picked, and EVERY file inside them was checked: cluster. Stratified would check some files from EVERY project. Systematic would be every k-th file. SRS would pick files straight from all the files."
+        },
+        {
+          "type": "ask",
+          "question": "An environmentalist collected data to address the Research Question, What proportion of days in a year experience wind speeds high enough to require temporary shutdown of wind turbines in Ontario? The environmentalist randomly selected a day during the first two weeks of January 2024, as well as a day every two weeks thereafter, resulting in a total of 26 days from the year. The environmentalist reached out to Bow Lake Wind Facility (a partnership between the Batchewana First Nation of Ojibways and BluEarth Renewables); the Facility owns and operates a wind turbine farm in Ontario. The environmentalist requested information from the Facility about the 26 days: which of those 26 days had the turbines shut down due to high wind speeds, along with the maximal recorded wind speed on those days. What is the best description of the sampling strategy used by the environmentalist?",
+          "options": [
             {
               "text": "stratified"
             },
             {
-              "text": "systematic"
-            }
-          ],
-          "reason": "SU26 Q2. All units from some groups."
-        },
-        {
-          "type": "ask",
-          "question": "Random start day, then every two weeks.",
-          "options": [
+              "text": "simple random"
+            },
             {
               "text": "systematic",
               "correct": true
-            },
-            {
-              "text": "SRS"
             },
             {
               "text": "cluster"
             }
           ],
-          "reason": "W26 Q4."
+          "reason": "From W26 Q4. A random start, then a fixed gap (every two weeks): systematic. It's not SRS, because once the first day is picked, every other day is already decided. It's not stratified or cluster, because the days weren't grouped first."
         },
         {
           "type": "ask",
-          "question": "4,000 patients in arrival order, random start, then every 20th.",
+          "question": "A hospital administrator is conducting a study to address the Research Question, What proportion of patients admitted to the hospital this year had a hospital-acquired infection? The hospital has an admissions list of 4,000 patients in the order they arrived. The administrator randomly picks a starting patient, then selects every 20th patient after that. What is the best description of the sampling strategy used by the administrator?",
           "options": [
+            {
+              "text": "stratified"
+            },
+            {
+              "text": "simple random"
+            },
             {
               "text": "systematic",
               "correct": true
             },
             {
-              "text": "stratified"
-            },
-            {
-              "text": "SRS"
+              "text": "cluster"
             }
           ],
-          "reason": "Random start + fixed gap."
+          "reason": "A random start, then every 20th patient = systematic. 4000 ÷ 20 = 200 patients end up in the sample. (Practice question in her style.)"
         },
         {
           "type": "show",
-          "title": "Probability vs random (she separates these)",
+          "title": "Did chance pick, and were the chances equal?",
           "lines": [
-            "PROBABILITY sampling = impartial chance picks the units",
-            "   inside it:  RANDOM     = every unit has the SAME chance",
-            "               NON-RANDOM = chances are unequal",
-            "NON-PROBABILITY = haphazard or purposeful (no chance used)"
+            "Q1: Did chance (random number generator, names from a hat) decide who's in?",
+            "   NO → NON-PROBABILITY sampling (volunteers, researcher picks, whoever's nearby)",
+            "   YES → PROBABILITY sampling. Go to Q2.",
+            "Q2: Did every unit have the SAME chance of being picked?",
+            "   YES → RANDOM sampling",
+            "   NO → NON-RANDOM sampling (chance was used, but the chances were unequal)"
           ]
         },
         {
           "type": "ask",
-          "question": "Group by age (65–74, 75+), take a HIGHER percentage from 75+. Her label?",
+          "question": "A team of public health researchers is investigating whether a new high-dose influenza vaccine reduces the incidence of flu-related hospitalizations in older adults compared to the standard vaccine. To select participants, the researchers obtain a registry of all adults aged 65 and older enrolled in a regional health network (N = 12000). They group the registry by age bracket (65–74 and 75+) and use a pseudo-random number generator to select participants such that a higher percentage of individuals in the 75+ bracket is selected than from the 65–74 bracket (because the older-aged bracket contains fewer individuals). Which of the following vocabulary terms best describes this statement from the Research Scenario: \"They group the registry by age bracket and use a pseudo-random number generator to select participants such that a higher percentage of individuals in the 75+ bracket is selected than from the 65–74 bracket\"?",
           "options": [
             {
-              "text": "non-random sampling",
+              "text": "Non-probability sampling"
+            },
+            {
+              "text": "Random sampling"
+            },
+            {
+              "text": "Non-random sampling",
               "correct": true
-            },
-            {
-              "text": "random sampling"
-            },
-            {
-              "text": "non-probability sampling"
             }
           ],
-          "reason": "SU26 Q18: chance is used (probability), but the chances are unequal → non-random."
+          "reason": "From SU26 Q18 (a matching question). Chance was used, so it isn't non-probability. But someone aged 75+ had a higher chance of being picked than someone aged 65–74, so the chances weren't equal: non-random. (Your prof calls this \"non-random\" even though it's still a probability method.)"
         },
         {
           "type": "ask",
-          "question": "Logins (85,000) sampled instead of users (15,000) with a random generator. Label?",
+          "question": "An app has 15,000 users who logged in 85,000 times last month. A researcher uses a random number generator to pick 300 logins from the list of 85,000 logins, then surveys the user behind each login. Which term best and most specifically describes this sampling?",
           "options": [
             {
-              "text": "non-random probability sampling",
+              "text": "Non-random probability sampling",
               "correct": true
             },
             {
-              "text": "simple random sampling"
+              "text": "Simple random sampling"
             },
             {
-              "text": "non-probability sampling"
+              "text": "Non-probability sampling"
             }
           ],
-          "reason": "Activity 1: frequent users get more chances, so unequal chances."
+          "reason": "From Activity 1. A random number generator was used, so it's probability sampling. But someone who logged in 50 times had 50 chances to be picked, and someone who logged in once had 1 chance. Unequal chances = non-random."
         }
       ]
     },
@@ -320,126 +346,137 @@
       "steps": [
         {
           "type": "show",
-          "title": "Confounder = TWO conditions",
+          "title": "Confounding variable: needs BOTH conditions",
           "lines": [
-            "1. associated with the factor of interest",
+            "1. It's linked to the factor (the groups being compared differ on it)",
             "AND",
-            "2. related to the response",
-            "→ you can't separate its effect from the factor",
+            "2. It affects the response",
+            "→ then you can't tell whether the factor or this variable caused the difference",
             "",
-            "ex: growers CHOSE their treatment, coastal growers chose the extract.",
-            "weather ↔ treatment ✓   weather ↔ yield ✓   → confounding (SU26 Q4)"
+            "SU26 Q4: farmers CHOSE their own treatment, and coastal farmers chose the extract.",
+            "Weather differs between the treatment groups ✓   Weather affects crop yield ✓",
+            "→ weather is a confounding variable"
           ]
         },
         {
           "type": "cue",
-          "text": "Confounder: linked to BOTH the factor and the response"
+          "text": "Confounder = linked to the groups AND affects the response. It needs both."
         },
         {
           "type": "ask",
-          "question": "Bikers vs walkers, heart rate. Bikers are younger, and younger people have lower heart rates. Age is…",
+          "question": "An agricultural scientist is conducting a study to address the Research Question, Does applying a natural seaweed extract increase the crop yield of commercial tomato plants grown in San Francisco? The scientist obtains a list of all registered commercial tomato growers in the San Francisco region. She randomly selects 10 growers from the list. Each selected grower is asked whether they would like to try the natural seaweed extract on their crops, or, use a standard chemical fertilizer. Of the 6 growers opting for the natural seaweed extract, most are located along the coast where they are subjected to cooler temperatures and foggier conditions. The remaining growers using the standard chemical fertilizer tended to be located more inland. The scientist requested that each grower track the crop yield (in kg) of their tomato plants during the growing season. The results indicate that crops grown with the natural seaweed extract tended to produce fewer tomatoes. Which of the following concerns is explicitly illustrated in this scenario?",
           "options": [
             {
-              "text": "a confounding variable",
+              "text": "undercoverage bias"
+            },
+            {
+              "text": "confounding",
               "correct": true
             },
             {
-              "text": "a covariate"
+              "text": "sampling bias"
             },
             {
-              "text": "the response"
+              "text": "sampling error"
             }
           ],
-          "reason": "Linked to the factor (biking) AND the response."
+          "reason": "From SU26 Q4. Growers chose their own treatment, and coastal growers chose the extract. So weather differs between the two groups (condition 1) and weather affects yield (condition 2). That is confounding: you can't tell whether the extract or the weather caused the lower yield. The growers were picked at random from a full list, so it isn't undercoverage or sampling bias."
         },
         {
           "type": "ask",
-          "question": "Steepness affects heart rate, but every steepness level appears at every distance. Confounder for distance?",
+          "question": "Researchers measure hikers' heart rates on short, medium and long trails to see whether trail distance affects heart rate. Each distance group includes a mix of flat, moderate and steep trails. Steep trails raise heart rate. Is there evidence that steepness is a confounding variable?",
           "options": [
             {
-              "text": "No: it isn't linked to distance (condition 1 fails)",
+              "text": "No: every distance group has the same mix of steepness, so steepness isn't linked to distance",
               "correct": true
             },
             {
-              "text": "Yes: it affects heart rate"
+              "text": "Yes: steepness affects heart rate"
             }
           ],
-          "reason": "Your midterm Q10. Both conditions are needed."
+          "reason": "Based on your midterm Q10 (the real question showed the data; this wording is mine). Condition 2 holds: steepness affects heart rate. Condition 1 fails: steepness isn't linked to distance, because every distance has flat, moderate and steep trails. Both are needed, so no confounding."
         },
         {
           "type": "show",
-          "title": "Three tools",
+          "title": "Making a fair comparison",
           "lines": [
-            "replication    many units per group → rules out chance",
-            "control        hold constant / BLOCK / record a covariate",
-            "randomization  chance assigns treatments → handles UNKNOWN variables",
+            "REPLICATION = many units in each group (so chance differences average out)",
+            "CONTROL = hold a variable the same, BLOCK on it, or record it as a covariate",
+            "RANDOMIZATION = chance decides who gets which treatment (balances unknown variables)",
             "",
-            "block   = groups used when ASSIGNING treatments",
-            "stratum = groups used when SELECTING the sample"
+            "STRATIFYING variable = groups used to PICK the sample",
+            "BLOCKING variable = groups used to HAND OUT treatments, after the sample is picked",
+            "COVARIATE = a variable that's just RECORDED (not used to pick or to assign)"
           ]
         },
         {
           "type": "ask",
-          "question": "Shell-length groups formed AFTER selection, treatments randomized inside each group. Shell length is a…",
+          "question": "A marine biologist is conducting a study to address the Research Question, Does the concentration of microplastics in coastal seawater affect the filter-feeding rate of blue mussels? The biologist identifies three coastal regions that differ in human population density (high, medium, and low). For each region, she collects 25 wild blue mussels from 5 metres off the shoreline. The mussels are transferred to a marine laboratory where they are grouped according to initial shell length (small, medium, or large). Mussels from each initial shell-length category are randomly distributed to tanks containing water with either a low or high concentration of microplastics. After 48 hours, she measures the total volume of seawater filtered per hour by each mussel. What term best describes the variable, initial shell length, based on the information provided?",
           "options": [
             {
+              "text": "stratifying variable"
+            },
+            {
+              "text": "factor of interest"
+            },
+            {
+              "text": "response variable"
+            },
+            {
               "text": "blocking variable",
+              "correct": true
+            }
+          ],
+          "reason": "From SU26 Q3. The shell-length groups were made AFTER the mussels were collected, and treatments were randomly assigned inside each group, so shell length is a blocking variable. Population density (the regions) was the stratifying variable, because it was used to pick the sample. The factor is microplastic concentration and the response is volume filtered per hour."
+        },
+        {
+          "type": "ask",
+          "question": "Researchers are collecting data to address the Research Question, Are student weekly quiz scores impacted by the location in which students typically study? The researchers recruited students enrolled in first-year chemistry. Each student was asked to report their preferred location where they most often study: the library, their home, or, a coffee shop. The researchers also asked students to report whether they consider themselves morning focused or evening focused learners, as well as their employment status (i.e. if they work at a job during the semester or not). At the end of the 5th week in the course, the researchers obtained that week's quiz scores for each student. They analysed these data to address the Research Question. What term best describes the variable, employment status, based on the information provided?",
+          "options": [
+            {
+              "text": "factor of interest"
+            },
+            {
+              "text": "covariate",
               "correct": true
             },
             {
               "text": "stratifying variable"
             },
             {
-              "text": "covariate"
+              "text": "response"
             }
           ],
-          "reason": "SU26 Q3. Formed for assignment, not selection."
-        },
-        {
-          "type": "ask",
-          "question": "Vitamin D intake is recorded, but it isn't the factor or the response. It's a…",
-          "options": [
-            {
-              "text": "covariate",
-              "correct": true
-            },
-            {
-              "text": "confounder"
-            },
-            {
-              "text": "block"
-            }
-          ],
-          "reason": "SU26 Q18. Just recorded."
+          "reason": "From W26 Q3. Employment status was recorded and could affect quiz scores, but it isn't the factor being studied (study location) and it isn't the outcome (quiz score). That makes it a covariate. It isn't a stratifying variable, because nothing says it was used to pick the sample."
         },
         {
           "type": "show",
-          "title": "Blocking design (your midterm Q8)",
+          "title": "Designing with blocks (your midterm Q8)",
           "lines": [
-            "question: does flower type affect honey production?",
-            "worry variable: microclimate (valley vs hilltop)",
-            "1. split hives into BLOCKS by microclimate",
-            "2. INSIDE each block, randomly assign flower type",
-            "3. measure honey production",
-            "the block = worry variable. the factor = what you assign inside"
+            "Question: does flower type affect how much honey a hive makes?",
+            "Worry: microclimate (valley vs hilltop) also affects honey production",
+            "1. Sort the hives into BLOCKS by microclimate (a valley block, a hilltop block)",
+            "2. INSIDE each block, randomly assign the flower types",
+            "3. Measure honey production and compare flower types within each block",
+            "Block on the worry variable. Randomly assign the factor inside each block."
           ]
         },
         {
           "type": "ask",
-          "question": "Streak app vs plain tracker, fitness after 6 months. Best blocking variable?",
+          "question": "In recent years, health apps have gained popularity to motivate people to increase their daily physical activity. One trend when using these apps is the \"streak\" movement: users complete daily 30-minute step goals to earn digital rewards. Fitness influencers and app developers claim that making a competition out of daily steps is better than just tracking movement; critics argue that the novelty wears off and that rewards do not result in measurable fitness gains. A researcher designs a study to address the Research Question, Does using a \"streak\" app lead to improved aerobic fitness over a 6-month period? She will randomly assign adults to a streak app or a plain activity tracker, and she knows that fitness at the start of the study varies a lot between people. Which variable should she use to form blocks in her design?",
           "options": [
             {
-              "text": "baseline fitness",
+              "text": "Baseline fitness (fitness at the start of the study)",
               "correct": true
             },
             {
-              "text": "app type"
+              "text": "App type (streak app or plain activity tracker)"
             },
             {
-              "text": "fitness after 6 months"
+              "text": "Aerobic fitness after 6 months"
             }
           ],
-          "reason": "SU26 Q19. Block on what strongly affects the response but isn't the factor."
+          "reason": "Based on SU26 Q19 (a written question; this multiple-choice version is mine). Block on a variable that strongly affects the response but isn't the factor. Starting fitness strongly affects fitness 6 months later. App type is the factor of interest, which you randomly assign INSIDE each block. Fitness after 6 months is the response variable."
         }
       ]
     },
@@ -451,76 +488,97 @@
       "steps": [
         {
           "type": "show",
-          "title": "The question to ask",
+          "title": "Independent or paired? Ask this:",
           "lines": [
-            "Is each response LINKED 1-to-1 to another response?",
-            "  same unit measured under every condition → MATCHED / PAIRED",
-            "  different units in each group            → INDEPENDENT",
-            "then count the groups: two, or more than two"
+            "Is each measurement linked to a specific measurement in another group?",
+            "  The SAME unit is measured under every condition → MATCHED / PAIRED groups",
+            "  DIFFERENT units are in each group → INDEPENDENT groups",
+            "Then count the groups: two, or more than two"
           ]
         },
         {
           "type": "cue",
-          "text": "Same units under every condition = paired. Different units = independent"
+          "text": "Same units in every condition = paired. Different units in each group = independent."
         },
         {
           "type": "ask",
-          "question": "Three algorithms, every house run through all three.",
+          "question": "A real estate agent has learned that computer algorithms can be used to help assign property values. To help determine which algorithm (PropPrice, Valor, or HomeMetric) he should use, he is conducting a study to address the Research Question, Which online property-valuation algorithm produces the most accurate estimate of market value for residential properties? The agent uses a sample of 60 recently sold homes from a regional housing database. He provides input about each house's characteristics (e.g., size, location, number of bedrooms, etc.) into each algorithm and obtains a dollar value from each algorithm for the properties. He then compares the algorithm-generated property values to the actual selling price of each property. What is the best description of the comparison groups for this study?",
           "options": [
             {
-              "text": "more than two matched groups",
+              "text": "two independent comparison groups"
+            },
+            {
+              "text": "two matched / paired comparison groups"
+            },
+            {
+              "text": "more than two independent comparison groups"
+            },
+            {
+              "text": "more than two matched / paired comparison groups",
               "correct": true
-            },
-            {
-              "text": "more than two independent groups"
-            },
-            {
-              "text": "two paired groups"
             }
           ],
-          "reason": "SU26 Q7. Each house links its three values."
+          "reason": "From SU26 Q7. Each house gets a price from all three algorithms, so the three prices for one house are linked. Three algorithms = more than two groups. So: more than two matched / paired groups."
         },
         {
           "type": "ask",
-          "question": "Three packaging types, each portion in one bag only, weighed at start and end.",
+          "question": "Kellogg's food company is exploring new methods for food packaging. They are conducting a study to address the Research Question, Does the type of packaging material influence how quickly moisture escapes from stored dry food? Kellogg's hired an independent researcher to design and conduct the study. The researcher obtained 1 kg of Kellogg's Rice Krispies cereal. She divided the cereal into 100 equal sized portions, and recorded the mass of each portion (in grams) on a scale. She sealed each portion in a different type of packaging material: either a thin plastic bag, a waxed paper bag, or a compostable fiber bag. Each sealed portion was placed in a cupboard for 60 days. At the end of the 60 days, she recorded the mass of each portion (in grams). She used the difference between the initial mass and the final mass for the portions as an indicator of moisture loss during food storage. Considering the data collected, what is the best description of the comparison groups that the researcher used to answer Kellogg's Research Question?",
           "options": [
             {
-              "text": "more than two independent groups",
-              "correct": true
+              "text": "Two matched/paired comparison groups"
             },
             {
-              "text": "more than two matched groups"
+              "text": "Two independent comparison groups"
+            },
+            {
+              "text": "More than two matched/paired comparison groups"
+            },
+            {
+              "text": "More than two independent comparison groups",
+              "correct": true
             }
           ],
-          "reason": "W26 Q6. Weighing twice only builds the response (mass lost)."
+          "reason": "From W26 Q6. Each portion is sealed in only one type of bag, so different portions are in each of the three groups: independent. Weighing each portion twice is just how the response (mass lost) is calculated. It doesn't link portions across the bag types."
         },
         {
           "type": "ask",
-          "question": "25 hikers on low-ozone days, 25 DIFFERENT hikers on high-ozone days.",
+          "question": "A study was performed to look at the effect of ozone exposure on change in pulmonary function. Fifty (50) hikers were recruited into the study. Twenty-five (25) of the participants hiked on days with low-ozone exposure, and the other twenty-five (25) hiked on days with high-ozone exposure. After their hikes, the change in pulmonary function was recorded for each participant (measured in forced expiratory volume, as litres per second) to evaluate the effect of different ozone exposures. Consider the data obtained from the above research scenario; when analysing these data, what is the best description of the \"samples\" (i.e. comparison groups) involved?",
           "options": [
             {
-              "text": "two independent groups",
+              "text": "one sample"
+            },
+            {
+              "text": "matched pairs"
+            },
+            {
+              "text": "two independent comparison groups",
               "correct": true
             },
             {
-              "text": "two paired groups"
+              "text": "none of the above"
             }
           ],
-          "reason": "Self-assessment 11.4 Q7."
+          "reason": "From self-assessment 11.4 Q7. Different hikers are in each group, so nothing links a value in one group to a value in the other: two independent comparison groups."
         },
         {
           "type": "ask",
-          "question": "Same children do a task in quiet and with music.",
+          "question": "A psychologist wants to find out whether listening to background music affects how fast children can complete a short puzzle. He recruits a sample of children and has each child solve two versions of the same type of puzzle. One puzzle is completed in a quiet room, and the other is completed while music is playing through headphones for the child. The order of the two conditions is randomized. For every child, the psychologist records the time (t, in seconds) taken to complete the puzzle under each condition. What is the best description of the comparison groups for this study?",
           "options": [
             {
-              "text": "two paired groups",
+              "text": "two independent comparison groups"
+            },
+            {
+              "text": "two matched / paired comparison groups",
               "correct": true
             },
             {
-              "text": "two independent groups"
+              "text": "more than two independent comparison groups"
+            },
+            {
+              "text": "more than two matched / paired comparison groups"
             }
           ],
-          "reason": "W26 Q11. Analyse one column of differences."
+          "reason": "From W26 Q11 (her question asked about the Normality check; this asks about the groups). Every child is measured under both conditions, so each child's two times are linked: two matched / paired groups. You analyse one column of differences."
         }
       ]
     },
@@ -532,112 +590,122 @@
       "steps": [
         {
           "type": "show",
-          "title": "Pick by variable types",
+          "title": "Pick the graph from the variable types",
           "lines": [
-            "two categorical              → mosaic plot, side-by-side bar",
-            "one quantitative             → histogram, boxplot, stripchart",
-            "quant response + categories  → means plot or boxplot (never a bar graph)",
-            "two quantitative             → scatterplot",
-            "ordered rating 1–5           → categorical: percentages + bar graph"
+            "Two categorical variables → mosaic plot or side-by-side bar graph",
+            "One quantitative variable → histogram, boxplot or stripchart",
+            "Quantitative response across categories → means plot or side-by-side boxplots",
+            "   (not a bar graph: bar graphs show counts of categories)",
+            "Two quantitative variables → scatterplot",
+            "Ordered ratings (like 1–5) → treat as categorical: percentages + bar graph"
           ]
         },
         {
           "type": "cue",
-          "text": "Name each variable's type first, then the graph picks itself"
+          "text": "First decide whether each variable is categorical or quantitative. Then the graph follows."
         },
         {
           "type": "ask",
-          "question": "Two categorical variables.",
+          "question": "An exercise physiologist is conducting a study to address the Research Question, Is there an association between an athlete's primary sport type and their choice of post-workout drink? The physiologist interviews a sample of varsity athletes directly after they have competed in their sport. The physiologist records each athlete's sport type as either endurance, power, or team sport, then offers each athlete a post-workout drink. The physiologist makes note of which type of drink they select from among the choices of water, chocolate milk, or protein shake. The physiologist wants to construct a graph of her collected data that can be used to visually answer the research question. Which of the following graph types is most appropriate for the physiologist's purpose?",
           "options": [
-            {
-              "text": "mosaic plot",
-              "correct": true
-            },
             {
               "text": "means plot"
             },
             {
               "text": "scatterplot"
+            },
+            {
+              "text": "stripchart"
+            },
+            {
+              "text": "mosaic plot",
+              "correct": true
             }
           ],
-          "reason": "SU26 Q5."
+          "reason": "From SU26 Q5. Sport type and drink choice are both categorical, so a mosaic plot. A means plot and a stripchart need a quantitative response. A scatterplot needs two quantitative variables."
         },
         {
           "type": "ask",
-          "question": "Visit count across three study locations.",
+          "question": "An ecologist wants to examine how flower colour influences the number of pollinator visits in a community garden (pollinators are typically animals like bees or butterflies). On a series of warm, calm days, the ecologist chooses several plants with flowers that fall into three colour categories: yellow, red, and purple. During a one‑hour observation period for each plant, the ecologist keeps track of how many pollinators land on the flowers of the plant. What type of graph would be appropriate for summarizing the data as collected, for the ecologist's purpose?",
           "options": [
             {
-              "text": "means plot",
-              "correct": true
+              "text": "histogram"
             },
             {
               "text": "bar graph"
             },
             {
-              "text": "histogram"
+              "text": "scatterplot"
+            },
+            {
+              "text": "means plot",
+              "correct": true
             }
           ],
-          "reason": "W26 Q2. Quantitative response across categories."
+          "reason": "From W26 Q2. The number of visits is quantitative and flower colour is categorical, so a means plot (mean visits for each colour). A histogram shows one variable. A bar graph shows counts of categories. A scatterplot needs a quantitative x."
         },
         {
           "type": "ask",
-          "question": "Tiredness on a 1–5 scale, cardio (30 people) vs strength (70).",
+          "question": "An exercise physiologist has collected data to answer the research question, Does type of workout influence how tired people feel the day after? The physiologist recruits a group of students who agree to complete a workout session and answer a quick questionnaire afterwards. Each student is assigned to either complete a cardio workout, or, a strength workout. The day after the workout, the students are asked to indicate their level of tiredness on a scale of 1 = not tired, 2 = slightly tired, 3 = moderately tired, 4 = very tired, or, 5 = extremely tired. The physiologist has summarized the data in Figure 1. Figure 1. Degree of tiredness according to type of workout for 100 student participants (n strength = 70, n cardio = 30). Participants self-reported tiredness for the day after the workout, where 1 = not tired, 2 = slightly tired, 3 = moderately tired, 4 = very tired, or, 5 = extremely tired. The physiologist wants to create some simple numerical summaries of this data, as an alternative to presenting the data in this graph. They have asked you what summary to use. What advice should you give them about their data?",
           "options": [
             {
-              "text": "percentages within each workout type",
+              "text": "The degree of tiredness distribution is clearly left skewed, so use the 5-number summary when describing the spread of the distribution of tiredness."
+            },
+            {
+              "text": "The degree of tiredness distribution for the strength workout is asymmetric, so use a median to summarize that data, but a mean could be used to summarize the tiredness for the cardio workout."
+            },
+            {
+              "text": "The degree of tiredness is categorical, so you can transform the count for each tiredness value into percentages to compare between the workout types.",
               "correct": true
             },
             {
-              "text": "mean and SD"
-            },
-            {
-              "text": "counts"
+              "text": "The degree of tiredness distribution for the cardio workout group is roughly symmetric, so a standard deviation would be suitable for summarizing that distribution."
             }
           ],
-          "reason": "W26 Q10. Ordered categories, and the groups differ in size."
+          "reason": "From W26 Q10. A 1–5 rating is ordered categories, so it's categorical. Skew, median, mean and SD only describe quantitative variables. Use percentages within each workout type, and use percentages (not counts) because the groups are different sizes (30 vs 70)."
         },
         {
           "type": "show",
           "title": "Centre and spread",
           "lines": [
-            "symmetric, no outliers → mean + SD",
-            "skewed or outliers     → median + IQR   (resistant)",
-            "pair them: mean with SD, median with IQR"
+            "Symmetric, no outliers → mean and standard deviation (SD)",
+            "Skewed or has outliers → median and IQR (not pulled by extreme values)",
+            "Pair them: mean goes with SD, median goes with IQR"
           ]
         },
         {
           "type": "ask",
-          "question": "Sleep hours: one peak, long right tail, a few extreme outliers.",
+          "question": "A histogram of students' nightly sleep hours has one peak and a long tail to the right, with a few very large values. Which pair of summaries should you report?",
           "options": [
             {
-              "text": "median and IQR",
+              "text": "Median and IQR",
               "correct": true
             },
             {
-              "text": "mean and SD"
+              "text": "Mean and SD"
             },
             {
-              "text": "mean and IQR"
+              "text": "Mean and IQR"
             }
           ],
-          "reason": "Resistant measures for skew."
+          "reason": "Skewed with outliers, so use the median and IQR, which aren't pulled by extreme values. Never mix them: mean pairs with SD, median pairs with IQR."
         },
         {
           "type": "ask",
-          "question": "A figure caption should…",
+          "question": "Which of the following belongs in a figure caption?",
           "options": [
             {
-              "text": "describe the data, define abbreviations, give n",
+              "text": "A description of the data, definitions of any abbreviations, and the sample size",
               "correct": true
             },
             {
-              "text": "say what the graph shows"
+              "text": "A statement of the pattern, like \"group A is higher than group B\""
             },
             {
-              "text": "interpret the result"
+              "text": "An interpretation of what the result means"
             }
           ],
-          "reason": "Captions never interpret."
+          "reason": "A caption describes what's plotted (variables, units, abbreviations, n). It never interprets or points out the pattern; that goes in the text."
         }
       ]
     },
@@ -649,44 +717,44 @@
       "steps": [
         {
           "type": "show",
-          "title": "Free recall (%): sober 60, 70, 50   alcohol 40, 30, 50",
+          "title": "Free recall (%): sober 60, 70, 50 · alcohol 40, 30, 50",
           "lines": [
-            "EMPTY model: predict the overall mean = 300/6 = 50",
-            "residuals (Y − Ŷ):  10, 20, 0, −10, −20, 0",
-            "SS = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
+            "EMPTY model: predict everyone with the overall mean = 300 ÷ 6 = 50",
+            "Residual = actual − predicted: 10, 20, 0, −10, −20, 0",
+            "SS = sum of squared residuals = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
             "",
-            "TWO-GROUP model:  Y = b₀ + b₁·I   (I = 1 alcohol)",
-            "b₀ = sober mean = 60   b₁ = 40 − 60 = −20",
-            "residuals: 0, 10, −10, 0, −10, 10 → SS = 400"
+            "TWO-GROUP model: Ŷ = b₀ + b₁·I, where I = 1 if alcohol, 0 if sober",
+            "b₀ = sober mean = 60     b₁ = alcohol mean − sober mean = 40 − 60 = −20",
+            "Residuals (from each group's own mean): 0, 10, −10, 0, −10, 10 → SS = 400"
           ]
         },
         {
           "type": "cue",
-          "text": "Residual = actual − predicted. SS = add the squared residuals"
+          "text": "Residual = actual − predicted. SS = add up the squared residuals."
         },
         {
           "type": "ask",
-          "question": "How much of the variation does condition explain?",
+          "question": "Adding condition (sober or alcohol) to the model drops the SS from 1000 to 400. What proportion of the variation in recall does condition explain?",
           "options": [
             {
-              "text": "(1000 − 400)/1000 = 60%",
+              "text": "(1000 − 400) ÷ 1000 = 60%",
               "correct": true
             },
             {
-              "text": "400/1000 = 40%"
+              "text": "400 ÷ 1000 = 40%"
             },
             {
               "text": "1000 − 400 = 600%"
             }
           ],
-          "reason": "Drop in SS ÷ original SS."
+          "reason": "Proportion explained = how much the SS dropped ÷ the starting SS = 600 ÷ 1000 = 60%. The 40% is the part still unexplained."
         },
         {
           "type": "ask",
-          "question": "Three groups (sober, alcohol, MBO). How many indicator variables?",
+          "question": "The study adds a third group, MBO (a mindfulness exercise). Sober is the baseline group. How many indicator variables does the model need?",
           "options": [
             {
-              "text": "2  (k − 1)",
+              "text": "2 (number of groups − 1)",
               "correct": true
             },
             {
@@ -696,64 +764,70 @@
               "text": "1"
             }
           ],
-          "reason": "Sober = (0, 0), alcohol = (1, 0), MBO = (0, 1)."
+          "reason": "With k groups you need k − 1 indicators. The baseline group is when they're all 0. Sober = (0, 0), alcohol = (1, 0), MBO = (0, 1)."
         },
         {
           "type": "ask",
-          "question": "Variance from SS?",
+          "question": "How do you get the sample variance from the sum of squares (SS)?",
           "options": [
             {
-              "text": "SS / (n − 1)",
+              "text": "SS ÷ (n − 1)",
               "correct": true
             },
             {
-              "text": "SS / n"
+              "text": "SS ÷ n"
             },
             {
               "text": "√SS"
             }
           ],
-          "reason": "Adjusts for sample size."
+          "reason": "Variance = SS ÷ (n − 1). Dividing by n − 1 instead of n makes up for the mean being calculated from the same data. Take the square root of the variance to get the SD."
         },
         {
           "type": "ask",
-          "question": "A classmate says the two-group model's variance 110 beats the three-group 125. Fair?",
+          "question": "A classmate fits a two-group model (sober and alcohol only) and gets a variance of 110. The three-group model (sober, alcohol and MBO) has a variance of 125. She says the two-group model is better because 110 is smaller. Is that a fair comparison?",
           "options": [
             {
-              "text": "No: two-group dropped the MBO rows, so different data",
+              "text": "No: the two-group model left out the MBO observations, so the two models use different data",
               "correct": true
             },
             {
-              "text": "Yes: smaller is better"
+              "text": "Yes: the model with the smaller variance is always better"
             }
           ],
-          "reason": "Compare models on the same observations."
+          "reason": "You can only compare models that were fit to the same observations. Dropping the MBO data changes what's being measured, so the two numbers can't be compared."
         },
         {
           "type": "show",
           "title": "Regression line",
           "lines": [
-            "Ŷ = b₀ + b₁x",
-            "b₁ = change in MEAN Y per 1-unit increase in x",
-            "b₀ = predicted Y when x = 0 (may make no sense)"
+            "Ŷ = b₀ + b₁x   (Ŷ = predicted y)",
+            "b₁ (slope) = how much the MEAN of y changes for each 1-unit increase in x",
+            "b₀ (intercept) = predicted y when x = 0 (may not make sense in context)"
           ]
         },
         {
           "type": "ask",
-          "question": "Finger length: Ŷ = 1.1328 + 0.8679x. Observed 7.5 at x = 7.25. Residual?",
+          "question": "A simple linear regression model is fit to some sample data, to predict fourth finger length based on second finger length. Based on the output shown below (Intercept: Estimate 1.1328; Second: Estimate 0.8679), what is the residual associated with someone who has a fourth finger length of 7.5 cm and a second finger length of 7.25 cm?",
           "options": [
             {
-              "text": "7.5 − 7.425 = 0.075",
+              "text": "-0.25"
+            },
+            {
+              "text": "-0.07"
+            },
+            {
+              "text": "0.07",
               "correct": true
             },
             {
-              "text": "7.425 − 7.5"
+              "text": "0.25"
             },
             {
-              "text": "0.8679"
+              "text": "7.43"
             }
           ],
-          "reason": "Self-assessment 12.4 Q3. Predicted = 1.1328 + 0.8679 × 7.25 = 7.425."
+          "reason": "From self-assessment 12.4 Q3. Predicted fourth = 1.1328 + 0.8679 × 7.25 = 7.425. Residual = actual − predicted = 7.5 − 7.425 = 0.075, which rounds to 0.07. Order matters: actual comes first."
         }
       ]
     },
@@ -765,97 +839,107 @@
       "steps": [
         {
           "type": "show",
-          "title": "Judge an estimator",
+          "title": "Judging an estimator",
           "lines": [
-            "bias      → from the EXPECTED VALUE   E(θ̂) = θ means unbiased",
-            "precision → from the VARIANCE         smaller = more precise",
-            "MSE = Var + Bias²   (smaller is better)",
+            "BIAS: look at the expected value. If E(θ̂) = θ, it's unbiased.",
+            "PRECISION: look at the variance. Smaller variance = more precise.",
+            "MSE = Variance + Bias² (smaller MSE = better overall)",
             "",
-            "sample variance ÷ (n − 1): unbiased",
-            "MLE variance    ÷ n:       biased low, by (n − 1)/n"
+            "Sample variance (divides by n − 1): unbiased",
+            "MLE variance (divides by n): biased low; on average it equals (n − 1)/n × σ²"
           ]
         },
         {
           "type": "cue",
-          "text": "Bias lives in the expected value. Precision lives in the variance"
+          "text": "Bias comes from the expected value. Precision comes from the variance."
         },
         {
           "type": "ask",
-          "question": "Option 1: E = θ, Var = σ²/(2n+1). Option 2: E = θ − σ², Var = σ²/(2n−1). Better?",
+          "question": "A data science team is evaluating two options, θ̂₁ and θ̂₂, to estimate a parameter θ using a random sample of size n. Mathematical proofs and simulations reveal the following properties for each option:\nOption 1, θ̂₁: E[θ̂₁] = θ and Var[θ̂₁] = σ² / (2n + 1)\nOption 2, θ̂₂: E[θ̂₂] = θ − σ² and Var[θ̂₂] = σ² / (2n − 1)\nWhich option should the team select and what is the correct reasoning for that choice?",
           "options": [
             {
-              "text": "Option 1: unbiased and lower variance",
+              "text": "Select Option 1, because it is unbiased while having higher precision than Option 2.",
               "correct": true
             },
             {
-              "text": "Option 2: higher variance"
+              "text": "Select Option 2, because its smaller expected value ensures it is less variable than Option 1."
             },
             {
-              "text": "Same"
+              "text": "Select Option 1, because its smaller variance increases the chance that it is unbiased."
+            },
+            {
+              "text": "Select Option 2, because subtracting σ² reduces the sampling variability relative to Option 1."
             }
           ],
-          "reason": "SU26 Q13."
+          "reason": "From SU26 Q13. Option 1: E = θ, so unbiased. Option 2: E = θ − σ², so biased. Dividing by 2n + 1 gives a smaller variance than dividing by 2n − 1, so Option 1 is also more precise. Bias comes from the expected value. Precision comes from the variance. Don't mix them up."
         },
         {
           "type": "ask",
-          "question": "A histogram of 1000 sample proportions (one per quadrat) approximates the…",
+          "question": "A geneticist is researching the frequency of pesticide-resistance in the green peach aphid (an insect) population located in a nature reserve. The geneticist intends to estimate the proportion (p) of pesticide-resistant aphids using a sample proportion (p̂) from her data. The geneticist divides the reserve into 1000 quadrats. From each quadrat, the geneticist obtains a random sample of 100 aphids and calculates a sample proportion. The geneticist creates a histogram to summarize the distribution of the sample proportion values. Which of the following distributions will this histogram best approximate?",
           "options": [
             {
-              "text": "sampling distribution of the estimator",
+              "text": "The sampling distribution of an estimator",
               "correct": true
             },
             {
-              "text": "empirical distribution of one sample"
+              "text": "The empirical distribution of a sample"
             },
             {
-              "text": "population"
+              "text": "The theoretical distribution of the population"
+            },
+            {
+              "text": "The probability distribution of a test statistic"
             }
           ],
-          "reason": "SU26 Q8. Many estimates = sampling distribution."
+          "reason": "From SU26 Q8. Each value is an estimate from a different sample, so the histogram shows how the estimator varies from sample to sample: the sampling distribution of an estimator. An empirical distribution is the data values inside ONE sample."
         },
         {
           "type": "ask",
-          "question": "n = 15. The ÷n variance estimator averages to…",
+          "question": "With n = 15, the MLE variance estimator divides by n instead of n − 1. On average, what does it equal?",
           "options": [
             {
-              "text": "14/15 of σ² (too low)",
+              "text": "(14/15) × σ², so it's too low",
               "correct": true
             },
             {
-              "text": "σ² exactly"
+              "text": "Exactly σ²"
             },
             {
-              "text": "15/14 of σ²"
+              "text": "(15/14) × σ², so it's too high"
             }
           ],
-          "reason": "(n − 1)/n × σ²."
+          "reason": "It averages (n − 1)/n × σ² = 14/15 × σ², which is a bit less than σ². That's why it's biased low."
         },
         {
           "type": "show",
-          "title": "Pivotal quantity (changed this term)",
+          "title": "Pivotal quantity (this topic changed this term)",
           "lines": [
-            "must contain BOTH the parameter θ AND the sample data",
-            "so θ can be isolated in P(a < Q < b) = 0.95",
-            "Ȳ/(s/√n)   no θ    ✗",
-            "θ/√(n+1)   no data ✗"
+            "A pivotal quantity must contain BOTH:",
+            "   • the parameter θ, AND",
+            "   • the sample data (like Yᵢ or Ȳ)",
+            "so you can solve P(a < Q < b) = 0.95 for θ to get an interval.",
+            "Ȳ ÷ (s/√n) → no θ ✗      θ ÷ √(n + 1) → no data ✗"
           ]
         },
         {
           "type": "ask",
-          "question": "Which can be a pivotal quantity?",
+          "question": "A statistician wants to construct a 95% confidence interval for an unknown parameter, θ. They will obtain a random sample of size n for their response variable (Yᵢ) for the purpose of computing the confidence interval. To create an exact confidence interval, she needs to identify a function, Q, to use in writing a probability statement of the form P(a < Q < b) = 0.95, where a and b are constants from a probability density function. Which of the following functions could serve as an appropriate choice for Q?",
           "options": [
+            {
+              "text": "Q = Ȳ ÷ (s/√n)"
+            },
+            {
+              "text": "Q = θ ÷ √(n + 1)"
+            },
             {
               "text": "Q = (n/2)(θ − ΣYᵢ)",
               "correct": true
             },
             {
-              "text": "Ȳ/√n"
-            },
-            {
-              "text": "θ/√(n + 1)"
+              "text": "Q = Ȳ ÷ √n"
             }
           ],
-          "reason": "SU26 Q14. Only one has both θ and the data."
+          "reason": "From SU26 Q14. A pivotal quantity must contain BOTH the parameter θ and the sample data, so you can solve for θ. Only (n/2)(θ − ΣYᵢ) has both. Ȳ ÷ (s/√n) and Ȳ ÷ √n have no θ. θ ÷ √(n + 1) has no data."
         }
       ]
     },
@@ -867,23 +951,23 @@
       "steps": [
         {
           "type": "show",
-          "title": "Recipe",
+          "title": "Bootstrap: how it works",
           "lines": [
-            "1. resample n values FROM YOUR SAMPLE, WITH replacement",
-            "2. compute the estimate",
-            "3. repeat (her demo: 1000 times)",
-            "SE = sd of the bootstrap estimates  → report 51.7% ± 1.1",
-            "90% interval: quantile(x, c(0.05, 0.95))",
-            "95% interval: quantile(x, c(0.025, 0.975))"
+            "1. From YOUR sample, draw n values WITH replacement (some repeat, some get left out)",
+            "2. Calculate the estimate (e.g. the mean) for that resample",
+            "3. Repeat many times (her demo: 1000)",
+            "SE = standard deviation of the 1000 bootstrap estimates",
+            "Report: estimate ± SE, e.g. 51.7% ± 1.1",
+            "90% interval: quantile(x, c(0.05, 0.95))   95%: quantile(x, c(0.025, 0.975))"
           ]
         },
         {
           "type": "cue",
-          "text": "Bootstrap = resample your own sample, with replacement, same n"
+          "text": "Bootstrap = resample your own sample, with replacement, same size n."
         },
         {
           "type": "ask",
-          "question": "1000 resamples, n = 80: mean of means 36.8, sd of means 2.4. Report…",
+          "question": "A sample of 80 students has a mean weekly study time of 36.8 hours. A researcher draws 1000 bootstrap resamples. The standard deviation of the 1000 bootstrap means is 2.4. How should she report the estimate with its standard error?",
           "options": [
             {
               "text": "36.8 ± 2.4",
@@ -896,11 +980,11 @@
               "text": "2.4 ± 36.8"
             }
           ],
-          "reason": "The SE is the sd of the bootstrap estimates."
+          "reason": "The SE is the standard deviation of the bootstrap estimates (2.4). Report estimate ± SE. Don't divide 2.4 by anything; it's already the SE."
         },
         {
           "type": "ask",
-          "question": "Quantiles for a 95% percentile interval?",
+          "question": "Which quantiles of the 1000 bootstrap estimates give a 95% percentile interval?",
           "options": [
             {
               "text": "0.025 and 0.975",
@@ -913,41 +997,41 @@
               "text": "0 and 0.95"
             }
           ],
-          "reason": "2.5% cut from each end."
+          "reason": "Keeping the middle 95% leaves 5% outside, split equally: 2.5% off each end. 0.05 and 0.95 would give a 90% interval."
         },
         {
           "type": "ask",
-          "question": "Same study with n = 320 instead of 80. The SE…",
+          "question": "The researcher repeats the study with 320 students instead of 80. What happens to the standard error?",
           "options": [
             {
-              "text": "shrinks to about half",
+              "text": "It shrinks to about half",
               "correct": true
             },
             {
-              "text": "doubles"
+              "text": "It doubles"
             },
             {
-              "text": "stays the same"
+              "text": "It stays the same"
             }
           ],
-          "reason": "4× the data → SE about 1/√4 = ½."
+          "reason": "The SE shrinks with 1/√n. 4 times the data → the SE is about 1/√4 = ½ as big."
         },
         {
           "type": "ask",
-          "question": "Which is true of a non-parametric bootstrap?",
+          "question": "Which of the following is true of a non-parametric bootstrap?",
           "options": [
             {
-              "text": "resamples come from the original sample, with replacement, size n",
+              "text": "Resamples are drawn from the original sample, with replacement, with the same size n",
               "correct": true
             },
             {
-              "text": "resamples come from the population"
+              "text": "Resamples are drawn from the population"
             },
             {
-              "text": "it assumes Normal data"
+              "text": "It assumes the data come from a Normal distribution"
             }
           ],
-          "reason": "No shape assumed."
+          "reason": "You only have your sample, so you resample from it. Non-parametric means no distribution shape (like Normal) is assumed."
         }
       ]
     },
@@ -959,103 +1043,113 @@
       "steps": [
         {
           "type": "show",
-          "title": "Hypotheses",
+          "title": "Writing hypotheses",
           "lines": [
-            "always about PARAMETERS (μ, β), never ȳ",
-            "H₀ gets the \"=\" sign",
-            "Hₐ direction comes from the prediction:",
-            "  \"differs\" → ≠    \"higher\" → >    \"shorter / lower\" → <"
+            "Always about PARAMETERS (μ, β), never sample values like ȳ",
+            "H₀ (null) has the = sign: no effect / no difference",
+            "Hₐ (alternative) follows the researchers' prediction:",
+            "  \"differs\" → ≠     \"higher / more\" → >     \"shorter / lower / less\" → <"
           ]
         },
         {
           "type": "ask",
-          "question": "AI vs traditional, AI predicted to give SHORTER times.",
+          "question": "Computer scientists are investigating whether a newly developed AI-driven code completion tool reduces the time software engineers need to write a data processing script compared with a traditional syntax-highlighted code editor. Based on preliminary pilot tests of the algorithm's efficiency, the researchers predict that using the AI tool will result in shorter average completion times. The scientists recruit a sample of 60 software engineering students, randomly assigning 30 to use the AI tool (\"AI\") and 30 to use the traditional editor (\"Trad\"). Each student completes the same coding task, and completion time (in minutes) is recorded. Which of the following statistical hypotheses are correct for the hypothesis test that the scientists will conduct to evaluate their prediction?",
           "options": [
             {
-              "text": "H₀: μ_AI − μ_Trad = 0,  Hₐ: μ_AI − μ_Trad < 0",
+              "text": "H₀: ȳ_AI − ȳ_Trad = 0 vs. H_A: ȳ_AI − ȳ_Trad < 0"
+            },
+            {
+              "text": "H₀: μ_AI − μ_Trad = 0 vs. H_A: μ_AI − μ_Trad < 0",
               "correct": true
             },
             {
-              "text": "Hₐ: ȳ_AI < ȳ_Trad"
+              "text": "H₀: μ_AI − μ_Trad = 0 vs. H_A: μ_AI − μ_Trad ≠ 0"
             },
             {
-              "text": "Hₐ: μ_AI − μ_Trad ≠ 0"
+              "text": "H₀: μ_AI − μ_Trad < 0 vs. H_A: μ_AI − μ_Trad ≥ 0"
             }
           ],
-          "reason": "SU26 Q9."
+          "reason": "From SU26 Q9. Use μ (population means), not ȳ (sample means). They predicted shorter times with AI, so AI − Trad is negative: H_A uses <. ≠ is only for \"differs\" with no direction. And the null always has the = sign."
         },
         {
           "type": "ask",
-          "question": "Debt is $19,500. The council thinks it's much less.",
+          "question": "It has been reported that the average student graduating with a bachelor's degree left school with a debt of $19,500. The student council at a large university feels that the school's recent graduates have a debt much less than this, so it conducts a study of 50 randomly selected graduates, and finds the mean debt is $17,900. What would the alternative hypothesis be for this test?",
           "options": [
             {
-              "text": "Hₐ: μ < 19500",
+              "text": "μ < 19500",
               "correct": true
             },
             {
-              "text": "Hₐ: ȳ < 19500"
+              "text": "Ȳ ≤ 17900"
             },
             {
-              "text": "Hₐ: μ ≤ 19500"
+              "text": "Ȳ < 19,500"
+            },
+            {
+              "text": "μ ≠ 19500"
             }
           ],
-          "reason": "Self-assessment 11.4 Q6."
+          "reason": "From self-assessment 11.4 Q6. Hypotheses are about the parameter μ, not the sample mean Ȳ. The council thinks the debt is much LESS, so the alternative is one-sided: <. ≤ has an equals part, which we don't use in H_A. 17,900 is the sample result, so it can't be the value you test against. ≠ is allowed in general, but it doesn't match \"much less\"."
         },
         {
           "type": "show",
-          "title": "P-value: say it like this",
+          "title": "What a P-value means",
           "lines": [
-            "\"If H₀ were true, the probability of sample results",
-            " at least as extreme as ours is ___.\"",
-            "NOT: the chance H₀ is true. NOT: the chance of repeating it."
+            "\"Assuming H₀ is true, the P-value is the probability of getting sample results",
+            " at least as extreme as the ones we observed.\"",
+            "It is NOT the probability that H₀ is true.",
+            "It is NOT the probability of getting the same result again."
           ]
         },
         {
           "type": "cue",
-          "text": "P-value = how surprising our SAMPLE is, assuming H₀"
+          "text": "P-value = how surprising our sample would be if H₀ were true."
         },
         {
           "type": "ask",
-          "question": "P = 0.08, green tea and running time. Correct reading?",
+          "question": "A nutritionist has conducted a study to evaluate whether drinking a cup of green tea before exercising affects the mean time people can run before needing to stop. Based on her previous research, she predicts that the green tea will increase the running time. The nutritionist assigns half of a sample of volunteers to drink a cup of green tea before running on a treadmill; the other half of the volunteers drink a cup of warm water before running. The researcher records how long (in minutes) each volunteer can run until they need to stop. She compares the mean running times between the two groups, obtaining a P-value of 0.08. Which of the following statements correctly describes what this P-value means?",
           "options": [
             {
-              "text": "8% chance of a difference at least this large, assuming green tea has no effect",
+              "text": "The P-value means there is an 8% chance of seeing a difference in mean running time at least as large as observed, when green tea is assumed to have no impact on running time.",
               "correct": true
             },
             {
-              "text": "8% chance green tea has no effect"
+              "text": "The P-value means there is an 8% chance that the true mean running times for green-tea drinkers and warm-water drinkers are different, if we assume green tea has no effect."
             },
             {
-              "text": "8% chance the true means differ"
+              "text": "The P-value means that there is an 8% chance that the green-tea drinking group has a higher mean running time than the warm-water drinking group."
+            },
+            {
+              "text": "The P value means there is an 8% chance that, even if green tea has no effect, the true difference in mean running time between green-tea drinkers and warm-water drinkers is as large as the one observed in this study."
             }
           ],
-          "reason": "W26 Q7."
+          "reason": "From W26 Q7. A P-value assumes H₀ is true, is about SAMPLE results, and means \"as extreme as or more extreme than observed\". The wrong options put the 8% on the true means, on the alternative, or on the true difference, which are parameters. A P-value can't be a probability about parameters."
         },
         {
           "type": "show",
-          "title": "Her conclusion format (no \"significant\", no 0.05)",
+          "title": "Her conclusion format (no \"significant\", no 0.05 cutoff)",
           "lines": [
-            "[claim about the parameter, in context] (P = __, n = __, mean = __, s = __)",
-            "ex: \"Aromatherapy foot massage does not decrease mean systolic",
-            "     blood pressure (P = 0.0214, n = 51, mean = −2.2 mmHg, s = 7.6).\""
+            "Claim about the parameter, in context (P = __, n = __, mean = __, s = __)",
+            "Example: \"Aromatherapy foot massage does not decrease mean systolic",
+            "blood pressure (P = 0.0214, n = 51, mean = −2.2 mmHg, s = 7.6).\""
           ]
         },
         {
           "type": "ask",
-          "question": "Why does she ban \"statistically significant at 0.05\"?",
+          "question": "Why does your professor not want you to write \"the result is statistically significant at the 0.05 level\"?",
           "options": [
             {
-              "text": "0.05 is arbitrary, and \"significant\" can sound like \"important\"",
+              "text": "0.05 is an arbitrary cutoff, and \"significant\" can sound like \"important\"",
               "correct": true
             },
             {
-              "text": "it's too short"
+              "text": "The sentence is too short"
             },
             {
-              "text": "P-values are always wrong"
+              "text": "P-values can't be trusted"
             }
           ],
-          "reason": "State the exact P-value and context instead."
+          "reason": "Give the exact P-value and the context instead, and let the reader judge. A tiny P-value doesn't mean the effect is big or important."
         }
       ]
     },
@@ -1067,19 +1161,19 @@
       "steps": [
         {
           "type": "show",
-          "title": "The shuffle recipe",
+          "title": "Randomization test: how it works",
           "lines": [
-            "1. count the observations in each group",
-            "2. shuffle the group labels WITHOUT replacement (same group sizes)",
-            "3. compute the test statistic",
-            "4. repeat 1000 times → null distribution",
-            "P-value = share of shuffles at or beyond the observed value"
+            "1. Note how many observations are in each group",
+            "2. Shuffle the group labels WITHOUT replacement (group sizes stay the same)",
+            "3. Calculate the test statistic (e.g. difference in means) for the shuffled data",
+            "4. Repeat 1000 times → this builds the null distribution",
+            "P-value = proportion of shuffles as extreme as the observed value, or more"
           ]
         },
         {
           "type": "sim",
           "title": "Shuffle the labels and watch the null distribution build",
-          "text": "Observed difference (alcohol − sober): −9.6 points. Pink bars are as extreme or more.",
+          "text": "Observed difference in mean recall (alcohol − sober): −9.6 points. Pink bars are as extreme as the observed value, or more.",
           "observed": -9.6,
           "observedLabel": "−9.6",
           "sd": 4.9,
@@ -1090,11 +1184,11 @@
         },
         {
           "type": "cue",
-          "text": "Shuffle labels (no replacement) → null distribution → count the extremes"
+          "text": "Shuffle the labels (no replacement) → null distribution → count the extreme ones."
         },
         {
           "type": "ask",
-          "question": "1000 shuffles, 26 at or below the observed value (left-tailed). P = ?",
+          "question": "In a randomization test of H₀: β₁ = 0 against Hₐ: β₁ < 0, 26 of 1000 shuffles gave a test statistic at or below the observed value. What is the P-value?",
           "options": [
             {
               "text": "0.026",
@@ -1107,58 +1201,58 @@
               "text": "0.974"
             }
           ],
-          "reason": "26 ÷ 1000."
+          "reason": "P-value = 26 ÷ 1000 = 0.026. It's a proportion, not a count. 0.974 is the share that were NOT as extreme."
         },
         {
           "type": "ask",
-          "question": "Why does shuffling work?",
+          "question": "Why can you shuffle the group labels to build the null distribution?",
           "options": [
             {
-              "text": "if H₀ is true, the labels mean nothing, so any arrangement is equally likely",
+              "text": "If H₀ is true, the group labels don't matter, so every arrangement of the labels is equally likely",
               "correct": true
             },
             {
-              "text": "it makes the sample bigger"
+              "text": "Shuffling makes the sample bigger"
             },
             {
-              "text": "it removes outliers"
+              "text": "Shuffling removes outliers"
             }
           ],
-          "reason": "That's the whole idea."
+          "reason": "Under H₀ the treatment has no effect, so each value would be the same whichever group it was in. Shuffling shows what differences you'd get by chance alone."
         },
         {
           "type": "ask",
-          "question": "Bootstrap vs randomization test: which is right?",
+          "question": "Which statement correctly compares the bootstrap and a randomization test?",
           "options": [
             {
-              "text": "bootstrap = with replacement, for SE/intervals. randomization = shuffle without replacement, for P-values",
+              "text": "Bootstrap: resample WITH replacement to get an SE or interval. Randomization test: shuffle labels WITHOUT replacement to get a P-value.",
               "correct": true
             },
             {
-              "text": "both resample with replacement"
+              "text": "Both resample with replacement"
             },
             {
-              "text": "both give P-values"
+              "text": "Both are used to get P-values"
             }
           ],
-          "reason": "Likely compare question."
+          "reason": "Different goals, different moves. The bootstrap measures precision (SE, intervals) and is centred on your estimate. A randomization test checks H₀ (P-value) and is centred on no effect."
         },
         {
           "type": "ask",
-          "question": "Regression slope randomization test: what gets shuffled?",
+          "question": "In a randomization test for a regression slope, what gets shuffled?",
           "options": [
             {
-              "text": "the x values across the y values",
+              "text": "The x values, mixed up across the y values",
               "correct": true
             },
             {
-              "text": "the y values with replacement"
+              "text": "The y values, resampled with replacement"
             },
             {
-              "text": "the residuals"
+              "text": "The residuals"
             }
           ],
-          "reason": "Breaks the pairs, so H₀: β₁ = 0 holds."
+          "reason": "Shuffling x breaks the link between x and y, which is what H₀: β₁ = 0 says (no relationship). Then you see which slopes happen by chance."
         }
       ]
     },
@@ -1170,86 +1264,89 @@
       "steps": [
         {
           "type": "show",
-          "title": "Decide from the variables",
+          "title": "Pick the test from the design",
           "lines": [
-            "quant response, 2 independent groups  → two-sample (Welch) t test",
-            "quant response, paired                → one-sample t on the CHANGES",
-            "quant response, 3+ groups             → one-factor ANOVA (then Tukey)",
-            "two quantitative variables            → t test for the regression slope",
-            "conditions fail                       → randomization test (or bootstrap CI)"
+            "Quantitative response, 2 independent groups → two-sample (Welch) t test",
+            "Quantitative response, paired → one-sample t test on the differences",
+            "Quantitative response, 3 or more groups → one-factor ANOVA (then Tukey HSD)",
+            "Two quantitative variables → t test for the regression slope",
+            "Conditions not met → randomization test (or bootstrap interval)"
           ]
         },
         {
           "type": "cue",
-          "text": "Count the groups and check for pairing, then pick the test"
+          "text": "Count the groups and check whether they're paired, then pick the test."
         },
         {
           "type": "ask",
-          "question": "Number of background tasks vs battery life.",
+          "question": "The Central Processing Unit (CPU) is the component of a computer responsible for carrying out instructions and managing programs. A computer scientist is investigating if greater CPU usage reduces laptop battery life during continuous video playback. She recruits a group of students working in Weldon Library. Ensuring that each student's laptop has a fully-charged battery, she asks the students to use their laptop normally throughout the day, while also running a standard video file continuously. The computer scientist records the amount of time (in minutes) that elapses until the laptop shuts down, i.e. the end of the battery life. She also collects data from each laptop's systems tool, identifying the number of background tasks (i.e. programs, etc.) that were running during the recorded time; number of background tasks is a measure of CPU usage. Which of the following inference procedures (as covered in Biol/Stat 2244) would be appropriate for the computer scientist's data, to answer her Research Question?",
           "options": [
             {
-              "text": "t test for the slope of a regression",
+              "text": "a paired t-test"
+            },
+            {
+              "text": "a two-sample t-test"
+            },
+            {
+              "text": "a t-test for the slope of a simple linear regression model",
               "correct": true
             },
             {
-              "text": "two-sample t test"
-            },
-            {
-              "text": "ANOVA"
+              "text": "one-factor ANOVA"
             }
           ],
-          "reason": "W26 Q8. Both quantitative."
+          "reason": "From W26 Q8. Both variables are quantitative (number of background tasks and battery life in minutes), so it's regression: test the slope. A two-sample t test needs two groups. A paired t test needs matched groups. ANOVA needs a categorical factor."
         },
         {
           "type": "ask",
-          "question": "Commute time for bike, bus and drive (20 each).",
+          "question": "A researcher records commute times for 20 students who bike, 20 who take the bus and 20 who drive. She wants to know whether mean commute time differs by travel method. Which procedure is most appropriate?",
           "options": [
             {
-              "text": "one-factor ANOVA",
+              "text": "One-factor ANOVA",
               "correct": true
             },
             {
-              "text": "two-sample t test"
+              "text": "Two-sample t test"
             },
             {
-              "text": "paired t test"
+              "text": "Paired t test"
             }
           ],
-          "reason": "Three independent groups."
+          "reason": "A quantitative response (time) across three independent groups: ANOVA. A two-sample t test only handles two groups. Paired would need the same students in every group."
         },
         {
           "type": "ask",
-          "question": "Same students, quiz with phone on desk and in another room.",
+          "question": "30 students each write one quiz with their phone on the desk and another quiz with their phone in another room. Which procedure is most appropriate for comparing their scores?",
           "options": [
             {
-              "text": "one-sample t test on the changes",
+              "text": "One-sample t test on the differences (desk − room)",
               "correct": true
             },
             {
               "text": "Welch two-sample t test"
             },
             {
-              "text": "ANOVA"
+              "text": "One-factor ANOVA"
             }
           ],
-          "reason": "Paired → one column of changes."
+          "reason": "The same students are in both conditions, so the data are paired. Take each student's difference and run a one-sample t test on that one column."
         },
         {
           "type": "ask",
-          "question": "ANOVA conditions fail badly (QQ plots curve). What now?",
+          "question": "You planned to use ANOVA, but the Normal QQ plots for the groups curve far away from the line. What should you do instead?",
           "options": [
             {
-              "text": "randomization test shuffling the group labels",
+              "text": "Use a randomization test that shuffles the group labels",
               "correct": true
             },
             {
-              "text": "ignore it"
+              "text": "Run the ANOVA anyway"
             },
             {
-              "text": "Tukey HSD"
+              "text": "Go straight to Tukey HSD"
             }
           ],
-          "reason": "Doesn't need Normality."
+          "reason": "ANOVA's P-value relies on Normality. A randomization test doesn't, so it's the backup. Tukey also assumes Normality, and it comes after ANOVA, not instead of it."
         }
       ]
     },
@@ -1261,22 +1358,22 @@
       "steps": [
         {
           "type": "show",
-          "title": "Diamond prices by lab (GEM, INT, DHC)",
+          "title": "Diamond prices from 3 labs (GEM, INT, DHC), 308 diamonds",
           "lines": [
-            "H₀: μ_GEM = μ_INT = μ_DHC",
-            "Hₐ: at least one mean differs",
-            "F = MS between / MS within   (big F → evidence)",
-            "df = (k − 1, N − k) = (2, 305)",
-            "ANOVA says SOMETHING differs, not which → Tukey HSD"
+            "H₀: μ_GEM = μ_INT = μ_DHC   (all mean prices are equal)",
+            "Hₐ: at least one mean price is different",
+            "F = Mean Sq between groups ÷ Mean Sq within groups (big F → evidence against H₀)",
+            "df = (k − 1, N − k) = (3 − 1, 308 − 3) = (2, 305)",
+            "ANOVA tells you SOMETHING differs, not which → follow up with Tukey HSD"
           ]
         },
         {
           "type": "cue",
-          "text": "df = (groups − 1, total − groups). Then Tukey for which pairs"
+          "text": "df = (groups − 1, total − groups). Use Tukey to find which pairs differ."
         },
         {
           "type": "ask",
-          "question": "4 fertilizers, 10 plants each. df?",
+          "question": "A gardener tests 4 fertilizers on 10 plants each and runs a one-factor ANOVA on plant height. What are the degrees of freedom?",
           "options": [
             {
               "text": "(3, 36)",
@@ -1289,68 +1386,68 @@
               "text": "(3, 39)"
             }
           ],
-          "reason": "k = 4, N = 40."
+          "reason": "k = 4 groups, N = 40 plants. df = (4 − 1, 40 − 4) = (3, 36)."
         },
         {
           "type": "ask",
-          "question": "P = 0.001. Can you say B beats A?",
+          "question": "The ANOVA gives P = 0.001. Can you conclude that fertilizer B gives taller plants than fertilizer A?",
           "options": [
             {
-              "text": "No: run Tukey HSD next",
+              "text": "Not yet: ANOVA only says at least one mean differs, so run Tukey HSD",
               "correct": true
             },
             {
-              "text": "Yes"
+              "text": "Yes, because the P-value is very small"
             }
           ],
-          "reason": "ANOVA only says at least one differs."
+          "reason": "A small ANOVA P-value says at least one mean is different, but not which one. Tukey HSD compares each pair."
         },
         {
           "type": "ask",
-          "question": "Every QQ plot hugs the line. The stripchart looks like this. Which condition fails?",
+          "question": "Each group's Normal QQ plot follows the line closely. The stripchart of the three groups is shown below. Which ANOVA condition is NOT met?",
           "options": [
             {
-              "text": "constant variance",
+              "text": "Constant variance (equal spread)",
               "correct": true
             },
             {
               "text": "Normality"
             },
             {
-              "text": "independence"
+              "text": "Independence"
             }
           ],
-          "reason": "Group 3 is about twice as spread out.",
+          "reason": "Group 3's points are spread about twice as wide as the others. ANOVA assumes the groups have about the same spread. The QQ plots were fine, so Normality is OK.",
           "plot": "strip"
         },
         {
           "type": "ask",
-          "question": "A group's QQ plot looks like this. Normality?",
+          "question": "This is the Normal QQ plot for one group. Is the Normality condition met?",
           "options": [
             {
-              "text": "fails: the ends peel away (heavy tails)",
+              "text": "No: the points bend away from the line at both ends (heavy tails)",
               "correct": true
             },
             {
-              "text": "passes"
+              "text": "Yes"
             }
           ],
-          "reason": "Bottom-left below the line, top-right above it.",
+          "reason": "The bottom-left points fall below the line and the top-right points rise above it. That means more extreme values than a Normal distribution would have: heavy tails.",
           "plot": "qqheavy"
         },
         {
           "type": "ask",
-          "question": "This QQ plot?",
+          "question": "This is the Normal QQ plot for another group. Is the Normality condition met?",
           "options": [
             {
-              "text": "passes: points hug the line",
+              "text": "Yes: the points stay close to the line",
               "correct": true
             },
             {
-              "text": "fails"
+              "text": "No"
             }
           ],
-          "reason": "Close to the line the whole way.",
+          "reason": "Small wiggles are fine. The points follow the line the whole way, with no curve at the ends.",
           "plot": "qqgood"
         }
       ]
@@ -1363,116 +1460,116 @@
       "steps": [
         {
           "type": "show",
-          "title": "Practice output (oxygen rate vs temperature, n = 30)",
+          "title": "lm output: oxygen rate vs water temperature (SU26 Q15, 25 beetles)",
           "lines": [
-            "            Estimate Std. Error t value Pr(>|t|)",
-            "(Intercept)   1.2405     0.3120   3.976  0.00045",
-            "temperature   0.1852     0.0215   8.614  2.3e-09",
+            "               Estimate Std. Error t value Pr(>|t|)",
+            "(Intercept)      1.2405     0.3120   3.976 0.000597",
+            "temp_c           0.1852     0.0215   8.614 1.18e-08",
             "",
-            "line uses the ESTIMATE column:",
-            "oxygen-hat = 1.2405 + 0.1852 × temperature"
+            "Use the ESTIMATE column for the line:",
+            "predicted oxygen rate = 1.2405 + 0.1852 × temperature"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap the slope.",
-          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   [[1.2405]]     [[0.3120]]   [[3.976]]  0.00045\ntemperature   [[0.1852]]     [[0.0215]]   [[8.614]]  2.3e-09",
+          "question": "Tap the estimated slope for temp_c.",
+          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   [[1.2405]]     [[0.3120]]   [[3.976]]  0.000597\ntemp_c        [[0.1852]]     [[0.0215]]   [[8.614]]  1.18e-08",
           "answer": "0.1852",
-          "reason": "Estimate column, temperature row. (SU26 Q15 traps: Std. Error or t value.)"
+          "reason": "Slope = Estimate column, temp_c row. In SU26 Q15 the wrong options used the Std. Error (0.0215) or the t value (8.614) by mistake."
         },
         {
           "type": "tap",
-          "question": "Tap the P-value for H₀: β₁ = 0.",
-          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   1.2405     0.3120   3.976  [[0.00045]]\ntemperature   0.1852     0.0215   8.614  [[2.3e-09]]",
-          "answer": "2.3e-09",
-          "reason": "Temperature row, Pr(>|t|)."
+          "question": "Tap the P-value for testing H₀: β₁ = 0 (no linear relationship between temp_c and oxygen rate).",
+          "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   1.2405     0.3120   3.976  [[0.000597]]\ntemp_c        0.1852     0.0215   8.614  [[1.18e-08]]",
+          "answer": "1.18e-08",
+          "reason": "temp_c row, Pr(>|t|) column. The intercept row's P-value tests something else (whether β₀ = 0)."
         },
         {
           "type": "ask",
-          "question": "Interpret the slope.",
+          "question": "An environmental biologist wants to predict the oxygen consumption rate (in mL/g/hr) of a specific species of aquatic beetle based on water temperature (in °C). She fits a simple linear regression model in R using the lm() function, and the output is shown above. Which is the correct interpretation of the slope, 0.1852?",
           "options": [
             {
-              "text": "each extra degree goes with an average increase of 0.1852 in MEAN oxygen rate",
+              "text": "For each 1-degree increase in temperature, the mean oxygen rate increases by 0.1852",
               "correct": true
             },
             {
-              "text": "each fish's oxygen rises by 0.1852"
+              "text": "For each 1-degree increase in temperature, every beetle's oxygen rate increases by 0.1852"
             },
             {
-              "text": "oxygen is 0.1852 at 0 degrees"
+              "text": "The oxygen rate is 0.1852 when the temperature is 0 degrees"
             }
           ],
-          "reason": "Always say \"mean\" for the slope."
+          "reason": "The slope describes the change in the MEAN response, not in each individual beetle. The predicted value at temperature 0 is the intercept (1.2405), not the slope."
         },
         {
           "type": "ask",
-          "question": "df for the slope t test, n = 30?",
+          "question": "The biologist collected data from 25 beetles. How many degrees of freedom does the t test for the slope have?",
           "options": [
             {
-              "text": "28  (n − 2)",
+              "text": "23 (n − 2)",
               "correct": true
             },
             {
-              "text": "29"
+              "text": "24"
             },
             {
-              "text": "30"
+              "text": "25"
             }
           ],
-          "reason": "Two estimates (b₀, b₁)."
+          "reason": "df = n − 2 = 25 − 2 = 23, because the model estimates two things: the intercept b₀ and the slope b₁."
         },
         {
           "type": "ask",
-          "question": "Residual plot looks like this. Which condition fails?",
+          "question": "This is the residual plot for a regression. Which condition is NOT met?",
           "options": [
             {
-              "text": "constant variance (fan shape)",
+              "text": "Constant variance (the spread fans out)",
               "correct": true
             },
             {
-              "text": "linearity"
+              "text": "Linearity"
             },
             {
               "text": "Normality"
             }
           ],
-          "reason": "Spread grows with x.",
+          "reason": "The residuals spread out more as x increases (a fan shape), so the spread isn't constant. There's no curve, so linearity is fine.",
           "plot": "fan"
         },
         {
           "type": "ask",
-          "question": "This residual plot?",
+          "question": "This is the residual plot for a different regression. Which condition is NOT met?",
           "options": [
             {
-              "text": "linearity fails (curved pattern)",
+              "text": "Linearity (curved pattern)",
               "correct": true
             },
             {
-              "text": "constant variance fails"
+              "text": "Constant variance"
             },
             {
-              "text": "all fine"
+              "text": "None: all conditions are met"
             }
           ],
-          "reason": "A U-shape means a straight line doesn't fit.",
+          "reason": "The residuals form a U-shape. That means the relationship is curved, so a straight line doesn't fit.",
           "plot": "curve"
         },
         {
           "type": "ask",
-          "question": "Conditions fail. What do you use?",
+          "question": "The residual plots show the regression conditions aren't met. What should you use to get an interval or a test for the slope?",
           "options": [
             {
-              "text": "bootstrap CI or randomization test",
+              "text": "A bootstrap interval or a randomization test",
               "correct": true
             },
             {
-              "text": "the t CI anyway"
+              "text": "The t-based interval anyway"
             },
             {
               "text": "Tukey HSD"
             }
           ],
-          "reason": "Don't trust t-based results."
+          "reason": "t-based intervals and P-values rely on the conditions. A bootstrap or randomization test doesn't need Normality. Tukey is only for comparing groups after ANOVA."
         }
       ]
     },
@@ -1484,92 +1581,98 @@
       "steps": [
         {
           "type": "show",
-          "title": "Independent (Welch) output, phones",
+          "title": "Welch t test output: quiz score, phone on desk vs other room",
           "lines": [
             "Welch Two Sample t-test",
             "t = −3.9864, df = 57.987, p-value = 0.0001901",
             "95 percent CI: −5.308  −1.759",
             "mean on desk 15.80   mean other room 19.33",
             "",
-            "\"Welch\" + decimal df → two INDEPENDENT groups",
-            "CI all negative → excludes 0 → desk mean is lower"
+            "\"Welch Two Sample\" + a decimal df → two INDEPENDENT groups",
+            "The CI is all negative (doesn't include 0) → the desk mean is lower"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap what tells you these are two independent groups.",
+          "question": "Tap the part of the output that tells you the two groups are independent.",
           "output": "[[Welch Two Sample t-test]]\nt = [[-3.9864]], df = [[57.987]], p-value = [[0.0001901]]",
           "answer": "Welch Two Sample t-test",
-          "reason": "\"Welch Two Sample\" (and the decimal df) = independent groups."
+          "reason": "\"Welch Two Sample t-test\" is only used for two independent groups. The decimal df (57.987) is another clue."
         },
         {
           "type": "ask",
-          "question": "Interpret the CI (−5.308, −1.759).",
+          "question": "The 95% confidence interval for μ_desk − μ_room is (−5.308, −1.759). Which interpretation is correct?",
           "options": [
             {
-              "text": "95% confident the desk mean is 1.8 to 5.3 points below the room mean",
+              "text": "We are 95% confident that the mean score with the phone on the desk is between 1.76 and 5.31 points lower than with the phone in another room",
               "correct": true
             },
             {
-              "text": "95% of students score in this range"
+              "text": "95% of students scored within this range"
             },
             {
-              "text": "95% chance the true difference is in it"
+              "text": "There is a 95% probability that the true difference is in this interval"
             }
           ],
-          "reason": "Confidence is about the method; μ is fixed."
+          "reason": "The interval is about the difference in MEANS, not individual students. \"95% confident\" is about the method: 95% of intervals made this way capture the true difference. The true difference is fixed, so we don't give it a probability."
         },
         {
           "type": "show",
-          "title": "Paired output",
+          "title": "Paired output: the same students, change = desk − room",
           "lines": [
-            "One Sample t-test   data: change   (desk − room)",
+            "One Sample t-test   data: change   (each student's desk − room score)",
             "t = −10.052, df = 29, p-value = 5.861e-11",
             "95 percent CI: −4.172  −2.761",
             "mean of x = −3.467",
-            "df = n − 1 → n = 30 students"
+            "df = n − 1 = 29 → n = 30 students"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap the mean change.",
+          "question": "Tap the mean change (desk − room).",
           "output": "One Sample t-test\nt = [[-10.052]], df = [[29]], p-value = [[5.861e-11]]\nmean of x\n  [[-3.467]]",
           "answer": "-3.467",
-          "reason": "\"mean of x\" = mean of the changes."
+          "reason": "\"mean of x\" = the average of the changes. It's negative, so scores were lower with the phone on the desk."
         },
         {
           "type": "ask",
-          "question": "Normality check for two INDEPENDENT groups?",
+          "question": "A MedSci student completing a class project is comparing mean resting heart rates (in beats per minute) between two randomized groups: a standard treatment (n₁ = 18) and a new therapy (n₂ = 24). The student plans to perform a t-test they have learned in Biol / Stat 2244 to evaluate whether mean resting heart rates differ between the two treatments. To conduct the t-test, they must first check the Normality condition needed for the test. Which of the following approaches is most appropriate for assessing the needed Normality condition?",
           "options": [
             {
-              "text": "two separate QQ plots, one per group",
+              "text": "Combine the heart rates from both treatment groups in a single dataset and inspect one Normal QQ plot for adherence to the diagonal line."
+            },
+            {
+              "text": "Create and inspect two separate Normal QQ plots, one for the standard treatment and one for the new therapy, to check the points form a linear trend.",
               "correct": true
             },
             {
-              "text": "one combined QQ plot"
+              "text": "Construct and inspect a stripchart of heart rate against treatment group, to ensure the groups have roughly similar variability"
             },
             {
-              "text": "one QQ plot of the changes"
+              "text": "Calculate the change in heart rate for each pair of observations (standard – new) and inspect a single Normal QQ plot of the changes."
             }
           ],
-          "reason": "SU26 Q11. A combined plot can bend just because the means differ."
+          "reason": "From SU26 Q11. The two groups are independent, so check Normality separately for each group. A combined plot can bend just because the two group means differ. A stripchart checks spread, not Normality. A plot of changes is only for paired data."
         },
         {
           "type": "ask",
-          "question": "Normality check for PAIRED data?",
+          "question": "A psychologist wants to find out whether listening to background music affects how fast children can complete a short puzzle. He recruits a sample of children and has each child solve two versions of the same type of puzzle. One puzzle is completed in a quiet room, and the other is completed while music is playing through headphones for the child. The order of the two conditions is randomized. For every child, the psychologist records the time (t, in seconds) taken to complete the puzzle under each condition. The psychologist will use a t-test (from one of the t-tests covered in 2244) to analyse the data. Which of the following statements correctly describes the method to check the requirement for Normality of the appropriate t-test?",
           "options": [
             {
-              "text": "one QQ plot of the differences",
+              "text": "Examine a Normal QQ plot for the differences in completion times (t_quiet − t_music, computed for each child)",
               "correct": true
             },
             {
-              "text": "two QQ plots"
+              "text": "Examine a Normal QQ plot for all completion times, combining the completion times from both the quiet and music conditions."
             },
             {
-              "text": "a stripchart"
+              "text": "Examine a Normal QQ plot of completion time from the quiet condition, and a separate Normal QQ plot of completion time from the music condition."
+            },
+            {
+              "text": "Examine a Normal QQ plot of differences in completion time from the quiet condition, and a Normal QQ plot of differences in completion time from the music condition."
             }
           ],
-          "reason": "W26 Q11."
+          "reason": "From W26 Q11. Every child is measured twice, so the data are paired. You analyse one difference per child, so check Normality with ONE QQ plot of those differences. Combining all times ignores the pairing. Separate plots per condition are for independent groups. There is only one difference per child, so you can't have separate plots of differences."
         }
       ]
     },
@@ -1583,49 +1686,49 @@
           "type": "show",
           "title": "R basics",
           "lines": [
-            "vector     1-D, ALL the same type    c(...)   [4] = 4th element",
-            "matrix     2-D, all the same type    [row, col], fills by column",
-            "data frame 2-D, columns can differ    [row, col]",
-            "factor     categories with an ORDER  factor(x, levels = c(...))"
+            "VECTOR: 1-D, all elements the same type. c(...)   x[4] = 4th element",
+            "MATRIX: 2-D, all the same type. m[row, col]. Fills column by column",
+            "DATA FRAME: 2-D table, each column can be a different type. df[row, col]",
+            "FACTOR: categories with set levels (can have an order). factor(x, levels = c(...))"
           ]
         },
         {
           "type": "ask",
-          "question": "\"Low Dose\", \"Medium Dose\", \"High Dose\" in a specific order. Data type?",
+          "question": "A variable records each patient's dose group: \"Low Dose\", \"Medium Dose\" or \"High Dose\". The order of the groups matters. Which R data type should you use?",
           "options": [
             {
-              "text": "factor",
+              "text": "Factor",
               "correct": true
             },
             {
-              "text": "character"
+              "text": "Character"
             },
             {
-              "text": "numeric"
+              "text": "Numeric"
             }
           ],
-          "reason": "Your midterm Q2. Character loses the order."
+          "reason": "Based on your midterm Q2. A factor stores categories with a set order. Character just stores text and loses the order. Numeric is for numbers."
         },
         {
           "type": "ask",
-          "question": "c(1, \"a\", TRUE) becomes…",
+          "question": "What does R do with c(1, \"a\", TRUE)?",
           "options": [
             {
-              "text": "all characters",
+              "text": "Turns every element into a character (text)",
               "correct": true
             },
             {
-              "text": "numeric"
+              "text": "Turns every element into a number"
             },
             {
-              "text": "an error"
+              "text": "Gives an error"
             }
           ],
-          "reason": "A vector holds one type."
+          "reason": "A vector can only hold one type, so R converts everything to the one type that can hold all of them: character. You get \"1\", \"a\", \"TRUE\"."
         },
         {
           "type": "ask",
-          "question": "Best column name?",
+          "question": "Which is the best column name in R?",
           "options": [
             {
               "text": "mass_kg",
@@ -1638,48 +1741,48 @@
               "text": "2024_height"
             }
           ],
-          "reason": "Letter first, no spaces or symbols."
+          "reason": "Start with a letter, use no spaces or symbols, and include the units. \"body mass\" has a space. \"2024_height\" starts with a number."
         },
         {
           "type": "show",
           "title": "Tidy data: 3 rules",
           "lines": [
-            "1. each variable has its own column",
-            "2. each observation has its own row",
-            "3. each value has its own cell",
-            "symptoms_before | symptoms_after  ✗  (time hidden in the names)"
+            "1. Each variable has its own column",
+            "2. Each observation has its own row",
+            "3. Each value has its own cell",
+            "Not tidy: symptoms_before | symptoms_after (\"time\" is hidden in the column names)"
           ]
         },
         {
           "type": "ask",
-          "question": "Columns: participant, symptoms_before, symptoms_after. Tidy?",
+          "question": "A data set has the columns participant, symptoms_before and symptoms_after. Is it tidy?",
           "options": [
             {
-              "text": "No: time is a variable hidden in the names, and one row holds two observations",
+              "text": "No: time (before or after) is a variable hidden in the column names, and each row holds two observations",
               "correct": true
             },
             {
               "text": "Yes"
             }
           ],
-          "reason": "Rules 1 and 2 are both broken. Tidy: participant, time, symptoms."
+          "reason": "Rules 1 and 2 are broken. The tidy version has the columns participant, time (before or after) and symptoms, with two rows per participant."
         },
         {
           "type": "ask",
-          "question": "Metadata is…",
+          "question": "What is metadata?",
           "options": [
             {
-              "text": "data about the data: variable key with units, where stored, warnings",
+              "text": "Information about the data: a key of the variables with units, where the data are stored, and any warnings",
               "correct": true
             },
             {
-              "text": "the cleaned data"
+              "text": "The cleaned version of the data"
             },
             {
-              "text": "the R code"
+              "text": "The R code used for the analysis"
             }
           ],
-          "reason": "So someone else can use the data."
+          "reason": "Metadata lets someone else understand and use your data without having to ask you."
         }
       ]
     },
@@ -1691,43 +1794,43 @@
       "steps": [
         {
           "type": "show",
-          "title": "Practice aov output (4 fertilizers, 10 each)",
+          "title": "aov output (practice numbers): 4 fertilizers, 10 plants each",
           "lines": [
             "            Df Sum Sq Mean Sq F value Pr(>F)",
             "fertilizer   3    120      40       4  0.015",
             "Residuals   36    360      10",
             "",
-            "Mean Sq = Sum Sq / Df     F = 40 / 10 = 4"
+            "Mean Sq = Sum Sq ÷ Df      F value = 40 ÷ 10 = 4"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap the P-value for H₀: all means equal.",
+          "question": "Tap the P-value for H₀: all four mean plant heights are equal.",
           "output": "            Df Sum Sq Mean Sq F value Pr(>F)\nfertilizer   [[3]]    [[120]]      [[40]]       [[4]]  [[0.015]]\nResiduals   [[36]]    [[360]]      [[10]]",
           "answer": "0.015",
-          "reason": "Pr(>F)."
+          "reason": "The Pr(>F) column, fertilizer row."
         },
         {
           "type": "show",
-          "title": "Practice TukeyHSD",
+          "title": "TukeyHSD output (practice numbers)",
           "lines": [
             "        diff    lwr   upr  p adj",
             "B-A     3.1   0.12  6.08  0.039",
             "C-A     1.0  -1.98  3.98  0.80",
             "C-B    -2.1  -5.08  0.88  0.24",
-            "a pair differs if its CI does NOT contain 0"
+            "A pair differs if its interval (lwr to upr) does NOT contain 0"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap the pair that differs.",
+          "question": "Tap the pair whose means differ.",
           "output": "        diff    lwr   upr  p adj\n[[B-A]]     3.1   0.12  6.08  0.039\n[[C-A]]     1.0  -1.98  3.98  0.80\n[[C-B]]    -2.1  -5.08  0.88  0.24",
           "answer": "B-A",
-          "reason": "Only B-A's interval (0.12, 6.08) excludes 0. Check every row."
+          "reason": "Only B-A's interval (0.12 to 6.08) doesn't contain 0. C-A and C-B both cross 0. Always check every row."
         },
         {
           "type": "ask",
-          "question": "In \"B-A 3.1\", which mean is higher?",
+          "question": "In the row \"B-A  3.1\", which group has the higher mean?",
           "options": [
             {
               "text": "B, by 3.1",
@@ -1737,24 +1840,24 @@
               "text": "A, by 3.1"
             }
           ],
-          "reason": "B minus A is positive."
+          "reason": "diff = mean of B − mean of A = 3.1. It's positive, so B is higher."
         },
         {
           "type": "show",
-          "title": "Practice confint (95%)",
+          "title": "confint output (practice numbers, 95%)",
           "lines": [
             "               2.5 %   97.5 %",
             "(Intercept)   0.602    1.879",
             "temperature   0.141    0.229",
-            "slope CI excludes 0 → agrees with the small P-value"
+            "The slope's interval doesn't contain 0 → it agrees with the small P-value"
           ]
         },
         {
           "type": "tap",
-          "question": "Tap the upper limit for the slope.",
+          "question": "Tap the upper limit of the 95% confidence interval for the slope.",
           "output": "               2.5 %   97.5 %\n(Intercept)   [[0.602]]    [[1.879]]\ntemperature   [[0.141]]    [[0.229]]",
           "answer": "0.229",
-          "reason": "Temperature row, 97.5 % column."
+          "reason": "The temperature row (the slope), 97.5 % column."
         }
       ]
     }

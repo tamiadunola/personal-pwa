@@ -875,3 +875,16 @@ details.mini p { margin-top: 6px; }
   .step-card { padding: 14px 14px 16px; }
   .step-card .lines { padding: 12px 11px; }
 }
+/* Long steps tighten up so they still fit one screen */
+.step-card.dense .card-head { margin-bottom: 8px; }
+.step-card.dense .step-title { font-size: 19px; margin-bottom: 10px; }
+.step-card.dense .question { font-size: 16.5px; line-height: 1.4; margin-bottom: 10px; }
+.step-card.dense .options { gap: 7px; margin-bottom: 8px; }
+.step-card.dense .option { min-height: 44px; padding: 7px 12px 7px 8px; font-size: 15px; line-height: 1.35; }
+.step-card.dense .feedback { padding: 10px 12px; font-size: 14.5px; line-height: 1.45; }
+.step-card.dense .lines { margin-bottom: 10px; }
+.step-card.denser .question { font-size: 15.5px; }
+.step-card.denser .option { min-height: 40px; font-size: 14.5px; gap: 10px; }
+.step-card.denser .opt-key { width: 26px; height: 26px; font-size: 13px; }
+.step-card.denser .feedback { font-size: 14px; line-height: 1.4; }
+.step-card.denser .feedback .fb-label { margin-bottom: 2px; }

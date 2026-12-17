@@ -1151,7 +1151,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         <button class="text-btn" data-act="skip">Skip</button>
       </div>
       ${stepCard({
-        phase: "Review",
+        key: "review-" + rs.idx, phase: "Review",
         sub: `<p class="review-from">${esc(it.level.name)} · ${esc(it.course.title)}</p>
           ${cue ? `<details class="mini"><summary>Remember</summary><p>${fmt(cue.text)}</p></details>` : ""}
           ${earlier.length ? `<details class="mini"><summary>Earlier steps in this problem</summary><ul>${earlier.join("")}</ul></details>` : ""}`,
@@ -1221,7 +1221,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       noteHtml = `<button class="note" data-act="note-edit"><span class="note-label">Your note</span><span class="note-text">${esc(note.text)}</span></button>`;
     const noteBtn = noteEdit === nk || note ? "" : `<button class="note-btn" data-act="note-edit" aria-label="Add a note">${icon.pencil}</button>`;
     app.innerHTML = top + stepCard({
-      phase: PHASE[step.type], cls: step.type === "cue" ? "is-cue" : "",
+      key: nk, phase: PHASE[step.type], cls: step.type === "cue" ? "is-cue" : "",
       corner: noteBtn, main: body.main + noteHtml, actions: prev + body.actions,
     });
 
@@ -1239,10 +1239,16 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   }
 
   // One step = one card, with a row of buttons pinned to the bottom.
-  function stepCard({ phase, cls = "", corner = "", sub = "", main, actions }) {
+  // key identifies the step, so a re-render of the same step (after an answer)
+  // keeps the card's scroll position instead of jumping back to the top.
+  let cardMemo = { key: "", top: 0, hadFb: false };
+  function stepCard({ key = "", phase, cls = "", corner = "", sub = "", main, actions }) {
     app.classList.add("fit");
+    const old = app.querySelector(".step-card");
+    const same = old && old.dataset.key === key;
+    cardMemo = { key, top: same ? old.scrollTop : 0, hadFb: same && !!old.querySelector(".feedback") };
     return `<div class="stage">
-      <div class="step-card ${cls}">
+      <div class="step-card ${cls}" data-key="${esc(key)}">
         <div class="card-head"><span class="phase-pill">${phase}</span>${corner}</div>
         ${sub}
         ${main}
@@ -1370,6 +1376,24 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       // Too wide even when small: keep a readable size and wrap each row under its second column.
       if (!tap && box.scrollWidth > box.clientWidth + 1) { set(12.5); box.classList.add("wrap"); }
     });
+    fitCard();
+  }
+  // If a long question + explanation won't fit, tighten the card's type in two steps
+  // so everything stays on one screen (the card only scrolls as a last resort).
+  function fitCard() {
+    const card = app.querySelector(".step-card");
+    if (!card) return;
+    card.classList.remove("dense", "denser");
+    const over = () => card.scrollHeight > card.clientHeight + 1;
+    if (over()) card.classList.add("dense");
+    if (over()) card.classList.add("denser");
+    // Very long steps (full exam questions) scroll inside the card; the buttons stay put.
+    card.scrollTop = cardMemo.top;
+    const fb = card.querySelector(".feedback");
+    if (fb && !cardMemo.hadFb && over()) {
+      const target = fb.offsetTop + fb.offsetHeight + 18 - card.clientHeight;
+      if (target > card.scrollTop) card.scrollTo({ top: target, behavior: "smooth" });
+    }
   }
   window.addEventListener("resize", () => fitLines());
 
@@ -1405,7 +1429,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         const right = done && o.correct;
         const cls = ["option", wrong ? "wrong" : "", right ? "right" : ""].join(" ");
         const disabled = wrong || done ? "disabled" : "";
-        const key = right ? icon.check : wrong ? icon.cross : "ABCD"[k];
+        const key = right ? icon.check : wrong ? icon.cross : "ABCDEF"[k];
         return `<button class="${cls}" data-opt="${o.idx}" ${disabled}><span class="opt-key">${key}</span><span class="opt-text">${fmt(o.text)}</span></button>`;
       })
       .join("");
