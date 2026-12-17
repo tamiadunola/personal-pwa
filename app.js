@@ -39,6 +39,8 @@
   const fmt = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
   const icon = {
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
@@ -157,10 +159,197 @@
     return renderLevel(course, level);
   }
 
+  /* ---------- Activity: streaks, time, weekly recap ----------
+   * Everything is saved on this phone in localStorage, per day:
+   *   study.activity.v1 = { days: { "2026-12-17": { secs, levels } }, best }
+   * - A streak day = at least one level finished that day.
+   * - Time = seconds the app is open, visible and in use (pauses after
+   *   2 minutes without a tap, and whenever the app is in the background).
+   * - Weeks run Monday to Sunday.
+   */
+  const ACTIVITY_KEY = "study.activity.v1";
+  const RECAP_KEY = "study.recapSeen";
+  const LAST_KEY = "study.last";
+  const NAME_KEY = "study.name";
+  const IDLE_MS = 2 * 60 * 1000;
+  const TICK_MS = 5000;
+
+  const dayKey = (d) =>
+    d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const weekStart = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); };
+
+  function getActivity() {
+    try {
+      const a = JSON.parse(localStorage.getItem(ACTIVITY_KEY));
+      if (a && a.days) return a;
+    } catch (e) { /* ignore */ }
+    return { days: {}, best: 0 };
+  }
+  function saveActivity(a) { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(a)); }
+  function today(a) {
+    const k = dayKey(new Date());
+    return a.days[k] || (a.days[k] = { secs: 0, levels: 0 });
+  }
+
+  function recordLevelDone() {
+    const a = getActivity();
+    today(a).levels += 1;
+    a.best = Math.max(a.best || 0, streakInfo(a).current);
+    saveActivity(a);
+  }
+
+  function streakInfo(a) {
+    const studied = (d) => (a.days[dayKey(d)] || {}).levels > 0;
+    const now = new Date();
+    const doneToday = studied(now);
+    let d = doneToday ? now : addDays(now, -1), n = 0;
+    while (studied(d)) { n++; d = addDays(d, -1); }
+    return { current: n, doneToday, best: Math.max(a.best || 0, n) };
+  }
+
+  function weekStats(a, start) {
+    let secs = 0, levels = 0, days = 0;
+    for (let i = 0; i < 7; i++) {
+      const r = a.days[dayKey(addDays(start, i))];
+      if (!r) continue;
+      secs += r.secs || 0;
+      levels += r.levels || 0;
+      if ((r.levels || 0) > 0 || (r.secs || 0) >= 120) days++;
+    }
+    return { mins: Math.round(secs / 60), levels, days };
+  }
+
+  const fmtMins = (m) => (m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""));
+
+  // Time tracking: count only while the app is visible and recently touched.
+  let lastInput = Date.now();
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach((ev) =>
+    window.addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true })
+  );
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) lastInput = Date.now(); });
+  setInterval(() => {
+    if (document.hidden || Date.now() - lastInput > IDLE_MS) return;
+    const a = getActivity();
+    today(a).secs += TICK_MS / 1000;
+    saveActivity(a);
+  }, TICK_MS);
+
+  // A kind weekly message: celebrate, or nudge gently.
+  function recapText(cur, prev) {
+    let title, body;
+    if (cur.days >= 5) {
+      title = "What a week.";
+      body = `You showed up ${cur.days} days out of 7. That's how hard courses start to feel easy.`;
+    } else if (cur.days >= 3) {
+      title = "Solid week.";
+      body = `${cur.days} study days adds up fast. Keep that rhythm going.`;
+    } else if (cur.days >= 1) {
+      title = "You showed up, and that counts.";
+      body = `Next week, try for ${cur.days + 1} days. Small and steady wins.`;
+    } else {
+      title = "A quiet week, and that's okay.";
+      body = "Next week, start with one level. Just one. It only takes a few minutes.";
+    }
+    let compare = "";
+    if (prev && (prev.mins > 0 || cur.mins > 0)) {
+      const diff = cur.mins - prev.mins;
+      if (diff >= 5) compare = `That's ${fmtMins(diff)} more than the week before. Proud of you.`;
+      else if (diff <= -5) compare = "A bit less than the week before. A fresh week is a fresh start.";
+      else compare = "Right in line with the week before. Consistency is the whole trick.";
+    }
+    return { title, body, compare };
+  }
+
+  // Which recap to show on the home screen, if any.
+  function pendingRecap(a) {
+    const now = new Date();
+    const thisWeek = weekStart(now), lastWeek = addDays(thisWeek, -7);
+    const seen = localStorage.getItem(RECAP_KEY) || "";
+    // On Sunday: this week's recap.
+    if (now.getDay() === 0 && seen < dayKey(thisWeek))
+      return { key: dayKey(thisWeek), label: "Your week", cur: weekStats(a, thisWeek), prev: weekStats(a, lastWeek) };
+    // Missed Sunday: last week's recap waits until you've seen it.
+    const hadHistory = Object.keys(a.days).some((k) => k < dayKey(thisWeek));
+    if (hadHistory && seen < dayKey(lastWeek))
+      return { key: dayKey(lastWeek), label: "Last week", cur: weekStats(a, lastWeek), prev: weekStats(a, addDays(lastWeek, -7)) };
+    return null;
+  }
+
+  // Where "Continue" goes: the last level you opened, or the next one to do.
+  function continueTarget() {
+    const ordered = courses.slice().reverse();
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { /* ignore */ }
+    const lastCourse = last && findCourse(last.course);
+    const tryCourse = (c, preferLevel) => {
+      const p = getProgress(c.id);
+      const pref = preferLevel && c.levels.find((l) => l.id === preferLevel && !p.done[l.id]);
+      const lvl = pref || c.levels.find((l) => l.id === currentLevelId(c, p) && !p.done[l.id]) || c.levels.find((l) => !p.done[l.id]);
+      return lvl ? { course: c, level: lvl, resume: !!pref, n: c.levels.indexOf(lvl) + 1 } : null;
+    };
+    if (lastCourse) { const t = tryCourse(lastCourse, last.level); if (t) return t; }
+    for (const c of ordered) { const t = tryCourse(c); if (t) return t; }
+    return null;
+  }
+
   /* ---------- Home ---------- */
 
   function renderHome() {
     levelState = null;
+    const now = new Date();
+    const hr = now.getHours();
+    const hello = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+    const name = (localStorage.getItem(NAME_KEY) ?? "Tami").trim();
+    const dateLine = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+
+    const a = getActivity();
+    const streak = streakInfo(a);
+    const week = weekStats(a, weekStart(now));
+    const recap = pendingRecap(a);
+    const next = courses.length ? continueTarget() : null;
+
+    // Stats row: label + value, quiet.
+    const stats = `
+      <div class="stats">
+        <div class="stat"><p class="stat-value">${streak.current}</p><p class="stat-label">day streak</p></div>
+        <div class="stat"><p class="stat-value">${fmtMins(week.mins)}</p><p class="stat-label">this week</p></div>
+        <div class="stat"><p class="stat-value">${week.levels}</p><p class="stat-label">levels this week</p></div>
+      </div>
+      <p class="streak-note">${
+        streak.doneToday
+          ? "Today counts. Nice."
+          : streak.current
+            ? "Finish one level today to keep your streak."
+            : "Finish one level today to start a streak."
+      }${streak.best > 1 ? ` Best: ${streak.best} days.` : ""}</p>`;
+
+    let recapHtml = "";
+    if (recap) {
+      const t = recapText(recap.cur, recap.prev);
+      recapHtml = `
+        <section class="recap">
+          <p class="recap-label">${recap.label}</p>
+          <h2 class="recap-title">${esc(t.title)}</h2>
+          <p class="recap-nums">${fmtMins(recap.cur.mins)} · ${recap.cur.levels} level${recap.cur.levels === 1 ? "" : "s"} · ${recap.cur.days} day${recap.cur.days === 1 ? "" : "s"}</p>
+          <p class="recap-body">${esc(t.body)}${t.compare ? " " + esc(t.compare) : ""}</p>
+          <button class="btn secondary recap-ok" data-act="recap-ok">Thanks</button>
+        </section>`;
+    }
+
+    let nextHtml = "";
+    if (next) {
+      nextHtml = `
+        <button class="continue" data-act="continue">
+          <span class="continue-label">${next.resume ? "Pick up where you left off" : "Up next"}</span>
+          <span class="continue-name">${esc(next.level.name)}</span>
+          <span class="continue-meta">${esc(next.course.title)} · level ${next.n} of ${next.course.levels.length}</span>
+          <span class="continue-arrow">${icon.arrow}</span>
+        </button>`;
+    } else if (courses.length) {
+      nextHtml = `<p class="all-done">Every level is done. Replay anything below.</p>`;
+    }
+
     let list;
     if (loadError) list = '<p class="empty">Couldn\'t load courses. Check your connection and reopen the app.</p>';
     else if (!courses.length) list = '<p class="empty">No courses yet. Add a file to the courses folder.</p>';
@@ -169,21 +358,39 @@
       list = courses
         .slice()
         .reverse()
-        .map((c) => {
+        .map((c, i) => {
           const p = getProgress(c.id);
-          return `<a class="card" href="${courseHash(c.id)}">
-            <h2>${esc(c.title)}</h2>
-            <p class="meta">${doneCount(c, p)} of ${c.levels.length} levels done</p>
+          const dots = c.levels.map((l) => `<i class="${p.done[l.id] ? "on" : ""}"></i>`).join("");
+          return `<a class="cover v${[1, 3, 2, 0][i % 4]}" href="${courseHash(c.id)}">
+            <span class="cover-mark" aria-hidden="true">${esc(c.title.trim().charAt(0))}</span>
+            <h2 class="cover-title">${esc(c.title)}</h2>
+            <p class="cover-desc">${esc(c.description)}</p>
+            <div class="cover-foot">
+              <div class="cover-dots" aria-hidden="true">${dots}</div>
+              <p class="cover-count">${doneCount(c, p)} of ${c.levels.length} levels done</p>
+            </div>
           </a>`;
         })
         .join("");
 
     app.innerHTML = `
-      <h1 class="app-title">Study</h1>
-      <p class="subtitle">One small idea at a time.</p>
-      <div class="course-list">${list}</div>
-      <div class="home-foot"><button class="text-btn" data-act="settings">Appearance</button></div>`;
+      <div class="glow" aria-hidden="true"></div>
+      <div class="home-top">
+        <p class="date-line">${esc(dateLine)}</p>
+        <button class="icon-btn settings-btn" data-act="settings" aria-label="Appearance">${icon.gear}</button>
+      </div>
+      <h1 class="hello">${hello}${name ? `,<br><span>${esc(name)}</span>` : ""}</h1>
+      ${stats}
+      ${recapHtml}
+      ${nextHtml}
+      <h3 class="section-label">Your courses</h3>
+      <div class="covers">${list}</div>`;
+
     app.querySelector('[data-act="settings"]').onclick = () => go("#/settings");
+    const c = app.querySelector('[data-act="continue"]');
+    if (c) c.onclick = () => go(levelHash(next.course.id, next.level.id));
+    const ok = app.querySelector('[data-act="recap-ok"]');
+    if (ok) ok.onclick = () => { localStorage.setItem(RECAP_KEY, recap.key); renderHome(); };
     window.scrollTo(0, 0);
   }
 
@@ -208,6 +415,9 @@
         <button class="icon-btn" data-act="home" aria-label="Back">${icon.back}</button>
       </div>
       <h1 class="course-title">Appearance</h1>
+      <h3 class="setting-label">Your name</h3>
+      <input class="name-input" data-act="name" type="text" maxlength="24" autocomplete="given-name"
+        placeholder="For the greeting" value="${esc(localStorage.getItem(NAME_KEY) ?? "Tami")}">
       <h3 class="setting-label">Colour</h3>
       <div class="swatches">${swatches}</div>
       <h3 class="setting-label">Mode</h3>
@@ -215,6 +425,7 @@
       <p class="setting-note">Auto follows your phone's light or dark setting.</p>`;
 
     app.querySelector('[data-act="home"]').onclick = () => go("#/");
+    app.querySelector('[data-act="name"]').oninput = (e) => localStorage.setItem(NAME_KEY, e.target.value);
     app.querySelectorAll("[data-accent]").forEach((b) => {
       b.onclick = () => { localStorage.setItem(ACCENT_KEY, b.dataset.accent); applyTheme(); renderSettings(); };
     });
@@ -294,6 +505,7 @@
       levelState = { courseId: course.id, levelId: level.id, i: 0, step: null, states: [], finished: false };
       const p = getProgress(course.id);
       p.current = level.id;
+      localStorage.setItem(LAST_KEY, JSON.stringify({ course: course.id, level: level.id }));
       saveProgress(course.id, p);
     }
     const st = levelState;
@@ -591,6 +803,7 @@
     if (!st.finished) {
       st.finished = true;
       p.done[level.id] = Date.now();
+      recordLevelDone();
       const idx = course.levels.findIndex((l) => l.id === level.id);
       const after = course.levels.slice(idx + 1).find((l) => !p.done[l.id]);
       const any = course.levels.find((l) => !p.done[l.id]);

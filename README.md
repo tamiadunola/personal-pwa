@@ -182,6 +182,15 @@ Rules:
 
 ---
 
+## Streaks, time and the weekly recap
+
+All of this is saved on your phone only.
+
+- **Streak:** a day counts when you finish at least one level. Your best streak is kept.
+- **Time:** counts while the app is open, on screen, and you've tapped in the last 2 minutes. Background time and idle time don't count.
+- **Weekly recap:** weeks run Monday to Sunday. On Sunday the home screen shows "Your week". If you didn't open the app on Sunday, "Last week" waits for you until you tap Thanks.
+- **Your name** for the greeting is set on the Appearance screen (gear icon).
+
 ## How it works (for future you)
 
 | File | Purpose |
