@@ -10,6 +10,31 @@ Every level has the same flow:
 
 Live app: https://tamiadunola.github.io/personal-pwa/
 
+## Product decisions
+
+Built for one user with one problem: putting off hard courses. Each choice trades something away on purpose.
+
+**Learning design**
+- **Worked example before the rule** (Watch → Remember → Your turn). Built for bottom-up learners: the rule makes sense once you've seen it work. *Trade-off:* slower to write than flashcards.
+- **One decision per step, multiple choice, instant feedback.** Wrong options are real mistakes, so errors teach. *Trade-off:* no typed answers; less recall practice, much less friction.
+- **No timers, skip anything, one idea per screen.** Pressure and dense screens raise dread. *Trade-off:* more taps, no exam-speed practice.
+
+**Motivation, from procrastination research**
+- **Treated as an emotion problem, not a time problem.** "Just one level · about 3 min", a once-a-day feeling check-in with a kind reply, and an if-then plan ("When I finish dinner, I'll do one level").
+- **Forgiving streaks.** One automatic freeze a week; a broken streak reads "Fresh start", not 0. A week-view row was removed because empty days read as guilt. *Trade-off:* less streak pressure than most apps.
+- **Progress as "4 of 24", never a percentage bar.** Counts feel reachable; 17% feels far.
+- **Review only what you missed**, 5 at a time, with the earlier steps for context. *Trade-off:* simpler than full spaced repetition.
+- **Left out on purpose:** body doubling (weak evidence) and push reminders (need a server, and can't tell if you already studied).
+
+**Platform and data**
+- **PWA on GitHub Pages, not a native app.** Free, installs from Safari, updates instantly. *Trade-off:* iOS limits, like no scheduled notifications.
+- **No accounts; everything stays on the phone.** Private, zero setup, works offline. *Trade-off:* no sync across devices.
+- **Vanilla JS, no framework or build step.** Easy for me or an AI to read and change. *Trade-off:* hand-written rendering.
+
+**Content**
+- **Courses are JSON files, separate from the code.** Any AI chat can write one using the in-app prompt for that course type; a built-in checker explains errors in plain words.
+- **Progress is saved by level id, not position**, so courses can be edited or extended without losing progress.
+
 ---
 
 ## Adding a new course
