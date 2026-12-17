@@ -18,6 +18,7 @@ Built for one user with one problem: putting off hard courses. Each choice trade
 - **Worked example before the rule** (Watch → Remember → Your turn). Built for bottom-up learners: the rule makes sense once you've seen it work. *Trade-off:* slower to write than flashcards.
 - **One decision per step, multiple choice, instant feedback.** Wrong options are real mistakes, so errors teach. *Trade-off:* no typed answers; less recall practice, much less friction.
 - **No timers, skip anything, one idea per screen.** Pressure and dense screens raise dread. *Trade-off:* more taps, no exam-speed practice.
+- **Long questions and explanations shown as point form**, one sentence per bullet, the actual question set apart in bold. Walls of exam text are hard to parse; done in the app, so course files keep the exact exam wording. *Trade-off:* sentence splitting is automatic, so the odd split can look off.
 - **Each step is one card that fits the screen, with buttons pinned at the bottom.** No scrolling to find Continue; wide tables shrink or wrap instead of scrolling sideways, and long steps tighten their text. Full exam-length questions scroll inside the card, keeping your place when you answer. *Trade-off:* very wide tables get small text; exam wording beats one-screen fit.
 
 **Motivation, from procrastination research**

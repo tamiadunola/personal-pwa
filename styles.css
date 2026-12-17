@@ -888,3 +888,20 @@ details.mini p { margin-top: 6px; }
 .step-card.denser .opt-key { width: 26px; height: 26px; font-size: 13px; }
 .step-card.denser .feedback { font-size: 14px; line-height: 1.4; }
 .step-card.denser .feedback .fb-label { margin-bottom: 2px; }
+/* Point form: long scenarios and explanations, one sentence per bullet */
+.points { list-style: none; margin: 0; padding: 0; }
+.points li { position: relative; padding-left: 16px; line-height: 1.45; }
+.points li + li { margin-top: 8px; }
+.points li::before {
+  content: ""; position: absolute; left: 2px; top: 0.6em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.scenario { margin-bottom: 14px; font-size: 15.5px; }
+.question.ask-line { font-weight: 600; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.feedback .points li::before { background: var(--good); }
+.feedback.shown .points li::before { background: var(--muted); }
+.feedback .points li + li { margin-top: 6px; }
+.fb-src { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.step-card.dense .scenario { font-size: 14.5px; margin-bottom: 10px; }
+.step-card.dense .points li + li { margin-top: 6px; }
+.step-card.dense .question.ask-line { padding-top: 10px; }

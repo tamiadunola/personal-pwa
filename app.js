@@ -1437,7 +1437,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     return {
       main: `
       ${step.lines && step.lines.length ? linesBox(step.lines, step.lines, -1) : ""}
-      <p class="question">${fmt(step.question)}</p>
+      ${questionHtml(step.question)}
       ${step.plot ? plotSvg(step.plot) : ""}
       <div class="options">${opts}</div>
       ${hint}${feedbackHtml(step, s)}`,
@@ -1448,11 +1448,44 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   }
 
   // Feedback box shared by "ask" and "tap" steps.
+  // Split text into sentences, without breaking on decimals or "e.g." style abbreviations.
+  function sentences(text) {
+    const out = [];
+    String(text || "").split(/(?<=[.?!])\s+(?=["“(A-Z0-9])/).forEach((part) => {
+      const prev = out[out.length - 1];
+      if (prev && (/\b(e\.g|i\.e|vs|etc|approx|Dr|Mr|Ms|St)\.$/i.test(prev) || /^(Figure|Fig|Table) \d+\.$/i.test(prev))) out[out.length - 1] = prev + " " + part;
+      else out.push(part.trim());
+    });
+    return out.filter(Boolean);
+  }
+
+  // Long questions read as point form: the scenario as spaced bullets, the actual question last and bold.
+  function questionHtml(q) {
+    const parts = sentences(q);
+    if (String(q).length < 160 || parts.length < 3) return `<p class="question">${fmt(q)}</p>`;
+    const ask = parts.pop();
+    return `<ul class="points scenario">${parts.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>
+      <p class="question ask-line">${fmt(ask)}</p>`;
+  }
+
+  // Explanations: "From W26 Q10." becomes a small source tag, the rest one point per sentence.
+  function reasonHtml(r) {
+    if (!r) return "";
+    let text = String(r).trim(), src = "";
+    const m = /^((?:From|Based on) [^.]*?\.)\s+/.exec(text);
+    if (m) { src = m[1].replace(/\.$/, ""); text = text.slice(m[0].length); }
+    const parts = sentences(text);
+    const body = parts.length >= 2
+      ? `<ul class="points">${parts.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`
+      : `<p>${fmt(text)}</p>`;
+    return body + (src ? `<p class="fb-src">${fmt(src)}</p>` : "");
+  }
+
   function feedbackHtml(step, s) {
     if (s.solved)
-      return `<div class="feedback"><p class="fb-label">Right</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
+      return `<div class="feedback"><p class="fb-label">Right</p>${reasonHtml(step.reason)}</div>`;
     if (s.revealed)
-      return `<div class="feedback shown"><p class="fb-label">Here's the answer</p>${step.reason ? `<p>${fmt(step.reason)}</p>` : ""}</div>`;
+      return `<div class="feedback shown"><p class="fb-label">Here's the answer</p>${reasonHtml(step.reason)}</div>`;
     return "";
   }
 
@@ -1469,7 +1502,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const longest = Math.max(...String(step.output || "").replace(/\[\[|\]\]/g, "").split("\n").map((l) => l.length));
     return {
       main: `
-      <p class="question">${fmt(step.question)}</p>
+      ${questionHtml(step.question)}
       <div class="lines tap-out" data-cols="${longest}">${out}</div>
       ${hint}${feedbackHtml(step, s)}`,
       actions: done
