@@ -16,7 +16,7 @@ Built for one user with one problem: putting off hard courses. Each choice trade
 
 **Learning design**
 - **Worked example before the rule** (Watch → Remember → Your turn). Built for bottom-up learners: the rule makes sense once you've seen it work. *Trade-off:* slower to write than flashcards.
-- **Context before content.** Every level opens with "Before you start": where we are, the problem, why it matters. Mid-level switches get a "New part:" line, and terms are defined where they first appear. A rule with no situation doesn't stick. *Trade-off:* one extra tap per level.
+- **Context before content.** Every level opens with "Before you start": the main idea in one sentence, where we are, the problem, why it matters. Mid-level switches get a "New part:" line, and terms are defined where they first appear. A rule with no situation doesn't stick. *Trade-off:* one extra tap per level.
 - **Long worked examples split into parts, not crammed.** A `---` line in a worked example makes a new screen; it stays one step, so notes and review (keyed by step number) never shift. *Trade-off:* a few more taps.
 - **One decision per step, multiple choice, instant feedback.** Wrong options are real mistakes, so errors teach. *Trade-off:* no typed answers; less recall practice, much less friction.
 - **No timers, skip anything, one idea per screen.** Pressure and dense screens raise dread. *Trade-off:* more taps, no exam-speed practice.
@@ -142,7 +142,7 @@ Progress is saved on your phone per course, by **level `id`**. So:
 | `topic` | Topic group name. Levels with the same topic are listed together. |
 | `name` | Short level name. |
 | `description` | One line about what the level teaches. |
-| `context` | **Before you start** screen, shown before step 1: `{ "situation": "…", "problem": "…", "why": "…" }` in plain English. It isn't a step, so adding it never shifts step numbers. |
+| `context` | **Before you start** screen, shown before step 1: `{ "main": "…", "situation": "…", "problem": "…", "why": "…" }` in plain English. `main` (optional) is the level's one-sentence main idea, shown first. It isn't a step, so adding it never shifts step numbers. |
 | `steps` | List of steps (below). |
 
 **Steps** (there are three kinds)

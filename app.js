@@ -923,7 +923,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       if (!l.steps.some((st) => st && st.type === "show")) warnings.push(`${where}: no worked example ("show" step).`);
       const introStep = /^before you start/i.test((l.steps[0] && l.steps[0].title) || "");
       if (!l.context && !introStep) warnings.push(`${where}: no "context" (the Before you start screen: situation, problem, why).`);
-      else if (l.context && (typeof l.context !== "object" || !(l.context.situation || l.context.problem || l.context.why)))
+      else if (l.context && (typeof l.context !== "object" || !(l.context.main || l.context.situation || l.context.problem || l.context.why)))
         errors.push(`${where}: "context" should look like { "situation": "…", "problem": "…", "why": "…" }.`);
       l.steps.forEach((st, si) => {
         steps++;
@@ -1355,7 +1355,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   const leadHtml = (step) => (step && step.lead ? `<p class="lead-line">${fmt(step.lead)}</p>` : "");
 
   // "Before you start": the situation, the problem and why it matters, before any rule or code.
-  const CONTEXT_PARTS = [["situation", "Where we are"], ["problem", "The problem"], ["why", "Why it matters"]];
+  const CONTEXT_PARTS = [["main", "Main idea"], ["situation", "Where we are"], ["problem", "The problem"], ["why", "Why it matters"]];
   function renderIntro(course, level) {
     const st = levelState, c = level.context;
     const blocks = CONTEXT_PARTS.filter(([k]) => c[k]).map(([k, label]) => {

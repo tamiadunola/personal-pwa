@@ -10,7 +10,7 @@
  *
  * You don't need to bump a version number when you add a course.
  */
-const CACHE = "study-v11";
+const CACHE = "study-v12";
 const SHELL = [
   "./",
   "index.html",

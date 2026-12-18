@@ -13,6 +13,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: this course is about how teams build software properly, from planning to testing.",
             "Software engineering = how teams plan, design, build, test and maintain software properly, instead of just coding and hoping.",
             "This whole course follows one project from idea to finished app.",
             "This level gives you the map, so every other level has somewhere to fit."
@@ -25,7 +26,7 @@
             "1 · REQUIREMENTS: find out what users need",
             "   (use case diagrams, user stories)",
             "2 · PLANNING: how big, how long, how much $",
-            "   (estimation, Gantt charts)",
+            "   (estimation, Gantt charts = a timeline, one bar per task)",
             "3 · DESIGN: plan the structure before coding",
             "   (class diagrams, activity diagrams, wireframes, architecture)",
             "4 · CONSTRUCTION: write the code",
@@ -35,7 +36,7 @@
             "6 · DEPLOYMENT: deliver it to users",
             "---",
             "A PROCESS MODEL is the plan for the order you do these in.",
-            "Waterfall does them once, in order. Agile (Scrum) repeats them in short loops."
+            "Waterfall does them once, in order. Agile (like Scrum) repeats them in short loops. Scrum = work in sprints (fixed 2–4 week cycles) with daily stand-ups."
           ]
         },
         {
@@ -149,6 +150,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: estimate size with a weighted average that trusts the most likely guess most.",
             "Before a team builds software, the boss asks: how big will it be, how long will it take, and what will it cost?",
             "Nobody knows exactly, so for each feature the team gives three guesses: best case, most likely, worst case.",
             "This level: turning those three guesses into one number. It's on your final (project estimation, written topic 10).",
@@ -283,7 +285,8 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
-            "You now have a total size in LOC. The boss still wants two things: how long, and how much money.",
+            "Main idea: size ÷ productivity = time. Time × cost per month = money.",
+            "You now have a total size in LOC (lines of code). The boss still wants two things: how long, and how much money.",
             "Person-month = one person working full time for one month.",
             "Burdened rate = what one person-month costs the company (salary plus benefits, office and so on).",
             "This level: size → person-months → dollars, plus combining two different estimates."
@@ -295,7 +298,7 @@
           "lines": [
             "Where this fits: PLANNING, right after the size estimate.",
             "Productivity = how many LOC the team writes per person-month (from past projects).",
-            "Estimation method = a way to estimate. LOC-based uses lines of code. FP-based uses function points (another way to measure size by counting features). Process-based estimates effort for each stage. Using several and comparing = reconciling."
+            "Estimation method = a way to estimate. LOC-based uses lines of code. FP-based uses function points (a size measure based on what the software does). Process-based estimates effort for each stage. Using several and comparing = reconciling."
           ]
         },
         {
@@ -367,7 +370,7 @@
         },
         {
           "type": "ask",
-          "question": "Your prof's CAD example: 33,200 LOC at 620 LOC/person-month ≈ 54 person-months, at $8,000 each. Cost?",
+          "question": "Your prof's CAD (computer-aided design software) example: 33,200 LOC at 620 LOC/person-month ≈ 54 person-months, at $8,000 each. Cost?",
           "options": [
             {
               "text": "$265,600"
@@ -428,7 +431,8 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
-            "Before testing, teams hold reviews: people read a work product (like UML diagrams) to find mistakes early.",
+            "Main idea: errors per diagram now predict errors later, and fixing them in reviews is cheaper than in testing.",
+            "Before testing, teams hold reviews: people read a work product (like UML (Unified Modeling Language = the standard set of software diagrams) diagrams) to find mistakes early.",
             "Finding a mistake in a review is much cheaper than finding it later in testing.",
             "This level: two small calculations your prof put on his final practice. How many errors to expect, and how much effort a review saves.",
             "WPS = work product size (number of pages, diagrams or lines)."
@@ -567,6 +571,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: count the separate routes through the code. That's how many tests you need at minimum.",
             "When testing code, you want to test every route the code can take.",
             "Cyclomatic complexity V(G) is a number that says how many independent routes (paths) there are. It tells you how many tests you need at minimum.",
             "This level: the quick way to find it, by counting decisions. Next level does it with a flow graph."
@@ -703,8 +708,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: draw the code as circles and arrows, then count routes from the picture.",
             "A flow graph is a picture of code: circles (nodes) for chunks of code, arrows (edges) for where the code can go next.",
-            "Your prof can ask you to draw one and find V(G) from it.",
+            "Your prof can ask you to draw one and find V(G) (cyclomatic complexity = number of independent paths through the code) from it.",
             "This level: his continueRace() example, built one arrow at a time, then the three ways to get V(G).",
             "Predicate node = a node with 2 arrows out (a decision)."
           ]
@@ -730,7 +736,7 @@
             "---",
             "Three ways to get V(G), all give the same answer:",
             "1) count the regions (the outside counts as 1)",
-            "2) E − N + 2   (edges − nodes + 2)",
+            "2) E (number of edges/arrows) − N (number of nodes/circles) + 2   (edges − nodes + 2)",
             "3) P + 1       (predicate nodes + 1)"
           ]
         },
@@ -893,6 +899,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: a use case diagram shows WHO can do WHAT with the system, nothing about the steps.",
             "A use case diagram answers one question: who can do what with this system?",
             "It's like a table of contents for the system. It doesn't show HOW anything works, only who uses which feature.",
             "This level: the 5 symbols. You'll learn each one, then point them out in a real diagram. You build one yourself in the next level."
@@ -924,7 +931,7 @@
           "type": "show",
           "title": "What each symbol means",
           "lines": [
-            "ACTOR (stick figure): outside the system. A person or an outside system, like a Payment Gateway API.",
+            "ACTOR (stick figure): outside the system. A person or an outside system, like a Payment Gateway API (a service another program connects to).",
             "USE CASE (oval): something the system lets you do. Named with a verb: Book Appointment.",
             "SYSTEM BOUNDARY (big rectangle): holds all the ovals, labelled with the system name. Actors stay OUTSIDE it.",
             "---",
@@ -1013,8 +1020,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: include = always needed. Extend = only sometimes added.",
             "Sometimes one use case always needs another one, and sometimes it optionally adds one.",
-            "UML has two dashed arrows for this: <<include>> and <<extend>>. They're the most common mistake on this question.",
+            "UML (Unified Modeling Language = the standard set of software diagrams) has two dashed arrows for this: <<include>> and <<extend>>. They're the most common mistake on this question.",
             "This level: learn the difference, then build your prof-style practice question (ClinicBook) sentence by sentence. The diagram grows on screen as you answer."
           ]
         },
@@ -1173,6 +1181,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: an activity diagram is a flowchart of steps, and every symbol has a strict rule.",
             "An activity diagram is a flowchart of the steps someone takes, like withdrawing cash or borrowing a library book.",
             "Your prof marks it with a checklist, so knowing the rules earns marks even if your drawing is messy.",
             "This level: the symbols and his marking rules. Next level you build one."
@@ -1207,7 +1216,7 @@
           "lines": [
             "✓ exactly ONE start node (●)",
             "✓ at least one end node (◉), more is fine",
-            "✓ actions named with a verb: \"Enter PIN\", not \"PIN\"",
+            "✓ actions named with a verb: \"Enter PIN (bank card code)\", not \"PIN\"",
             "✓ every arrow OUT of a diamond has a label in [ ]",
             "✓ arrows show direction",
             "---",
@@ -1321,6 +1330,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: turn a written scenario into steps, decisions and parallel bits, one sentence at a time.",
             "Now you build a full diagram from a scenario, like on the exam.",
             "The trick: turn each sentence into a symbol. Actions become boxes, \"if\" becomes a diamond, \"try again\" becomes an arrow back up, and \"the process ends\" becomes ◉.",
             "The diagram grows on screen as you answer."
@@ -1344,7 +1354,7 @@
             "4) Every place the person can leave = ◉",
             "---",
             "The scenario (practice B3):",
-            "The user inserts a card and enters a PIN. If the PIN is wrong, the card is ejected and the process ends. If it's right, the user enters an amount. If funds are too low, the machine shows an error and the user enters another amount. Otherwise it dispenses cash, ejects the card, and the process ends."
+            "The user inserts a card and enters a PIN (bank card code). If the PIN is wrong, the card is ejected and the process ends. If it's right, the user enters an amount. If funds are too low, the machine shows an error and the user enters another amount. Otherwise it dispenses cash, ejects the card, and the process ends."
           ]
         },
         {
@@ -1478,6 +1488,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: each class box shows what the class stores (top) and what it can do (bottom).",
             "A class diagram is a picture of the code's classes: what each one stores and what it can do.",
             "It's basically Java drawn as boxes. If you know Java classes, you already know most of this.",
             "This level: how to read and write one box. Next level: the arrows between boxes."
@@ -1634,6 +1645,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: each arrow type means one specific relationship between classes. Pick it from the code.",
             "Classes connect to each other: one extends another, one implements an interface, one holds a reference to another.",
             "Each connection has its own line style, and picking the wrong one is the classic mistake.",
             "This level: the three lines and how each maps to Java."
@@ -1761,6 +1773,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: every line of Java code maps to one thing in the diagram. Translate line by line.",
             "On the final he can give you Java code and ask for the full class diagram (reverse engineering).",
             "This level walks through his shop example: Product (an interface), RubberDuck, DeluxeDuck, Customer and Transaction.",
             "What he wants shown: every attribute and operation, visibility, types, relationships with multiplicity on both ends, and a name on each association. Not shown: inherited members, or anything that isn't in the code."
@@ -1914,8 +1927,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: a wireframe is a simple sketch of a screen's layout, made before any design or code.",
             "Before building an app, designers sketch each screen. That sketch is a wireframe.",
-            "Your prof can ask you to draw one (like a login screen), plus multiple choice on UX ideas.",
+            "Your prof can ask you to draw one (like a login screen), plus multiple choice on UX (user experience = how using it feels) ideas.",
             "This level: what goes in a wireframe, then the UX lists he tests."
           ]
         },
@@ -2067,6 +2081,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: a test runs a method and checks the answer is what you expected.",
             "JUnit is how Java programmers write small automatic tests: run a method and check you got the expected answer.",
             "His final practice asks you to write tests, so you need the exact pieces.",
             "This level: the 4 pieces of every test, the annotations, and the assertions."
@@ -2221,7 +2236,8 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
-            "Javadoc comments sit above a method and get turned into the HTML documentation for your code.",
+            "Main idea: special comments above a method that describe it, and become the code's documentation.",
+            "Javadoc comments sit above a method and get turned into the HTML (web page format) documentation for your code.",
             "His short-answer practice: write the Javadoc for isLeapYear. He marks the description and every tag.",
             "This level: the format and the 3 tags you'll always use."
           ]
@@ -2341,6 +2357,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: Git saves snapshots of your project so a team can work together and go back.",
             "Git saves snapshots of your project so you can go back, see who changed what, and work in a team.",
             "Your prof can ask which command does what, so it's matching a task to a command.",
             "This level: the 3 states a file goes through, the commands, and fixing a conflict."
@@ -2353,7 +2370,7 @@
             "Where this fits: CONSTRUCTION. Saving and sharing code.",
             "Repo (repository) = the project folder Git tracks, with its full history.",
             "Commit = a saved snapshot.",
-            "Remote = the shared copy online (GitLab).",
+            "Remote = the shared copy online (GitLab (the website that stores the team's code)).",
             "Branch = a separate line of work, so you don't break the main version.",
             "Merge = combine a branch's changes into another branch.",
             "Conflict = two people changed the same lines, so Git needs you to choose."
@@ -2498,8 +2515,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: the multiple choice tests exact definitions and lists, so learn his wording.",
             "The multiple choice tests exact definitions and lists. Options are often partly true, so you pick the BEST one.",
-            "This level: what software is, the four SE layers, and the activities every process has.",
+            "This level: what software is, the four SE (software engineering) layers, and the activities every process has.",
             "Framework activity = a main stage of the work. Umbrella activity = something that runs the whole time in the background."
           ]
         },
@@ -2531,7 +2549,7 @@
             "Task = small, with a tangible result (like running a unit test)",
             "---",
             "Embedded software = lives inside a product (microwave keypad)",
-            "System software = serves other programs (compilers, OS)"
+            "System software = serves other programs (compilers, OS (operating system, e.g. Windows))"
           ]
         },
         {
@@ -2641,6 +2659,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: a process model is the order the work is done in. Each fits a different kind of project.",
             "A process model is a plan for the order you do the work in.",
             "Prescriptive models follow a fixed structure. They're good when requirements are clear, but bad with change.",
             "This level: the five models and the one fact each is usually tested on."
@@ -2664,7 +2683,7 @@
             "V-MODEL: waterfall plus testing matched to each stage. Prescriptive.",
             "PROTOTYPING: build a quick version for feedback. Issue: the temptation to ship the prototype.",
             "SPIRAL: repeated cycles, risk-driven. Good for large projects.",
-            "UNIFIED PROCESS: use-case driven, iterative, goes with UML.",
+            "UNIFIED PROCESS: use-case driven, iterative, goes with UML (Unified Modeling Language = the standard set of software diagrams).",
             "---",
             "Process flows: linear, iterative, evolutionary, parallel"
           ]
@@ -2705,7 +2724,7 @@
               "text": "Scrum"
             }
           ],
-          "reason": "Scrum and XP are agile."
+          "reason": "Scrum (sprints = fixed 2–4 week cycles, plus daily stand-ups) and XP (Extreme Programming, an agile method) are agile."
         },
         {
           "type": "ask",
@@ -2753,9 +2772,10 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: agile = short cycles, working software often, and expecting change.",
             "Agile methods expect change: short cycles, working software often, and the customer on the team.",
             "The exam loves \"which practice belongs to which method\".",
-            "This level: sort the practices into Scrum, XP, Kanban and DevOps."
+            "This level: sort the practices into Scrum (sprints = fixed 2–4 week cycles, plus daily stand-ups), XP (Extreme Programming, an agile method), Kanban (agile method using a task board) and DevOps (developers + operations working together to release often)."
           ]
         },
         {
@@ -2780,7 +2800,7 @@
             "Daily scrum: synchronize and plan. NOT problem-solving.",
             "Sprint backlog: nothing gets added once the sprint starts.",
             "---",
-            "XP: pair programming, tests written BEFORE code, user stories, CRC cards, refactoring",
+            "XP: pair programming, tests written BEFORE code, user stories, CRC (Class-Responsibility-Collaborator cards) cards, refactoring (= cleaning up code without changing what it does)",
             "---",
             "KANBAN: a board (Backlog, To Do, In Progress, Done), limits work in progress",
             "---",
@@ -2889,6 +2909,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: requirements = what the software must do, and how well it must do it.",
             "Requirements = what the software must do, and how well it must do it.",
             "This level: sorting requirements, writing a user story, the 7 requirements engineering tasks, and finding classes from text."
           ]
@@ -2918,7 +2939,7 @@
             "7 tasks in order: Inception, Elicitation, Elaboration, Negotiation, Specification, Validation, Management",
             "---",
             "Finding classes (grammatical parse): underline the NOUNS = classes, the VERBS = operations",
-            "CRC card = Class name, Responsibilities (left), Collaborators (right). Used in class modeling."
+            "CRC (Class-Responsibility-Collaborator cards) card = Class name, Responsibilities (left), Collaborators (right). Used in class modeling."
           ]
         },
         {
@@ -3016,8 +3037,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: good design means each part does one job and parts depend on each other as little as possible.",
             "Design concepts are the ideas behind good code structure.",
-            "Your prof can show code and ask whether it's high or low cohesion, or find the coupling.",
+            "Your prof can show code and ask whether it's high or low cohesion (= how focused one class is on one job), or find the coupling (= how much classes depend on each other).",
             "Cohesion = how focused one module is. Coupling = how much modules depend on each other."
           ]
         },
@@ -3084,7 +3106,7 @@
               "correct": true
             }
           ],
-          "reason": "You pay it down by refactoring."
+          "reason": "You pay it down by refactoring (= cleaning up code without changing what it does)."
         },
         {
           "type": "ask",
@@ -3149,6 +3171,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: architecture is the big picture: the main parts and how they connect.",
             "Architecture = the big-picture structure of a system: its main parts and how they connect.",
             "This level: matching a description to an architectural style, and naming a design principle from its one-line meaning. Both are mostly vocabulary."
           ]
@@ -3186,7 +3209,7 @@
         },
         {
           "type": "cue",
-          "text": "Store in the middle = data-centered. \"Depend on abstractions\" = DIP. A flag picks the behaviour = control coupling."
+          "text": "Store in the middle = data-centered. \"Depend on abstractions\" = DIP (Dependency Inversion Principle). A flag picks the behaviour = control coupling (one class steers another by passing it a flag)."
         },
         {
           "type": "ask",
@@ -3237,7 +3260,7 @@
               "correct": true
             }
           ],
-          "reason": "OCP."
+          "reason": "OCP (Open-Closed Principle)."
         },
         {
           "type": "ask",
@@ -3302,6 +3325,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: a pattern is a proven fix for a common problem. An anti-pattern is a common mistake.",
             "A design pattern is a proven, reusable solution to a common problem: a context, a problem, and a solution.",
             "An anti-pattern is a common \"solution\" that causes problems.",
             "This level: the pattern categories, a few template parts, and the anti-patterns he names."
@@ -3322,7 +3346,7 @@
           "lines": [
             "Pattern = context + problem + solution",
             "Categories: architectural, data, component, interface, web, mobile, object-oriented",
-            "OO patterns: creational, structural, behavioural",
+            "OO (object-oriented) patterns: creational, structural, behavioural",
             "Behavioural = responsibility and communication between objects",
             "Pattern language = a set of related patterns in a standard template",
             "Template \"Consequences\" = the trade-offs of using it",
@@ -3431,6 +3455,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: test small to big, and choose test inputs at the edges of what's allowed.",
             "Testing goes from small to big: one unit, then units together, then the whole system.",
             "This level: the testing vocabulary, plus a mini calculation: equivalence classes and boundary values."
           ]
@@ -3573,6 +3598,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: parts that each work alone can still break together, so you test them combined.",
             "Every unit passed its own tests. Now: do they still work when plugged together?",
             "This level: the ways to combine units, plus the kinds of tests that come after."
           ]
@@ -3605,7 +3631,7 @@
         },
         {
           "type": "cue",
-          "text": "Top-down → stubs. Bottom-up → drivers. Daily quick check → smoke. Re-run old tests → regression."
+          "text": "Top-down → stubs (a fake stand-in for a lower module not built yet). Bottom-up → drivers. Daily quick check → smoke. Re-run old tests → regression."
         },
         {
           "type": "ask",
@@ -3704,6 +3730,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: quality is checked throughout, mostly through reviews, not just at the end.",
             "Quality = useful software made with an effective process.",
             "This level: the quality lists he tests, plus reviews and safety."
           ]
@@ -3857,8 +3884,9 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: plan people, time and money, and know which tasks can't slip without delaying everything.",
             "Project management = planning people, time and money for the software.",
-            "This level: the 4 Ps, the scheduling principles, and reading a small Gantt chart for the finish time."
+            "This level: the 4 Ps, the scheduling principles, and reading a small Gantt chart (a timeline, one bar per task) for the finish time."
           ]
         },
         {
@@ -4005,6 +4033,7 @@
           "type": "show",
           "title": "Before you start",
           "lines": [
+            "Main idea: real questions from his practice, to check your recognition.",
             "These come straight from your prof's final practice answer key.",
             "Some are pure vocabulary, so learn his answer as written.",
             "Read the key word in each question. It usually points straight to the answer."
@@ -4014,7 +4043,7 @@
           "type": "show",
           "title": "Words you'll see",
           "lines": [
-            "Deployment diagram = a UML diagram showing where software runs (servers, devices).",
+            "Deployment diagram = a UML (Unified Modeling Language = the standard set of software diagrams) diagram showing where software runs (servers, devices).",
             "Workflow = the sequence of steps people follow to get work done.",
             "Unstructured loop = a loop with jumps in and out from odd places (messy code)."
           ]
@@ -4028,7 +4057,7 @@
             "\"process-related view of a component\" → a pre-existing packaged design pattern",
             "\"consistent and balanced\" → symmetry",
             "\"value-based view of quality\" → what the customer will pay",
-            "\"unstructured loops\" → don't test them, refactor",
+            "\"unstructured loops\" → don't test them, refactor (= cleaning up code without changing what it does)",
             "\"several people in a work process\" → workflow analysis"
           ]
         },

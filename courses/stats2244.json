@@ -9,6 +9,7 @@
       "name": "Goals and variables",
       "description": "Causative, descriptive, predictive",
       "context": {
+        "main": "Before any numbers, figure out what question the study asks and what each variable is.",
         "situation": "Every exam question starts with a scenario: a researcher, a question they want answered, and the data they collect.",
         "problem": "Before anything else, work out what the study is trying to find out, and which variable is the outcome.",
         "why": "The goal decides everything after it: how data should be collected, which graph fits and which test to use."
@@ -119,6 +120,7 @@
       "name": "Population, frame, sample",
       "description": "And parameter vs estimate vs estimator",
       "context": {
+        "main": "We study a few (the sample) to learn about everyone (the population), so who gets studied decides what we can conclude.",
         "situation": "A study can't measure everyone it cares about, so researchers collect data from a smaller group.",
         "problem": "Name the groups: who they want to learn about, the list they picked from, and who actually gave data. Then name the numbers: the true value vs the value from the sample.",
         "why": "These sound-alike words (population vs frame, parameter vs estimate) are tested directly, and mixing them up costs easy marks."
@@ -147,7 +149,7 @@
         },
         {
           "type": "ask",
-          "question": "Hospital administrators are conducting a study to address the Research Question, What proportion of emergency room (ER) nurses in North America experience symptoms of severe work-related burnout? The administrators are partnering with the John Hopkins Health System, a not-for-profit community that has members in multiple hospitals and health centres. The administrators use the John Hopkins database of ER nurses in the Health System. After categorizing those nurses by speciality (e.g. pediatric, intensive care, disaster response, etc.), the administrators randomly select 3 specialities: disaster response, pediatric, and post-anesthesia. From those nurses in those specialities, the administrators contact 50% and administer a questionnaire to assess burnout symptoms. Of the nurses contacted, 420 respond to the questionnaire. Which of the following best describes the sampling frame in this study?",
+          "question": "Hospital administrators are conducting a study to address the Research Question, What proportion of emergency room (ER) nurses in North America experience symptoms of severe work-related burnout? The administrators are partnering with the John Hopkins Health System, a not-for-profit community that has members in multiple hospitals and health centres. The administrators use the John Hopkins database of ER nurses in the Health System. After categorizing those nurses by speciality (e.g. pediatric, intensive care, disaster response, etc.), the administrators randomly select 3 specialities: disaster response, pediatric, and post-anesthesia. From those nurses in those specialities, the administrators contact 50% and administer a questionnaire to assess burnout symptoms. Of the nurses contacted, 420 respond to the questionnaire. Which of the following best describes the sampling frame (the list you pick from) in this study?",
           "options": [
             {
               "text": "Emergency room nurses working in North America"
@@ -242,6 +244,7 @@
       "name": "Sampling strategies",
       "description": "SRS, stratified, systematic, cluster",
       "context": {
+        "main": "HOW people get picked decides whether the sample is fair. Equal chances for everyone = fair.",
         "situation": "Researchers have a list (the sampling frame) and need to choose which units to collect data from.",
         "problem": "Recognise HOW they chose: straight from the list, some from every group, all of some groups, or every k-th one. Then ask: did chance pick, and were the chances equal?",
         "why": "\"Which sampling strategy?\" is one of the most common exam questions, and the wording is designed to trick you."
@@ -254,7 +257,7 @@
             "N = how many units are on the list",
             "n = how many you pick (the sample size)",
             "",
-            "SIMPLE RANDOM (SRS): pick units straight from the whole list, all equally likely",
+            "SIMPLE RANDOM SAMPLE (SRS: everyone has an equal chance): pick units straight from the whole list, all equally likely",
             "STRATIFIED: split the list into groups by a trait (like age), randomly pick SOME from EVERY group",
             "CLUSTER: split into groups (like classrooms), randomly pick SOME groups, take EVERY unit in them",
             "SYSTEMATIC: random starting point, then every k-th unit",
@@ -380,6 +383,7 @@
       "name": "Study design",
       "description": "Confounding, blocking, covariates",
       "context": {
+        "main": "To claim the factor CAUSED a difference, nothing else can differ between the groups.",
         "situation": "A study compares groups, like crops with and without a new spray, and finds a difference.",
         "problem": "Could something else explain the difference? And how do researchers design a study so the comparison is fair?",
         "why": "Confounding decides whether a study can show cause and effect. Blocking vs stratifying vs covariate is tested as matching."
@@ -535,6 +539,7 @@
       "name": "Comparison groups",
       "description": "Independent vs matched / paired",
       "context": {
+        "main": "How the groups are linked (separate people, the same people twice, 3+ conditions) decides how you analyse them.",
         "situation": "A study compares two or more conditions, like quiet vs music, or three pricing algorithms.",
         "problem": "Decide whether the same units appear in every condition (paired) or different units are in each group (independent). Then count the groups.",
         "why": "This choice decides the test later: paired t test, Welch t test or ANOVA. Get it wrong and the whole analysis is wrong."
@@ -648,6 +653,7 @@
       "name": "Which graph, which summary",
       "description": "Types of variables decide it",
       "context": {
+        "main": "The variable types (category or number) decide the graph and the summary. You never choose freely.",
         "situation": "Every variable is one of two kinds: categorical (a label or group, like study location) or quantitative (a measured number, like hours slept). You've collected data and need to show it.",
         "problem": "Choose the right graph, and the right summary numbers, for the kinds of variables you have.",
         "why": "The variable types pick the graph almost automatically, and exam questions test exactly this."
@@ -661,7 +667,7 @@
             "quantitative = measured numbers (hours, visits)",
             "",
             "Two categorical variables → mosaic plot or side-by-side bar graph",
-            "One quantitative variable → histogram, boxplot or stripchart",
+            "One quantitative variable → histogram, boxplot or stripchart (one dot per value, one row per group)",
             "Quantitative response across categories → means plot or side-by-side boxplots",
             "   (not a bar graph: bar graphs show counts of categories)",
             "Two quantitative variables → scatterplot",
@@ -730,7 +736,7 @@
               "text": "The degree of tiredness distribution for the cardio workout group is roughly symmetric, so a standard deviation would be suitable for summarizing that distribution."
             }
           ],
-          "reason": "From W26 Q10. A 1–5 rating is ordered categories, so it's categorical. Skew, median, mean and SD only describe quantitative variables. Use percentages within each workout type, and use percentages (not counts) because the groups are different sizes (30 vs 70).",
+          "reason": "From W26 Q10. A 1–5 rating is ordered categories, so it's categorical. Skew, median, mean and SD (standard deviation = typical distance from the mean) only describe quantitative variables. Use percentages within each workout type, and use percentages (not counts) because the groups are different sizes (30 vs 70).",
           "lines": [
             "Figure 1 (bar graph of counts), as a table:",
             "Tiredness   1   2   3   4   5   total",
@@ -801,6 +807,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: start with the simplest guess (everyone gets the average), measure how wrong it is, then see how much adding information reduces that error.",
             "A model is a rule for predicting each person's value. You judge it by how far off its predictions are.",
             "Free recall = people study a list of words, then write down as many as they can remember with no hints. The score is the % of words they got.",
             "Example data: a free recall test (% of words remembered) for 3 sober people and 3 people who drank alcohol.",
@@ -821,7 +828,7 @@
             "---",
             "STEP 2 · Two-group model (uses the groups)",
             "Predict each person with THEIR group's average: sober = 60, alcohol = 40",
-            "Written as Ŷ = b₀ + b₁·I, where I = 1 if alcohol, 0 if sober",
+            "Written as Ŷ = b₀ (intercept) + b₁ (slope)·I, where I = 1 if alcohol, 0 if sober",
             "b₀ = 60 (the sober average)   b₁ = 40 − 60 = −20 (how much lower alcohol is)",
             "Residuals: 0, 10, −10, 0, −10, 10 → SS = 400",
             "---",
@@ -865,7 +872,7 @@
               "text": "1"
             }
           ],
-          "reason": "With k groups you need k − 1 indicators. The baseline group is when they're all 0. Sober = (0, 0), alcohol = (1, 0), MBO = (0, 1)."
+          "reason": "With k (= number of groups) groups you need k − 1 indicators. The baseline group is when they're all 0. Sober = (0, 0), alcohol = (1, 0), MBO = (0, 1)."
         },
         {
           "type": "ask",
@@ -883,7 +890,7 @@
               "text": "√SS"
             }
           ],
-          "reason": "Variance = SS ÷ (n − 1). Dividing by n − 1 instead of n makes up for the mean being calculated from the same data. Take the square root of the variance to get the SD."
+          "reason": "Variance = SS ÷ (n − 1), where n = sample size. Dividing by n − 1 instead of n makes up for the mean being calculated from the same data. Take the square root of the variance to get the SD (standard deviation = typical distance from the mean)."
         },
         {
           "type": "ask",
@@ -958,6 +965,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: an estimate can go wrong in 2 separate ways: aimed at the wrong spot (bias) or scattered (low precision).",
             "An estimator is a formula you use on sample data to guess a population number (the sample mean guesses the true mean).",
             "Different formulas can guess the same thing. This level: deciding which formula is better.",
             "Two things matter: is it right ON AVERAGE (bias), and how much does it jump around from sample to sample (precision)?"
@@ -975,7 +983,7 @@
             "PRECISION: smaller variance = more precise (jumps around less)",
             "MSE (mean squared error) = Variance + Bias² (smaller = better overall)",
             "---",
-            "Sample variance (divides by n − 1): unbiased",
+            "Sample variance (divides by n − 1, n = sample size): unbiased",
             "MLE variance (divides by n): biased low",
             "   on average it equals (n − 1)/n × σ²   (σ² = the true variance)"
           ]
@@ -1049,7 +1057,7 @@
           "lines": [
             "A pivotal quantity must contain BOTH:",
             "   • the parameter θ, AND",
-            "   • the sample data (like Yᵢ or Ȳ)",
+            "   • the sample data (like Yᵢ or Ȳ (\"Y-bar\" = the sample mean))",
             "so you can solve P(a < Q < b) = 0.95 for θ to get an interval.",
             "Ȳ ÷ (s/√n) → no θ ✗      θ ÷ √(n + 1) → no data ✗"
           ]
@@ -1072,7 +1080,7 @@
               "text": "Q = Ȳ ÷ √n"
             }
           ],
-          "reason": "From SU26 Q14. A pivotal quantity must contain BOTH the parameter θ and the sample data, so you can solve for θ. Only (n/2)(θ − ΣYᵢ) has both. Ȳ ÷ (s/√n) and Ȳ ÷ √n have no θ. θ ÷ √(n + 1) has no data."
+          "reason": "From SU26 Q14. A pivotal quantity must contain BOTH the parameter θ and the sample data, so you can solve for θ. Only (n/2)(θ − ΣYᵢ) has both (Σ, \"sigma\" = add them all up). Ȳ ÷ (s/√n) and Ȳ ÷ √n have no θ. θ ÷ √(n + 1) has no data."
         }
       ]
     },
@@ -1091,6 +1099,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: we only have one sample, so we resample from it to see how much our estimate could vary.",
             "Your estimate (like a sample mean) would come out a bit different with a different sample.",
             "Problem: you only have ONE sample, so how do you know how much it could vary?",
             "Bootstrap = make lots of fake new samples by resampling your own data. This level: how it works and how to report it."
@@ -1187,7 +1196,7 @@
               "text": "It assumes the data come from a Normal distribution"
             }
           ],
-          "reason": "You only have your sample, so you resample from it. Non-parametric means no distribution shape (like Normal) is assumed."
+          "reason": "You only have your sample, so you resample from it. Non-parametric means no distribution shape (like Normal, the bell shape) is assumed."
         }
       ]
     },
@@ -1206,6 +1215,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: assume nothing is going on, then ask how surprising our data would be. Very surprising = evidence against \"nothing is going on\".",
             "A hypothesis test checks whether the data give evidence for a researcher's prediction.",
             "You write two statements: H₀ (nothing is going on) and Hₐ (the researcher's prediction).",
             "The P-value then says how surprising the data would be if nothing were going on.",
@@ -1266,7 +1276,7 @@
               "text": "μ ≠ 19500"
             }
           ],
-          "reason": "From self-assessment 11.4 Q6. Hypotheses are about the parameter μ, not the sample mean Ȳ. The council thinks the debt is much LESS, so the alternative is one-sided: <. ≤ has an equals part, which we don't use in H_A. 17,900 is the sample result, so it can't be the value you test against. ≠ is allowed in general, but it doesn't match \"much less\"."
+          "reason": "From self-assessment 11.4 Q6. Hypotheses are about the parameter μ, not the sample mean Ȳ (\"Y-bar\" = the sample mean). The council thinks the debt is much LESS, so the alternative is one-sided: <. ≤ has an equals part, which we don't use in H_A. 17,900 is the sample result, so it can't be the value you test against. ≠ is allowed in general, but it doesn't match \"much less\"."
         },
         {
           "type": "show",
@@ -1347,6 +1357,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: shuffle the group labels to see what differences happen by chance alone, then compare our real result to that.",
             "A way to get a P-value without formulas: simulate what \"no effect\" looks like.",
             "Free recall = people study a list of words, then write down as many as they can remember with no hints. The score is the % of words they got.",
             "Example: alcohol vs sober recall. If alcohol did nothing, the group labels wouldn't matter.",
@@ -1386,7 +1397,7 @@
         },
         {
           "type": "ask",
-          "question": "In a randomization test of H₀: β₁ = 0 against Hₐ: β₁ < 0, 26 of 1000 shuffles gave a test statistic at or below the observed value. What is the P-value?",
+          "question": "In a randomization test of H₀: β₁ = 0 against Hₐ: β₁ < 0 (β₁, \"beta one\" = the TRUE slope), 26 of 1000 shuffles gave a test statistic at or below the observed value. What is the P-value?",
           "options": [
             {
               "text": "0.026",
@@ -1435,7 +1446,7 @@
               "text": "Both are used to get P-values"
             }
           ],
-          "reason": "Different goals, different moves. The bootstrap measures precision (SE, intervals) and is centred on your estimate. A randomization test checks H₀ (P-value) and is centred on no effect."
+          "reason": "Different goals, different moves. The bootstrap measures precision: SE (standard error = how much an estimate varies from sample to sample) and intervals. It is centred on your estimate. A randomization test checks H₀ (P-value) and is centred on no effect."
         },
         {
           "type": "ask",
@@ -1472,6 +1483,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: the test is already decided by the design. Read the variable types and the groups, then pick.",
             "Once you know the variable types (level 6) and the comparison groups (level 5), the test is already decided.",
             "This level: matching the study design to the right test. No calculating."
           ]
@@ -1484,9 +1496,9 @@
             "Tukey HSD = a follow-up that finds which pairs of groups differ",
             "conditions = what a test assumes (e.g. Normal data, equal spread)",
             "",
-            "Quantitative response, 2 independent groups → two-sample (Welch) t test",
+            "Quantitative response, 2 independent groups → two-sample t test (Welch = R's name for it)",
             "Quantitative response, paired → one-sample t test on the differences",
-            "Quantitative response, 3 or more groups → one-factor ANOVA (then Tukey HSD)",
+            "Quantitative response, 3 or more groups → one-factor ANOVA (then Tukey HSD = a follow-up that compares EVERY pair of groups)",
             "Two quantitative variables → t test for the regression slope",
             "Conditions not met → randomization test (or bootstrap interval)"
           ]
@@ -1552,7 +1564,7 @@
         {
           "type": "ask",
           "lead": "New part: what to do when a test's conditions fail.",
-          "question": "You planned to use ANOVA, but the Normal QQ plots for the groups curve far away from the line. What should you do instead?",
+          "question": "You planned to use ANOVA, but the Normal QQ plots (dots on the line = bell-shaped data) for the groups curve far away from the line. What should you do instead?",
           "options": [
             {
               "text": "Use a randomization test that shuffles the group labels",
@@ -1584,8 +1596,9 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: ANOVA checks if 3+ group means differ, by comparing the gap between groups to the noise inside groups.",
             "ANOVA = the test for comparing the MEANS of 3 or more groups (3 labs, 4 fertilizers).",
-            "It answers: is at least one group's mean different? Then Tukey HSD tells you which pairs.",
+            "It answers: is at least one group's mean different? Then Tukey HSD (a follow-up that compares EVERY pair of groups) tells you which pairs.",
             "Before trusting it, check its conditions with graphs.",
             "Normal QQ plot = checks if a group's data look Normal (bell-shaped): the points should follow the line."
           ]
@@ -1597,7 +1610,7 @@
             "ANOVA = analysis of variance: compares 3+ group means at once",
             "k = number of groups (3)    N = total observations (308)",
             "",
-            "H₀: μ_GEM = μ_INT = μ_DHC   (all mean prices are equal)",
+            "H₀: μ_GEM = μ_INT = μ_DHC   (all TRUE mean prices are equal; μ = \"mu\")",
             "Hₐ: at least one mean price is different",
             "---",
             "F = variation between groups ÷ variation within groups",
@@ -1646,7 +1659,7 @@
         {
           "type": "ask",
           "lead": "New part: checking ANOVA's conditions. Constant variance = every group has about the same spread.",
-          "question": "Each group's Normal QQ plot follows the line closely. The stripchart of the three groups is shown below. Which ANOVA condition is NOT met?",
+          "question": "Each group's Normal QQ plot follows the line closely. The stripchart (one dot per value, one row per group) of the three groups is shown below. Which ANOVA condition is NOT met?",
           "options": [
             {
               "text": "Constant variance (equal spread)",
@@ -1710,6 +1723,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: test whether the slope is real (not 0), and check from plots that the straight-line model is fair to use.",
             "Regression = a straight-line model for predicting one number (y) from another number (x).",
             "Example: predicting a beetle's oxygen use (y) from water temperature (x).",
             "In R, lm() fits the line and prints a table. This level: reading that table and checking the conditions.",
@@ -1741,7 +1755,7 @@
         },
         {
           "type": "tap",
-          "question": "Tap the P-value for testing H₀: β₁ = 0 (no linear relationship between temp_c and oxygen rate).",
+          "question": "Tap the P-value for testing H₀: β₁ = 0 (β₁, \"beta one\" = the TRUE slope; no linear relationship between temp_c and oxygen rate).",
           "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   1.2405     0.3120   3.976  [[0.000597]]\ntemp_c        0.1852     0.0215   8.614  [[1.18e-08]]",
           "answer": "1.18e-08",
           "reason": "temp_c row, Pr(>|t|) column. The intercept row's P-value tests something else (whether β₀ = 0)."
@@ -1780,7 +1794,7 @@
               "text": "25"
             }
           ],
-          "reason": "df = n − 2 = 25 − 2 = 23, because the model estimates two things: the intercept b₀ and the slope b₁."
+          "reason": "df = n (= sample size) − 2 = 25 − 2 = 23, because the model estimates two things: the intercept b₀ and the slope b₁."
         },
         {
           "type": "ask",
@@ -1834,7 +1848,7 @@
               "text": "Tukey HSD"
             }
           ],
-          "reason": "t-based intervals and P-values rely on the conditions. A bootstrap or randomization test doesn't need Normality. Tukey is only for comparing groups after ANOVA."
+          "reason": "t-based intervals and P-values rely on the conditions. A bootstrap or randomization test doesn't need Normality. Tukey (follow-up that compares EVERY pair of groups) is only for comparing groups after ANOVA."
         }
       ]
     },
@@ -1853,8 +1867,9 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: separate people → compare two columns. The same people twice → analyse one column of changes.",
             "t tests compare means. Which one you use depends on the groups:",
-            "Two INDEPENDENT groups (different people) → Welch two-sample t test",
+            "Two INDEPENDENT groups (different people) → Welch (R's name for the t test with two INDEPENDENT groups) two-sample t test",
             "PAIRED (the same people twice) → find each person's difference, then a one-sample t test on those",
             "Example: quiz scores with the phone on the desk vs in another room. This level: reading R's output."
           ]
@@ -1884,7 +1899,7 @@
         },
         {
           "type": "ask",
-          "question": "The 95% confidence interval for μ_desk − μ_room is (−5.308, −1.759). Which interpretation is correct?",
+          "question": "The 95% confidence interval for μ_desk − μ_room (μ, \"mu\" = a TRUE population mean) is (−5.308, −1.759). Which interpretation is correct?",
           "options": [
             {
               "text": "We are 95% confident that the mean score with the phone on the desk is between 1.76 and 5.31 points lower than with the phone in another room",
@@ -1908,7 +1923,7 @@
             "t = −10.052, df = 29, p-value = 5.861e-11",
             "95 percent CI: −4.172  −2.761",
             "mean of x = −3.467",
-            "df = n − 1 = 29 → n = 30 students"
+            "df = n (= sample size) − 1 = 29 → n = 30 students"
           ]
         },
         {
@@ -1937,7 +1952,7 @@
               "text": "Calculate the change in heart rate for each pair of observations (standard – new) and inspect a single Normal QQ plot of the changes."
             }
           ],
-          "reason": "From SU26 Q11. The two groups are independent, so check Normality separately for each group. A combined plot can bend just because the two group means differ. A stripchart checks spread, not Normality. A plot of changes is only for paired data."
+          "reason": "From SU26 Q11. The two groups are independent, so check Normality separately for each group. A combined plot can bend just because the two group means differ. A stripchart (one dot per value, one row per group) checks spread, not Normality. A plot of changes is only for paired data."
         },
         {
           "type": "ask",
@@ -1957,7 +1972,7 @@
               "text": "Examine a Normal QQ plot of differences in completion time from the quiet condition, and a Normal QQ plot of differences in completion time from the music condition."
             }
           ],
-          "reason": "From W26 Q11. Every child is measured twice, so the data are paired. You analyse one difference per child, so check Normality with ONE QQ plot of those differences. Combining all times ignores the pairing. Separate plots per condition are for independent groups. There is only one difference per child, so you can't have separate plots of differences."
+          "reason": "From W26 Q11. Every child is measured twice, so the data are paired. You analyse one difference per child, so check Normality with ONE QQ plot (dots on the line = bell-shaped) of those differences. Combining all times ignores the pairing. Separate plots per condition are for independent groups. There is only one difference per child, so you can't have separate plots of differences."
         }
       ]
     },
@@ -1976,6 +1991,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: R needs data in one standard shape: one row per observation, one column per variable.",
             "Lab content: how R stores data, and how to lay out a data table properly.",
             "You won't write code. You'll recognize what something is, or which option is correct."
           ]
@@ -1990,7 +2006,7 @@
             "",
             "VECTOR: 1-D, all elements the same type. c(...)   x[4] = 4th element",
             "MATRIX: 2-D, all the same type. m[row, col]. Fills column by column",
-            "DATA FRAME: 2-D table, each column can be a different type. df[row, col]",
+            "DATA FRAME: 2-D table, each column can be a different type. df[row, col]   (df = the data frame's name)",
             "FACTOR: categories with set levels (can have an order). factor(x, levels = c(...))"
           ]
         },
@@ -2105,6 +2121,7 @@
           "type": "show",
           "title": "The plan for this level",
           "lines": [
+            "Main idea: you won't write code, but you must find the right number in R's printout and say what it means.",
             "Reading what R prints after a test. Same tests as before, now shown as R output.",
             "aov() = the ANOVA table. TukeyHSD() = which pairs of groups differ. confint() = confidence intervals."
           ]
@@ -2132,7 +2149,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: ANOVA said something differs. Tukey shows which pairs.",
+          "lead": "New part: ANOVA said something differs. Tukey (follow-up that compares EVERY pair of groups) shows which pairs.",
           "title": "TukeyHSD output (practice numbers)",
           "lines": [
             "        diff    lwr   upr  p adj",
