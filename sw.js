@@ -1,7 +1,8 @@
 /* Service worker: makes the app work offline.
  *
  * Strategy
- * - On install: save the app shell and every course listed in courses/index.json.
+ * - On install: save the app shell, every course listed in courses/index.json
+ *   and every figure those courses use (courses/figures).
  * - Pages and JSON (courses): network first, so new content shows up when
  *   you're online; falls back to the saved copy when offline.
  * - Everything else (CSS, JS, fonts, icons): served from the saved copy
@@ -9,7 +10,7 @@
  *
  * You don't need to bump a version number when you add a course.
  */
-const CACHE = "study-v10";
+const CACHE = "study-v11";
 const SHELL = [
   "./",
   "index.html",
@@ -36,6 +37,17 @@ self.addEventListener("install", (event) => {
         const index = await res.json();
         const files = Array.isArray(index) ? index : index.courses || [];
         await cache.addAll(files.map((f) => "courses/" + f));
+        // Figures used by any course, so they work offline too. One missing file
+        // shouldn't stop the rest, so each is saved on its own.
+        const figs = new Set();
+        for (const f of files) {
+          const c = await (await cache.match("courses/" + f)).json();
+          (c.levels || []).forEach((l) => (l.steps || []).forEach((s) => {
+            const name = s && typeof s.figure === "string" ? s.figure.split(/[\\/]/).pop().trim() : "";
+            if (name) figs.add("courses/figures/" + encodeURIComponent(name));
+          }));
+        }
+        await Promise.all([...figs].map((u) => cache.add(u).catch(() => {})));
       } catch (e) {
         /* courses will be cached the first time they load */
       }

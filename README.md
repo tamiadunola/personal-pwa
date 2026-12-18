@@ -37,6 +37,7 @@ Built for one user with one problem: putting off hard courses. Each choice trade
 
 **Content**
 - **Courses are JSON files, separate from the code.** Any AI chat can write one using the in-app prompt for that course type; a built-in checker explains errors in plain words.
+- **Figures are files referenced by name, not embedded in the course.** Any step can add `"figure"` (a PNG or SVG in `courses/figures`) and a `"caption"`; it's scaled to fit the card, tap for full screen, and a missing file shows a small note instead of breaking the step. Keeps course JSON small and lets an AI write a course before the images exist. *Trade-off:* images are added by hand, so a name typo shows as "missing".
 - **Box diagrams (UML, wireframes) shrink instead of wrapping.** A wrapped row breaks the drawing, so smaller text is the lesser evil. *Trade-off:* wide boxes get small text on phones.
 - **A course can open each level with a "Before you start" step instead of the built-in screen.** AI-written courses often do this, so the checker accepts either. *Trade-off:* two styles of intro across courses.
 - **Progress is saved by level id, not position**, so courses can be edited or extended without losing progress.
@@ -164,6 +165,25 @@ These are used in STATS 2244. You don't need them for a normal course.
 
 Any step can also have `"lead": "New part: …"`, a highlighted line at the top of the card for when a level switches to a new idea partway through.
 
+### Figures
+
+Any step (`show`, `cue`, `ask`, `tap` or `sim`) can show an image above its text:
+
+```json
+{ "type": "ask", "figure": "stats2244-06-tiredness.png", "caption": "Figure 1. Tiredness by workout type",
+  "question": "…", "options": [ … ], "reason": "…" }
+```
+
+| Field | What it is |
+|---|---|
+| `figure` | A file name in `courses/figures/` (PNG or SVG). Just the name, no folder. |
+| `caption` | Optional one short line under the image. |
+
+- Save the image in `courses/figures/` with exactly that name. Simple lowercase names with no spaces work best, e.g. `cs2212-11-class-box.svg`.
+- The image is scaled to fit the card on a white background (so it reads in dark mode too). Tap it to see it full screen; tap again or press Esc to close.
+- If the file isn't there, the step shows a small "Figure missing: name" note and works as normal.
+- Figures used by any course are saved for offline use when the app installs or updates.
+
 ### Text tips
 
 - In a `show` step, a line that is just `---` splits the worked example into parts (Part 1 of 2, …) with a **Next part** button. It's still one step.
@@ -229,6 +249,7 @@ Rules:
 - Short text everywhere. One idea per level. Worked example before any rule.
 - Level ids are "<course-id>-01", "<course-id>-02", ... and must be unique.
 - Put code or math inside questions/options/reasons in `backticks`.
+- Optional figures: any step can add "figure": "<file name>.png" (or .svg) and "caption": "<one short line>" to show an image above its text. Images live in the app's courses/figures folder, so use simple lowercase names like "<course-id>-03-boxplot.png". Only add one when the step really needs an image, and after the JSON list every figure file name with what image to save under it.
 - Output valid JSON only, no comments.
 ```
 

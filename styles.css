@@ -920,3 +920,33 @@ details.mini p { margin-top: 6px; }
   padding: 8px 12px; border-radius: 12px; background: var(--accent-soft); margin-bottom: 12px;
 }
 .part-tag { font-size: 12.5px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; letter-spacing: 0.02em; }
+
+/* ---------- Figures (optional "figure" on any step) ---------- */
+.fig { margin: 0 0 14px; }
+.fig-btn {
+  display: block; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 14px;
+  /* Always a white mat, so dark text and transparent PNGs stay readable in dark mode */
+  background: #fff; cursor: zoom-in;
+}
+.fig-btn img { display: block; margin: 0 auto; max-width: 100%; max-height: 30dvh; width: auto; height: auto; object-fit: contain; }
+.fig figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.4; }
+.step-card.dense .fig-btn img { max-height: 24dvh; }
+.step-card.denser .fig-btn img { max-height: 20dvh; }
+.fig-missing {
+  margin: 0 0 12px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.fig-viewer {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(10, 8, 12, 0.92); cursor: zoom-out;
+}
+.fig-full { background: #fff; border-radius: 12px; padding: 10px; max-width: 100%; max-height: 82dvh; display: flex; }
+.fig-full img { display: block; max-width: calc(100vw - 52px); max-height: calc(82dvh - 20px); width: auto; height: auto; object-fit: contain; }
+.fig-btn img[src$=".svg"] { width: 100%; }
+.fig-full img[src$=".svg"] { width: calc(100vw - 52px); max-width: 700px; }
+.fig-full-cap { margin: 0; color: #f3eef5; font-size: 14px; text-align: center; max-width: 600px; }
+.fig-close {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}

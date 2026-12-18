@@ -838,7 +838,7 @@ Course type: ${type.name}
 
 How I learn: I'm a bottom-up learner and newer to this than I might seem. I need context before content (what situation we're in, what problem we're solving, why it matters), then a worked example before any rule, every step written out, every term defined the first time it appears, one idea at a time, short concrete text, and instant feedback.
 
-Output ONE JSON code block in exactly this format and nothing else:
+Output ONE JSON code block in exactly this format and nothing else (except the list of figure files, if you used any):
 
 {
   "id": "${idHint}",
@@ -874,6 +874,7 @@ Rules for every level:
 - Short text everywhere. One idea per level.
 - Level ids are "${idHint}-01", "${idHint}-02", ... and must be unique. Group levels into topics in the order the course teaches them.
 - Valid JSON only: no comments, no trailing commas.
+- Figures (optional): any step can add "figure": "<file name>.png" (or .svg) and "caption": "<one short line>" to show an image above the step's text, e.g. a graph or diagram from my materials. Images live in my app's courses/figures folder, so use simple lowercase file names like "${idHint}-03-boxplot.png". Only add a figure when the step really needs to show an image, and at the end list every figure file name with what image to save under it.
 
 How to teach this type of course:
 ${type.rules.map((r) => "- " + r).join("\n")}
@@ -922,12 +923,18 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       if (!l.steps.some((st) => st && st.type === "show")) warnings.push(`${where}: no worked example ("show" step).`);
       const introStep = /^before you start/i.test((l.steps[0] && l.steps[0].title) || "");
       if (!l.context && !introStep) warnings.push(`${where}: no "context" (the Before you start screen: situation, problem, why).`);
-      else if (typeof l.context !== "object" || !(l.context.situation || l.context.problem || l.context.why))
+      else if (l.context && (typeof l.context !== "object" || !(l.context.situation || l.context.problem || l.context.why)))
         errors.push(`${where}: "context" should look like { "situation": "…", "problem": "…", "why": "…" }.`);
       l.steps.forEach((st, si) => {
         steps++;
         const w = `${where}, step ${si + 1}`;
         if (!st || !st.type) { errors.push(`${w}: missing "type".`); return; }
+        if (st.figure !== undefined) {
+          if (typeof st.figure !== "string" || !st.figure.trim()) errors.push(`${w}: "figure" should be a file name, like "qq-plot.png".`);
+          else if (/[\\/]/.test(st.figure)) warnings.push(`${w}: "figure" should be just the file name (it's looked up in courses/figures).`);
+          else if (!/\.(png|svg)$/i.test(st.figure)) warnings.push(`${w}: "figure" should be a .png or .svg file.`);
+        }
+        if (st.caption !== undefined && typeof st.caption !== "string") errors.push(`${w}: "caption" should be text.`);
         if (st.type === "show") {
           if (!Array.isArray(st.lines) || !st.lines.length) errors.push(`${w}: a "show" step needs "lines" (a list of text lines).`);
         } else if (st.type === "cue") {
@@ -1449,6 +1456,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       // Too wide even when small: keep a readable size and wrap each row under its second column.
       if (!tap && box.scrollWidth > box.clientWidth + 1) { set(12.5); box.classList.add("wrap"); }
     });
+    bindFigures();
     fitCard();
   }
   // If a long question + explanation won't fit, tighten the card's type in two steps
@@ -1479,6 +1487,58 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     return pages.filter((p) => p.length);
   }
 
+  /* ---------- Figures ----------
+   * Any step can have "figure": "<file in courses/figures>" and an optional "caption".
+   * Shown above the step's text, scaled to fit; tap it to see it full screen.
+   * A file that can't load shows a small "figure missing" note instead. */
+  const FIG_DIR = "courses/figures/";
+  // Only a plain file name: no folders, so a course can't point outside the figures folder.
+  const figName = (f) => String(f || "").split(/[\\/]/).pop().trim();
+  const missingFigs = new Set(); // remembered, so re-renders don't flash a broken image
+  const missingNote = (name) => `<p class="fig-missing">Figure missing: ${esc(name)}</p>`;
+  function figureHtml(step) {
+    const name = figName(step.figure);
+    if (!name) return "";
+    if (missingFigs.has(name)) return missingNote(name);
+    const cap = step.caption ? `<figcaption>${fmt(step.caption)}</figcaption>` : "";
+    return `<figure class="fig">
+        <button class="fig-btn" data-act="figzoom" aria-label="View figure full screen">
+          <img src="${FIG_DIR + encodeURIComponent(name)}" alt="${esc(step.caption || "Figure")}" data-name="${esc(name)}">
+        </button>${cap}
+      </figure>`;
+  }
+  function bindFigures() {
+    app.querySelectorAll(".fig img").forEach((img) => {
+      const missing = () => {
+        const fig = img.closest(".fig");
+        missingFigs.add(img.dataset.name);
+        if (fig) fig.outerHTML = missingNote(img.dataset.name);
+        fitCard();
+      };
+      img.addEventListener("error", missing, { once: true });
+      img.addEventListener("load", () => fitCard(), { once: true });
+    });
+    app.querySelectorAll('[data-act="figzoom"]').forEach((b) => {
+      b.onclick = () => openFigure(b.querySelector("img"), b.closest(".fig").querySelector("figcaption"));
+    });
+  }
+  // Full-screen view: tap anywhere, the close button or Escape to go back.
+  function openFigure(img, cap) {
+    const v = document.createElement("div");
+    v.className = "fig-viewer";
+    v.setAttribute("role", "dialog");
+    v.setAttribute("aria-label", "Figure");
+    v.innerHTML = `<button class="fig-close" aria-label="Close">×</button>
+      <div class="fig-full"><img src="${esc(img.getAttribute("src"))}" alt="${esc(img.alt)}"></div>
+      ${cap ? `<p class="fig-full-cap">${cap.innerHTML}</p>` : ""}`;
+    const close = () => { v.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    v.onclick = close;
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(v);
+    v.querySelector(".fig-close").focus();
+  }
+
   function showBody(step, s) {
     const pages = showPages(step);
     const page = Math.min(s.page || 0, pages.length - 1);
@@ -1491,6 +1551,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       main: `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
       ${partTag}
+      ${figureHtml(step)}
       ${linesBox(visible, lines, s.animate ? s.shown - 1 : -1)}`,
       actions: !allShown
         ? `<button class="btn ghost" data-act="showall">Show all</button><button class="btn primary" data-act="nextline">Next line</button>`
@@ -1503,7 +1564,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   // Remember: one cue card.
   function cueBody(step) {
     return {
-      main: `<div class="cue-inner"><p class="cue-label">See this, do this</p><p class="cue-text">${fmt(step.text)}</p></div>`,
+      main: `${figureHtml(step)}<div class="cue-inner"><p class="cue-label">See this, do this</p><p class="cue-text">${fmt(step.text)}</p></div>`,
       actions: `<button class="btn primary" data-act="continue">Got it</button>`,
     };
   }
@@ -1524,6 +1585,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const hint = !done && s.wrong.length ? `<p class="hint">Not quite. Try another one.</p>` : "";
     return {
       main: `
+      ${figureHtml(step)}
       ${step.lines && step.lines.length ? linesBox(step.lines, step.lines, -1) : ""}
       ${questionHtml(step.question)}
       ${step.plot ? plotSvg(step.plot) : ""}
@@ -1590,6 +1652,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const longest = Math.max(...String(step.output || "").replace(/\[\[|\]\]/g, "").split("\n").map((l) => l.length));
     return {
       main: `
+      ${figureHtml(step)}
       ${questionHtml(step.question)}
       <div class="lines tap-out" data-cols="${longest}">${out}</div>
       ${hint}${feedbackHtml(step, s)}`,
@@ -1624,6 +1687,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     return {
       main: `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
+      ${figureHtml(step)}
       ${step.text ? `<p class="sim-sub">${fmt(step.text)}</p>` : ""}
       <div class="sim">${bars}<b style="left:${((obs - lo) / (hi - lo)) * 100}%"></b></div>
       <p class="sim-count">${s.vals.length} shuffles · ${ext} ${right ? "at or above" : "at or below"} the observed ${esc(label)}${
