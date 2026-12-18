@@ -792,6 +792,16 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "A model is a rule for predicting each person's value. You judge it by how far off its predictions are.",
+            "Example data: a free recall test (% of words remembered) for 3 sober people and 3 people who drank alcohol.",
+            "This level: (1) the empty model, which ignores the groups, (2) a model that uses the groups, (3) how much better the second one does.",
+            "Residual = how far off ONE prediction is. SS = the total of those misses (each one squared, then added)."
+          ]
+        },
+        {
+          "type": "show",
           "title": "Free recall (%): sober 60, 70, 50 · alcohol 40, 30, 50",
           "lines": [
             "STEP 1 · Empty model (ignores the groups)",
@@ -929,6 +939,15 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "An estimator is a formula you use on sample data to guess a population number (the sample mean guesses the true mean).",
+            "Different formulas can guess the same thing. This level: deciding which formula is better.",
+            "Two things matter: is it right ON AVERAGE (bias), and how much does it jump around from sample to sample (precision)?"
+          ]
+        },
+        {
+          "type": "show",
           "title": "Judging an estimator",
           "lines": [
             "θ (theta) = the unknown parameter (the true population value)",
@@ -1053,6 +1072,15 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "Your estimate (like a sample mean) would come out a bit different with a different sample.",
+            "Problem: you only have ONE sample, so how do you know how much it could vary?",
+            "Bootstrap = make lots of fake new samples by resampling your own data. This level: how it works and how to report it."
+          ]
+        },
+        {
+          "type": "show",
           "title": "Bootstrap: how it works",
           "lines": [
             "standard error (SE) = how much an estimate would vary from sample to sample",
@@ -1157,6 +1185,16 @@
         "why": "Hypotheses, P-value wording and her conclusion format show up on every exam, and she marks the exact wording."
       },
       "steps": [
+        {
+          "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "A hypothesis test checks whether the data give evidence for a researcher's prediction.",
+            "You write two statements: H₀ (nothing is going on) and Hₐ (the researcher's prediction).",
+            "The P-value then says how surprising the data would be if nothing were going on.",
+            "This level: writing the hypotheses, reading a P-value, and her conclusion format."
+          ]
+        },
         {
           "type": "show",
           "title": "Writing hypotheses",
@@ -1290,6 +1328,15 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "A way to get a P-value without formulas: simulate what \"no effect\" looks like.",
+            "Example: alcohol vs sober recall. If alcohol did nothing, the group labels wouldn't matter.",
+            "So you shuffle the labels many times and see how often you get a difference as big as the real one."
+          ]
+        },
+        {
+          "type": "show",
           "title": "Randomization test: how it works",
           "lines": [
             "test statistic = the number you compare, e.g. difference in means",
@@ -1405,6 +1452,14 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "Once you know the variable types (level 6) and the comparison groups (level 5), the test is already decided.",
+            "This level: matching the study design to the right test. No calculating."
+          ]
+        },
+        {
+          "type": "show",
           "title": "Pick the test from the design",
           "lines": [
             "t test = compares means   ANOVA = compares 3+ group means at once",
@@ -1507,6 +1562,16 @@
         "why": "ANOVA df, its conditions and the Tukey follow-up are all tested, including reading QQ plots."
       },
       "steps": [
+        {
+          "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "ANOVA = the test for comparing the MEANS of 3 or more groups (3 labs, 4 fertilizers).",
+            "It answers: is at least one group's mean different? Then Tukey HSD tells you which pairs.",
+            "Before trusting it, check its conditions with graphs.",
+            "Normal QQ plot = checks if a group's data look Normal (bell-shaped): the points should follow the line."
+          ]
+        },
         {
           "type": "show",
           "title": "Diamond prices from 3 labs (GEM, INT, DHC), 308 diamonds",
@@ -1623,6 +1688,16 @@
         "why": "Reading lm output is a guaranteed exam skill, and the wrong options use the wrong column on purpose."
       },
       "steps": [
+        {
+          "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "Regression = a straight-line model for predicting one number (y) from another number (x).",
+            "Example: predicting a beetle's oxygen use (y) from water temperature (x).",
+            "In R, lm() fits the line and prints a table. This level: reading that table and checking the conditions.",
+            "Residual plot = the misses (residuals) plotted against x. Good = random scatter with no pattern."
+          ]
+        },
         {
           "type": "show",
           "title": "lm output: oxygen rate vs water temperature (SU26 Q15, 25 beetles)",
@@ -1758,6 +1833,16 @@
       "steps": [
         {
           "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "t tests compare means. Which one you use depends on the groups:",
+            "Two INDEPENDENT groups (different people) → Welch two-sample t test",
+            "PAIRED (the same people twice) → find each person's difference, then a one-sample t test on those",
+            "Example: quiz scores with the phone on the desk vs in another room. This level: reading R's output."
+          ]
+        },
+        {
+          "type": "show",
           "title": "Welch t test output: quiz score, phone on desk vs other room",
           "lines": [
             "CI (confidence interval) = a range of plausible values for the true difference",
@@ -1869,6 +1954,14 @@
         "why": "Lab questions test these directly, and messy data is the most common reason R code breaks."
       },
       "steps": [
+        {
+          "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "Lab content: how R stores data, and how to lay out a data table properly.",
+            "You won't write code. You'll recognize what something is, or which option is correct."
+          ]
+        },
         {
           "type": "show",
           "title": "R basics",
@@ -1990,6 +2083,14 @@
         "why": "Every R output question is a find-the-right-cell question, so knowing the columns is free marks."
       },
       "steps": [
+        {
+          "type": "show",
+          "title": "The plan for this level",
+          "lines": [
+            "Reading what R prints after a test. Same tests as before, now shown as R output.",
+            "aov() = the ANOVA table. TukeyHSD() = which pairs of groups differ. confint() = confidence intervals."
+          ]
+        },
         {
           "type": "show",
           "title": "aov output (practice numbers): 4 fertilizers, 10 plants each",

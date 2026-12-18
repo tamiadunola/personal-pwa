@@ -396,6 +396,30 @@
     try { return JSON.parse(localStorage.getItem(REVIEW_KEY)) || {}; } catch (e) { return {}; }
   }
   function saveReview(r) { localStorage.setItem(REVIEW_KEY, JSON.stringify(r)); }
+
+  // One-time fix-ups for notes and review after steps were added at the start of
+  // some levels. Notes and review are keyed by step number, so move them along by
+  // the number of steps added. Each fix-up runs once per phone.
+  const SHIFTS = [
+    { flag: "study.shift.stats-plan", c: "stats2244", levels: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((n) => "stats2244-" + String(n).padStart(2, "0")), by: 1 },
+  ];
+  SHIFTS.forEach((sh) => {
+    if (localStorage.getItem(sh.flag)) return;
+    const move = (obj, fix) => {
+      const out = {};
+      Object.entries(obj).forEach(([k, v]) => {
+        const [c, l, i] = k.split("|");
+        if (c === sh.c && sh.levels.includes(l)) {
+          const ni = Number(i) + sh.by;
+          out[stepKey(c, l, ni)] = fix ? fix(v, ni) : v;
+        } else out[k] = v;
+      });
+      return out;
+    };
+    localStorage.setItem(NOTES_KEY, JSON.stringify(move(getNotes())));
+    saveReview(move(getReview(), (v, ni) => ({ ...v, i: ni })));
+    localStorage.setItem(sh.flag, "1");
+  });
   let stepRef = null; // { c, l, i } of the question on screen
   function noteMiss() {
     if (!stepRef) return;

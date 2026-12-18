@@ -1328,13 +1328,20 @@
           "type": "show",
           "title": "One step, as written in a course file",
           "lines": [
+            "JSON = objects and arrays written as plain text (level 10)",
+            "course file = one JSON file holding a whole course",
+            "",
+            "Here is ONE question, as it is written in the file:",
+            "",
             "{ \"type\": \"ask\",",
             "  \"question\": \"…\",",
             "  \"options\": [",
             "    { \"text\": \"Cluster\", \"correct\": true },",
             "    { \"text\": \"Stratified\" }",
             "  ],",
-            "  \"reason\": \"…\" }"
+            "  \"reason\": \"…\" }",
+            "",
+            "\"type\" says which screen to show. The rest is the screen's text."
           ]
         },
         {
@@ -1425,10 +1432,15 @@
           "title": "Fisher–Yates shuffle (shuffle() in app.js)",
           "lines": [
             "plain meaning: a fair way to shuffle cards",
+            "algorithm = a step-by-step method that always works",
             "",
-            "start at the last spot (i) and walk to spot 1.",
+            "the options sit in numbered spots: 0, 1, 2, 3",
+            "i = the spot you are on right now",
+            "j = a random spot from 0 up to i",
+            "",
+            "start at the last spot and walk back to spot 1.",
             "at each spot:",
-            "   Step 1: pick a random spot j from 0 to i",
+            "   Step 1: pick a random j",
             "   Step 2: swap the items at i and j"
           ]
         },

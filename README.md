@@ -38,6 +38,7 @@ Built for one user with one problem: putting off hard courses. Each choice trade
 **Content**
 - **Courses are JSON files, separate from the code.** Any AI chat can write one using the in-app prompt for that course type; a built-in checker explains errors in plain words.
 - **Progress is saved by level id, not position**, so courses can be edited or extended without losing progress.
+- **Adding steps to the start of a level moves your notes along with them.** Notes and review are saved by step number, so a one-time fix-up shifts them (done for STATS levels 7–17's new "The plan for this level" step). *Trade-off:* each such content change needs a small fix-up entry in the code.
 
 ---
 
