@@ -202,7 +202,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: from people to numbers. These four words describe values, not groups.",
+          "lead": "New part: naming the NUMBERS in a study.",
           "title": "Words that sound alike (she tests these)",
           "lines": [
             "PARAMETER = the true number for the whole population (fixed, but unknown)",
@@ -327,7 +327,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: a different question about the same sample. Did chance decide who's in, and did everyone have the same chance?",
+          "lead": "New part: a second way to label how they picked, by whether chance was used.",
           "title": "Did chance pick, and were the chances equal?",
           "lines": [
             "Q1: Did chance (random number generator, names from a hat) decide who's in?",
@@ -445,7 +445,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: designing a fair comparison, and the names for variables used in a design.",
+          "lead": "New part: the tools that make a comparison fair, and names for extra variables.",
           "title": "Making a fair comparison",
           "lines": [
             "REPLICATION = many units in each group (so chance differences average out)",
@@ -499,19 +499,15 @@
         },
         {
           "type": "show",
-          "lead": "New part: putting blocking into a real design, step by step.",
+          "lead": "New part: how to set up a study that uses blocks.",
           "title": "Designing with blocks (your midterm Q8)",
           "lines": [
             "Question: does flower type affect how much honey a hive makes?",
-            "Worry: microclimate (valley vs hilltop) also affects honey",
-            "",
-            "Step 1: sort the hives into BLOCKS by microclimate",
-            "        (a valley block and a hilltop block)",
-            "Step 2: INSIDE each block, randomly assign the flower types",
-            "Step 3: measure honey production",
-            "Step 4: compare flower types within each block",
-            "",
-            "Rule: block on the worry variable. Randomly assign the factor inside each block."
+            "Worry: microclimate (valley vs hilltop) also affects honey production",
+            "1. Sort the hives into BLOCKS by microclimate (a valley block, a hilltop block)",
+            "2. INSIDE each block, randomly assign the flower types",
+            "3. Measure honey production and compare flower types within each block",
+            "Block on the worry variable. Randomly assign the factor inside each block."
           ]
         },
         {
@@ -738,18 +734,12 @@
         },
         {
           "type": "show",
-          "lead": "New part: summarising one quantitative variable with numbers instead of a graph.",
+          "lead": "New part: for ONE quantitative variable, which numbers summarize it.",
           "title": "Centre and spread",
           "lines": [
-            "centre = a typical value     spread = how far values are from it",
-            "symmetric = both sides look alike   skewed = a long tail on one side",
-            "outlier = a value far from the rest",
-            "",
             "Symmetric, no outliers → mean and standard deviation (SD)",
-            "Skewed or has outliers → median and IQR",
-            "   median = the middle value   IQR = range of the middle 50%",
-            "   (neither is pulled by extreme values)",
-            "Pair them: mean with SD, median with IQR"
+            "Skewed or has outliers → median and IQR (not pulled by extreme values)",
+            "Pair them: mean goes with SD, median goes with IQR"
           ]
         },
         {
@@ -804,24 +794,20 @@
           "type": "show",
           "title": "Free recall (%): sober 60, 70, 50 · alcohol 40, 30, 50",
           "lines": [
-            "model = a rule that predicts each person's value",
-            "residual = actual − predicted (how far off the prediction is)",
-            "SS (sum of squares) = add up the squared residuals",
-            "",
-            "EMPTY model: predict everyone with the overall mean",
-            "Step 1: mean = (60 + 70 + 50 + 40 + 30 + 50) ÷ 6 = 300 ÷ 6 = 50",
-            "Step 2: residuals = 10, 20, 0, −10, −20, 0",
-            "Step 3: SS = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
+            "STEP 1 · Empty model (ignores the groups)",
+            "Predict everyone with the overall average: 300 ÷ 6 = 50",
+            "How far off? Residual = actual − predicted:",
+            "sober: 60−50 = 10, 70−50 = 20, 50−50 = 0",
+            "alcohol: 40−50 = −10, 30−50 = −20, 50−50 = 0",
+            "SS = square each residual and add: 100 + 400 + 0 + 100 + 400 + 0 = 1000",
             "---",
-            "TWO-GROUP model: Ŷ = b₀ + b₁·I",
-            "   Ŷ (y-hat) = predicted value",
-            "   I = indicator: 1 if alcohol, 0 if sober",
-            "Step 4: b₀ = sober mean = (60 + 70 + 50) ÷ 3 = 60",
-            "Step 5: alcohol mean = (40 + 30 + 50) ÷ 3 = 40",
-            "        b₁ = 40 − 60 = −20",
-            "Step 6: residuals from each group's own mean:",
-            "        sober 0, 10, −10    alcohol 0, −10, 10",
-            "Step 7: SS = 0 + 100 + 100 + 0 + 100 + 100 = 400"
+            "STEP 2 · Two-group model (uses the groups)",
+            "Predict each person with THEIR group's average: sober = 60, alcohol = 40",
+            "Written as Ŷ = b₀ + b₁·I, where I = 1 if alcohol, 0 if sober",
+            "b₀ = 60 (the sober average)   b₁ = 40 − 60 = −20 (how much lower alcohol is)",
+            "Residuals: 0, 10, −10, 0, −10, 10 → SS = 400",
+            "---",
+            "STEP 3 · Compare: SS dropped from 1000 to 400, so knowing the group cuts the misses"
           ]
         },
         {
@@ -897,11 +883,9 @@
         },
         {
           "type": "show",
-          "lead": "New part: the same idea with a quantitative x, a regression line.",
+          "lead": "New part: when x is a NUMBER (not a group), the model is a straight line.",
           "title": "Regression line",
           "lines": [
-            "regression line = the straight line that best predicts y from x",
-            "",
             "Ŷ = b₀ + b₁x   (Ŷ = predicted y)",
             "b₁ (slope) = how much the MEAN of y changes for each 1-unit increase in x",
             "b₀ (intercept) = predicted y when x = 0 (may not make sense in context)"
@@ -1024,19 +1008,14 @@
         },
         {
           "type": "show",
-          "lead": "New part: building an interval. A pivotal quantity is the tool.",
+          "lead": "New part: building a confidence interval needs a special formula called a pivotal quantity.",
           "title": "Pivotal quantity (this topic changed this term)",
           "lines": [
-            "interval = a range of plausible values for θ",
-            "",
-            "A pivotal quantity Q must contain BOTH:",
+            "A pivotal quantity must contain BOTH:",
             "   • the parameter θ, AND",
             "   • the sample data (like Yᵢ or Ȳ)",
-            "Then solve P(a < Q < b) = 0.95 for θ to get an interval.",
-            "   (P(a < Q < b) = 0.95 means Q lands between a and b 95% of the time)",
-            "",
-            "Ȳ ÷ (s/√n) → no θ ✗",
-            "θ ÷ √(n + 1) → no data ✗"
+            "so you can solve P(a < Q < b) = 0.95 for θ to get an interval.",
+            "Ȳ ÷ (s/√n) → no θ ✗      θ ÷ √(n + 1) → no data ✗"
           ]
         },
         {
@@ -1236,15 +1215,11 @@
         },
         {
           "type": "show",
-          "lead": "New part: what a P-value means.",
+          "lead": "New part: reading the P-value the test gives you.",
           "title": "What a P-value means",
           "lines": [
             "\"Assuming H₀ is true, the P-value is the probability of getting sample results",
             " at least as extreme as the ones we observed.\"",
-            "",
-            "e.g. P = 0.08: if green tea did nothing, results this extreme",
-            "would happen in 8% of studies, just by chance",
-            "",
             "It is NOT the probability that H₀ is true.",
             "It is NOT the probability of getting the same result again."
           ]
@@ -1275,7 +1250,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: writing the conclusion the way she wants it.",
+          "lead": "New part: how she wants you to write the final answer.",
           "title": "Her conclusion format (no \"significant\", no 0.05 cutoff)",
           "lines": [
             "Claim about the parameter, in context (P = __, n = __, mean = __, s = __)",
@@ -1823,7 +1798,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: the paired version, with the same students in both conditions.",
+          "lead": "New part: the SAME 30 students did both conditions, so this is paired.",
           "title": "Paired output: the same students, change = desk − room",
           "lines": [
             "One Sample t-test   data: change   (each student's desk − room score)",
@@ -1961,7 +1936,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: how to lay out a data table (tidy data).",
+          "lead": "New part: how a data table should be laid out.",
           "title": "Tidy data: 3 rules",
           "lines": [
             "1. Each variable has its own column",
@@ -2038,12 +2013,9 @@
         },
         {
           "type": "show",
-          "lead": "New part: Tukey output, which pairs of groups differ.",
+          "lead": "New part: ANOVA said something differs. Tukey shows which pairs.",
           "title": "TukeyHSD output (practice numbers)",
           "lines": [
-            "diff = mean of the first group − mean of the second",
-            "lwr, upr = lower and upper ends of the interval",
-            "",
             "        diff    lwr   upr  p adj",
             "B-A     3.1   0.12  6.08  0.039",
             "C-A     1.0  -1.98  3.98  0.80",
@@ -2074,7 +2046,7 @@
         },
         {
           "type": "show",
-          "lead": "New part: confint output, confidence intervals for b₀ and b₁.",
+          "lead": "New part: confidence intervals for a regression line's intercept and slope.",
           "title": "confint output (practice numbers, 95%)",
           "lines": [
             "               2.5 %   97.5 %",
