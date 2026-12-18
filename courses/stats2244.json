@@ -730,7 +730,14 @@
               "text": "The degree of tiredness distribution for the cardio workout group is roughly symmetric, so a standard deviation would be suitable for summarizing that distribution."
             }
           ],
-          "reason": "From W26 Q10. A 1–5 rating is ordered categories, so it's categorical. Skew, median, mean and SD only describe quantitative variables. Use percentages within each workout type, and use percentages (not counts) because the groups are different sizes (30 vs 70)."
+          "reason": "From W26 Q10. A 1–5 rating is ordered categories, so it's categorical. Skew, median, mean and SD only describe quantitative variables. Use percentages within each workout type, and use percentages (not counts) because the groups are different sizes (30 vs 70).",
+          "lines": [
+            "Figure 1 (bar graph of counts), as a table:",
+            "Tiredness   1   2   3   4   5   total",
+            "Cardio      3   5   8   7   7    30",
+            "Strength    3   8  14  20  25    70",
+            "1 = not tired … 5 = extremely tired"
+          ]
         },
         {
           "type": "show",
@@ -904,7 +911,7 @@
         },
         {
           "type": "ask",
-          "question": "A simple linear regression model is fit to some sample data, to predict fourth finger length based on second finger length. Based on the output shown below (Intercept: Estimate 1.1328; Second: Estimate 0.8679), what is the residual associated with someone who has a fourth finger length of 7.5 cm and a second finger length of 7.25 cm?",
+          "question": "A simple linear regression model is fit to some sample data, to predict fourth finger length based on second finger length. Based on the R output shown, what is the residual associated with someone who has a fourth finger length of 7.5 cm and a second finger length of 7.25 cm?",
           "options": [
             {
               "text": "-0.25"
@@ -923,7 +930,16 @@
               "text": "7.43"
             }
           ],
-          "reason": "From self-assessment 12.4 Q3. Predicted fourth = 1.1328 + 0.8679 × 7.25 = 7.425. Residual = actual − predicted = 7.5 − 7.425 = 0.075, which rounds to 0.07. Order matters: actual comes first."
+          "reason": "From self-assessment 12.4 Q3. Predicted fourth = 1.1328 + 0.8679 × 7.25 = 7.425. Residual = actual − predicted = 7.5 − 7.425 = 0.075, which rounds to 0.07. Order matters: actual comes first. Read the line from the Estimate column: Ŷ = 1.1328 + 0.8679 × second. (Std. Error and t values here are made up for practice.)",
+          "lines": [
+            "R output (Coefficients):",
+            "             Estimate  Std. Error  t value",
+            "(Intercept)   1.1328     0.4212    2.689",
+            "Second        0.8679     0.0571   15.199",
+            "",
+            "Estimate column = the line:",
+            "(Intercept) row = b₀ · Second row = slope b₁"
+          ]
         }
       ]
     },
