@@ -8,17 +8,30 @@
       "topic": "Read the scenario",
       "name": "Goals and variables",
       "description": "Causative, descriptive, predictive",
+      "context": {
+        "situation": "Every exam question starts with a scenario: a researcher, a question they want answered, and the data they collect.",
+        "problem": "Before anything else, work out what the study is trying to find out, and which variable is the outcome.",
+        "why": "The goal decides everything after it: how data should be collected, which graph fits and which test to use."
+      },
       "steps": [
         {
           "type": "show",
           "title": "What is the study trying to find out?",
           "lines": [
-            "Look at what the research question asks:",
-            "\"Does changing X change Y?\" (improve, reduce, cause, affect)  → CAUSATIVE",
-            "\"What is the percent / average of something in a population?\"  → DESCRIPTIVE",
-            "\"Estimate Y for one person or unit from other information\"  → PREDICTIVE",
+            "research question = the one question the study is built to answer",
+            "population = the whole group the study is about",
             "",
-            "Response variable = the outcome the researchers measure",
+            "The question's verb tells you the goal:",
+            "\"Does changing X change Y?\" (improve, reduce, cause, affect)",
+            "   → CAUSATIVE (cause and effect)",
+            "\"What is the percent / average in a population?\"",
+            "   → DESCRIPTIVE (describe one number)",
+            "\"Estimate Y for one person from other information\"",
+            "   → PREDICTIVE (guess one individual's value)",
+            "---",
+            "variable = something measured that differs from unit to unit",
+            "unit = one person or thing being studied",
+            "Response variable = the outcome measured at the end",
             "Explanatory variable = what they think affects it (the factor)"
           ]
         },
@@ -79,6 +92,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: naming the variables. Response = the outcome measured. Explanatory = what's changed or compared.",
           "question": "Researchers are collecting data to address the Research Question, Does the location of a student's phone during a quiz (on the desk or in another room) affect the student's quiz grade? Students write a quiz either with their phone on the desk or with their phone in another room, and the researchers record each student's quiz grade. What term best describes the variable, quiz grade, based on the information provided?",
           "options": [
             {
@@ -104,17 +118,27 @@
       "topic": "Read the scenario",
       "name": "Population, frame, sample",
       "description": "And parameter vs estimate vs estimator",
+      "context": {
+        "situation": "A study can't measure everyone it cares about, so researchers collect data from a smaller group.",
+        "problem": "Name the groups: who they want to learn about, the list they picked from, and who actually gave data. Then name the numbers: the true value vs the value from the sample.",
+        "why": "These sound-alike words (population vs frame, parameter vs estimate) are tested directly, and mixing them up costs easy marks."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Who the study is about (ER nurse study, SU26 Q1)",
           "lines": [
+            "unit = one person or thing data is collected from",
+            "",
             "Researchers want to learn about ER nurses in North America.",
             "They randomly picked nurses from the Johns Hopkins database. 420 replied.",
             "",
-            "POPULATION = the whole group they want to learn about → ER nurses in North America",
-            "SAMPLING FRAME = the actual list they picked from → ER nurses in the Johns Hopkins database",
-            "SAMPLE = the units they actually got data from → the 420 nurses who replied"
+            "POPULATION = the whole group they want to learn about",
+            "   → ER nurses in North America",
+            "SAMPLING FRAME = the actual list they picked from",
+            "   → ER nurses in the Johns Hopkins database",
+            "SAMPLE = the units they actually got data from",
+            "   → the 420 nurses who replied"
           ]
         },
         {
@@ -143,6 +167,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: what goes wrong with the list. Undercoverage = the list leaves out part of the population, so those people can never be picked.",
           "question": "The five-lined skink is Ontario's only native lizard species; the 'Carolinian population' lives under woody debris and rocks in natural woodlands, but is also known to inhabit construction sites. Conservation biologists at Queen's University are concerned that this population is at risk because of reduced genetic diversity. These biologists intend to quantify the genetic diversity of the Carolinian population. For natural woodlands in the area known to house the lizard, the biologists will set down a grid (to divide the woodland into search areas), and use systematic sampling along the grid to collect a sample of lizards from under woody debris and rocks. They will take a blood sample from the chosen lizards for genetic analysis. Which of the following statistical problems is most definitely present in the described scenario?",
           "options": [
             {
@@ -177,6 +202,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: from people to numbers. These four words describe values, not groups.",
           "title": "Words that sound alike (she tests these)",
           "lines": [
             "PARAMETER = the true number for the whole population (fixed, but unknown)",
@@ -215,15 +241,24 @@
       "topic": "Read the scenario",
       "name": "Sampling strategies",
       "description": "SRS, stratified, systematic, cluster",
+      "context": {
+        "situation": "Researchers have a list (the sampling frame) and need to choose which units to collect data from.",
+        "problem": "Recognise HOW they chose: straight from the list, some from every group, all of some groups, or every k-th one. Then ask: did chance pick, and were the chances equal?",
+        "why": "\"Which sampling strategy?\" is one of the most common exam questions, and the wording is designed to trick you."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Sampling strategies (how the units were picked)",
           "lines": [
+            "N = how many units are on the list",
+            "n = how many you pick (the sample size)",
+            "",
             "SIMPLE RANDOM (SRS): pick units straight from the whole list, all equally likely",
-            "STRATIFIED: split into groups by a trait, randomly pick SOME from EVERY group",
-            "CLUSTER: split into groups, randomly pick SOME groups, take EVERY unit in them",
-            "SYSTEMATIC: random starting point, then every k-th unit (k = N ÷ n)"
+            "STRATIFIED: split the list into groups by a trait (like age), randomly pick SOME from EVERY group",
+            "CLUSTER: split into groups (like classrooms), randomly pick SOME groups, take EVERY unit in them",
+            "SYSTEMATIC: random starting point, then every k-th unit",
+            "   k = N ÷ n, e.g. 4000 ÷ 200 = 20 → every 20th"
           ]
         },
         {
@@ -292,6 +327,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: a different question about the same sample. Did chance decide who's in, and did everyone have the same chance?",
           "title": "Did chance pick, and were the chances equal?",
           "lines": [
             "Q1: Did chance (random number generator, names from a hat) decide who's in?",
@@ -343,18 +379,29 @@
       "topic": "Read the scenario",
       "name": "Study design",
       "description": "Confounding, blocking, covariates",
+      "context": {
+        "situation": "A study compares groups, like crops with and without a new spray, and finds a difference.",
+        "problem": "Could something else explain the difference? And how do researchers design a study so the comparison is fair?",
+        "why": "Confounding decides whether a study can show cause and effect. Blocking vs stratifying vs covariate is tested as matching."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Confounding variable: needs BOTH conditions",
           "lines": [
+            "factor = the thing being compared (e.g. spray vs no spray)",
+            "response = the outcome measured (e.g. crop yield)",
+            "confounding variable = another variable that could explain the difference",
+            "",
+            "It's a confounder only if BOTH are true:",
             "1. It's linked to the factor (the groups being compared differ on it)",
             "AND",
             "2. It affects the response",
             "→ then you can't tell whether the factor or this variable caused the difference",
-            "",
+            "---",
             "SU26 Q4: farmers CHOSE their own treatment, and coastal farmers chose the extract.",
-            "Weather differs between the treatment groups ✓   Weather affects crop yield ✓",
+            "Weather differs between the treatment groups ✓",
+            "Weather affects crop yield ✓",
             "→ weather is a confounding variable"
           ]
         },
@@ -398,6 +445,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: designing a fair comparison, and the names for variables used in a design.",
           "title": "Making a fair comparison",
           "lines": [
             "REPLICATION = many units in each group (so chance differences average out)",
@@ -451,14 +499,19 @@
         },
         {
           "type": "show",
+          "lead": "New part: putting blocking into a real design, step by step.",
           "title": "Designing with blocks (your midterm Q8)",
           "lines": [
             "Question: does flower type affect how much honey a hive makes?",
-            "Worry: microclimate (valley vs hilltop) also affects honey production",
-            "1. Sort the hives into BLOCKS by microclimate (a valley block, a hilltop block)",
-            "2. INSIDE each block, randomly assign the flower types",
-            "3. Measure honey production and compare flower types within each block",
-            "Block on the worry variable. Randomly assign the factor inside each block."
+            "Worry: microclimate (valley vs hilltop) also affects honey",
+            "",
+            "Step 1: sort the hives into BLOCKS by microclimate",
+            "        (a valley block and a hilltop block)",
+            "Step 2: INSIDE each block, randomly assign the flower types",
+            "Step 3: measure honey production",
+            "Step 4: compare flower types within each block",
+            "",
+            "Rule: block on the worry variable. Randomly assign the factor inside each block."
           ]
         },
         {
@@ -485,15 +538,26 @@
       "topic": "Read the scenario",
       "name": "Comparison groups",
       "description": "Independent vs matched / paired",
+      "context": {
+        "situation": "A study compares two or more conditions, like quiet vs music, or three pricing algorithms.",
+        "problem": "Decide whether the same units appear in every condition (paired) or different units are in each group (independent). Then count the groups.",
+        "why": "This choice decides the test later: paired t test, Welch t test or ANOVA. Get it wrong and the whole analysis is wrong."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Independent or paired? Ask this:",
           "lines": [
-            "Is each measurement linked to a specific measurement in another group?",
-            "  The SAME unit is measured under every condition → MATCHED / PAIRED groups",
-            "  DIFFERENT units are in each group → INDEPENDENT groups",
-            "Then count the groups: two, or more than two"
+            "condition = one version of what's being compared (e.g. quiet room)",
+            "comparison groups = the sets of measurements being compared",
+            "",
+            "Step 1: is each measurement linked to one in another group?",
+            "   The SAME unit is measured under every condition → MATCHED / PAIRED",
+            "   DIFFERENT units are in each group → INDEPENDENT",
+            "Step 2: count the groups: two, or more than two",
+            "",
+            "Trap: weighing a unit twice to calculate ONE response",
+            "(start and end → mass lost) does NOT make it paired."
           ]
         },
         {
@@ -587,11 +651,19 @@
       "topic": "Summaries and graphs",
       "name": "Which graph, which summary",
       "description": "Types of variables decide it",
+      "context": {
+        "situation": "Every variable is one of two kinds: categorical (a label or group, like study location) or quantitative (a measured number, like hours slept). You've collected data and need to show it.",
+        "problem": "Choose the right graph, and the right summary numbers, for the kinds of variables you have.",
+        "why": "The variable types pick the graph almost automatically, and exam questions test exactly this."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Pick the graph from the variable types",
           "lines": [
+            "categorical = labels or groups (on / off campus, café)",
+            "quantitative = measured numbers (hours, visits)",
+            "",
             "Two categorical variables → mosaic plot or side-by-side bar graph",
             "One quantitative variable → histogram, boxplot or stripchart",
             "Quantitative response across categories → means plot or side-by-side boxplots",
@@ -666,11 +738,18 @@
         },
         {
           "type": "show",
+          "lead": "New part: summarising one quantitative variable with numbers instead of a graph.",
           "title": "Centre and spread",
           "lines": [
+            "centre = a typical value     spread = how far values are from it",
+            "symmetric = both sides look alike   skewed = a long tail on one side",
+            "outlier = a value far from the rest",
+            "",
             "Symmetric, no outliers → mean and standard deviation (SD)",
-            "Skewed or has outliers → median and IQR (not pulled by extreme values)",
-            "Pair them: mean goes with SD, median goes with IQR"
+            "Skewed or has outliers → median and IQR",
+            "   median = the middle value   IQR = range of the middle 50%",
+            "   (neither is pulled by extreme values)",
+            "Pair them: mean with SD, median with IQR"
           ]
         },
         {
@@ -692,6 +771,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: what goes in a figure caption.",
           "question": "Which of the following belongs in a figure caption?",
           "options": [
             {
@@ -714,18 +794,34 @@
       "topic": "Models and estimators",
       "name": "Models and residuals",
       "description": "SS, indicators, comparing models",
+      "context": {
+        "situation": "A memory study measured free recall (% of words remembered) for 3 sober and 3 alcohol participants.",
+        "problem": "Build a model that predicts each person's score, measure how wrong it is, and see whether knowing the group makes the predictions better.",
+        "why": "This is the idea under every test in the course: a model, its errors (residuals), and how much variation it explains."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Free recall (%): sober 60, 70, 50 · alcohol 40, 30, 50",
           "lines": [
-            "EMPTY model: predict everyone with the overall mean = 300 ÷ 6 = 50",
-            "Residual = actual − predicted: 10, 20, 0, −10, −20, 0",
-            "SS = sum of squared residuals = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
+            "model = a rule that predicts each person's value",
+            "residual = actual − predicted (how far off the prediction is)",
+            "SS (sum of squares) = add up the squared residuals",
             "",
-            "TWO-GROUP model: Ŷ = b₀ + b₁·I, where I = 1 if alcohol, 0 if sober",
-            "b₀ = sober mean = 60     b₁ = alcohol mean − sober mean = 40 − 60 = −20",
-            "Residuals (from each group's own mean): 0, 10, −10, 0, −10, 10 → SS = 400"
+            "EMPTY model: predict everyone with the overall mean",
+            "Step 1: mean = (60 + 70 + 50 + 40 + 30 + 50) ÷ 6 = 300 ÷ 6 = 50",
+            "Step 2: residuals = 10, 20, 0, −10, −20, 0",
+            "Step 3: SS = 100 + 400 + 0 + 100 + 400 + 0 = 1000",
+            "---",
+            "TWO-GROUP model: Ŷ = b₀ + b₁·I",
+            "   Ŷ (y-hat) = predicted value",
+            "   I = indicator: 1 if alcohol, 0 if sober",
+            "Step 4: b₀ = sober mean = (60 + 70 + 50) ÷ 3 = 60",
+            "Step 5: alcohol mean = (40 + 30 + 50) ÷ 3 = 40",
+            "        b₁ = 40 − 60 = −20",
+            "Step 6: residuals from each group's own mean:",
+            "        sober 0, 10, −10    alcohol 0, −10, 10",
+            "Step 7: SS = 0 + 100 + 100 + 0 + 100 + 100 = 400"
           ]
         },
         {
@@ -751,6 +847,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: more than two groups. Indicator = a 0/1 variable that marks one group.",
           "question": "The study adds a third group, MBO (a mindfulness exercise). Sober is the baseline group. How many indicator variables does the model need?",
           "options": [
             {
@@ -768,6 +865,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: from SS to variance. Variance = the average squared distance from the mean.",
           "question": "How do you get the sample variance from the sum of squares (SS)?",
           "options": [
             {
@@ -799,8 +897,11 @@
         },
         {
           "type": "show",
+          "lead": "New part: the same idea with a quantitative x, a regression line.",
           "title": "Regression line",
           "lines": [
+            "regression line = the straight line that best predicts y from x",
+            "",
             "Ŷ = b₀ + b₁x   (Ŷ = predicted y)",
             "b₁ (slope) = how much the MEAN of y changes for each 1-unit increase in x",
             "b₀ (intercept) = predicted y when x = 0 (may not make sense in context)"
@@ -836,17 +937,27 @@
       "topic": "Models and estimators",
       "name": "Estimators",
       "description": "Bias, variance, MSE, n vs n − 1",
+      "context": {
+        "situation": "An estimator is a recipe for guessing an unknown population number from sample data. There's often more than one possible recipe.",
+        "problem": "Decide which estimator is better: is it right on average (bias), and how much does it jump around from sample to sample (variance)?",
+        "why": "Comparing estimators, the n vs n − 1 question and pivotal quantities all appear on her exams."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Judging an estimator",
           "lines": [
-            "BIAS: look at the expected value. If E(θ̂) = θ, it's unbiased.",
-            "PRECISION: look at the variance. Smaller variance = more precise.",
-            "MSE = Variance + Bias² (smaller MSE = better overall)",
+            "θ (theta) = the unknown parameter (the true population value)",
+            "θ̂ (theta-hat) = an estimator of θ, calculated from a sample",
+            "E(θ̂) = expected value = the average of θ̂ over many samples",
             "",
+            "BIAS: if E(θ̂) = θ, it's unbiased (right on average)",
+            "PRECISION: smaller variance = more precise (jumps around less)",
+            "MSE (mean squared error) = Variance + Bias² (smaller = better overall)",
+            "---",
             "Sample variance (divides by n − 1): unbiased",
-            "MLE variance (divides by n): biased low; on average it equals (n − 1)/n × σ²"
+            "MLE variance (divides by n): biased low",
+            "   on average it equals (n − 1)/n × σ²   (σ² = the true variance)"
           ]
         },
         {
@@ -875,6 +986,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: a histogram of many estimates. Sampling distribution = how an estimate varies from sample to sample.",
           "question": "A geneticist is researching the frequency of pesticide-resistance in the green peach aphid (an insect) population located in a nature reserve. The geneticist intends to estimate the proportion (p) of pesticide-resistant aphids using a sample proportion (p̂) from her data. The geneticist divides the reserve into 1000 quadrats. From each quadrat, the geneticist obtains a random sample of 100 aphids and calculates a sample proportion. The geneticist creates a histogram to summarize the distribution of the sample proportion values. Which of the following distributions will this histogram best approximate?",
           "options": [
             {
@@ -912,13 +1024,19 @@
         },
         {
           "type": "show",
+          "lead": "New part: building an interval. A pivotal quantity is the tool.",
           "title": "Pivotal quantity (this topic changed this term)",
           "lines": [
-            "A pivotal quantity must contain BOTH:",
+            "interval = a range of plausible values for θ",
+            "",
+            "A pivotal quantity Q must contain BOTH:",
             "   • the parameter θ, AND",
             "   • the sample data (like Yᵢ or Ȳ)",
-            "so you can solve P(a < Q < b) = 0.95 for θ to get an interval.",
-            "Ȳ ÷ (s/√n) → no θ ✗      θ ÷ √(n + 1) → no data ✗"
+            "Then solve P(a < Q < b) = 0.95 for θ to get an interval.",
+            "   (P(a < Q < b) = 0.95 means Q lands between a and b 95% of the time)",
+            "",
+            "Ȳ ÷ (s/√n) → no θ ✗",
+            "θ ÷ √(n + 1) → no data ✗"
           ]
         },
         {
@@ -948,17 +1066,29 @@
       "topic": "Models and estimators",
       "name": "Bootstrapping",
       "description": "SE and percentile intervals",
+      "context": {
+        "situation": "You have ONE sample (e.g. 80 students' study times) and its mean. You can't collect lots more samples.",
+        "problem": "How much would the mean change if you could take another sample? That uncertainty is the standard error.",
+        "why": "The bootstrap is how this course gets standard errors and intervals without formulas, and it's compared with randomization tests on the exam."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Bootstrap: how it works",
           "lines": [
-            "1. From YOUR sample, draw n values WITH replacement (some repeat, some get left out)",
-            "2. Calculate the estimate (e.g. the mean) for that resample",
-            "3. Repeat many times (her demo: 1000)",
-            "SE = standard deviation of the 1000 bootstrap estimates",
+            "standard error (SE) = how much an estimate would vary from sample to sample",
+            "with replacement = put each value back after drawing it, so it can be drawn again",
+            "",
+            "Step 1: from YOUR sample, draw n values with replacement",
+            "        (some repeat, some get left out)",
+            "Step 2: calculate the estimate (e.g. the mean) for that resample",
+            "Step 3: repeat many times (her demo: 1000)",
+            "Step 4: SE = standard deviation of the 1000 estimates",
             "Report: estimate ± SE, e.g. 51.7% ± 1.1",
-            "90% interval: quantile(x, c(0.05, 0.95))   95%: quantile(x, c(0.025, 0.975))"
+            "---",
+            "quantile = the value below which a given % of values fall",
+            "90% interval: quantile(x, c(0.05, 0.95))",
+            "95% interval: quantile(x, c(0.025, 0.975))"
           ]
         },
         {
@@ -984,6 +1114,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: turning the 1000 estimates into an interval.",
           "question": "Which quantiles of the 1000 bootstrap estimates give a 95% percentile interval?",
           "options": [
             {
@@ -1001,6 +1132,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: what a bigger sample does to the SE.",
           "question": "The researcher repeats the study with 320 students instead of 80. What happens to the standard error?",
           "options": [
             {
@@ -1040,15 +1172,26 @@
       "topic": "Inference",
       "name": "Hypotheses and P-values",
       "description": "Her wording and format",
+      "context": {
+        "situation": "Researchers predict something, like \"green tea increases running time\", then collect data.",
+        "problem": "Write the prediction as hypotheses, then use a P-value to judge how surprising the data would be if there were no effect.",
+        "why": "Hypotheses, P-value wording and her conclusion format show up on every exam, and she marks the exact wording."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Writing hypotheses",
           "lines": [
-            "Always about PARAMETERS (μ, β), never sample values like ȳ",
+            "hypothesis = a claim about the population, tested with data",
+            "parameter = a true population value:",
+            "   μ (mu) = true mean    β (beta) = true slope",
+            "ȳ (y-bar) = the sample mean. Never put it in a hypothesis.",
+            "",
             "H₀ (null) has the = sign: no effect / no difference",
-            "Hₐ (alternative) follows the researchers' prediction:",
-            "  \"differs\" → ≠     \"higher / more\" → >     \"shorter / lower / less\" → <"
+            "Hₐ (alternative) matches the researchers' prediction:",
+            "   \"differs\" → ≠",
+            "   \"higher / more\" → >",
+            "   \"shorter / lower / less\" → <"
           ]
         },
         {
@@ -1093,10 +1236,15 @@
         },
         {
           "type": "show",
+          "lead": "New part: what a P-value means.",
           "title": "What a P-value means",
           "lines": [
             "\"Assuming H₀ is true, the P-value is the probability of getting sample results",
             " at least as extreme as the ones we observed.\"",
+            "",
+            "e.g. P = 0.08: if green tea did nothing, results this extreme",
+            "would happen in 8% of studies, just by chance",
+            "",
             "It is NOT the probability that H₀ is true.",
             "It is NOT the probability of getting the same result again."
           ]
@@ -1127,6 +1275,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: writing the conclusion the way she wants it.",
           "title": "Her conclusion format (no \"significant\", no 0.05 cutoff)",
           "lines": [
             "Claim about the parameter, in context (P = __, n = __, mean = __, s = __)",
@@ -1158,16 +1307,25 @@
       "topic": "Inference",
       "name": "Randomization tests",
       "description": "Shuffle, count, P-value",
+      "context": {
+        "situation": "A study found a difference between groups: alcohol participants recalled 9.6 points less than sober ones.",
+        "problem": "Could a difference that big happen just by chance, if alcohol did nothing? Shuffling the group labels shows what chance alone produces.",
+        "why": "This is the course's main way to get a P-value without formulas or Normality."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Randomization test: how it works",
           "lines": [
-            "1. Note how many observations are in each group",
-            "2. Shuffle the group labels WITHOUT replacement (group sizes stay the same)",
-            "3. Calculate the test statistic (e.g. difference in means) for the shuffled data",
-            "4. Repeat 1000 times → this builds the null distribution",
-            "P-value = proportion of shuffles as extreme as the observed value, or more"
+            "test statistic = the number you compare, e.g. difference in means",
+            "null distribution = the values the statistic takes when H₀ is true (no effect)",
+            "without replacement = each label is used exactly once",
+            "---",
+            "Step 1: note how many observations are in each group",
+            "Step 2: shuffle the group labels (group sizes stay the same)",
+            "Step 3: calculate the test statistic for the shuffled data",
+            "Step 4: repeat 1000 times → the null distribution",
+            "Step 5: P-value = proportion of shuffles as extreme as the observed value, or more"
           ]
         },
         {
@@ -1205,6 +1363,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: why shuffling is allowed.",
           "question": "Why can you shuffle the group labels to build the null distribution?",
           "options": [
             {
@@ -1222,6 +1381,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: bootstrap vs randomization test, side by side.",
           "question": "Which statement correctly compares the bootstrap and a randomization test?",
           "options": [
             {
@@ -1239,6 +1399,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: a randomization test for a regression slope.",
           "question": "In a randomization test for a regression slope, what gets shuffled?",
           "options": [
             {
@@ -1261,11 +1422,20 @@
       "topic": "Inference",
       "name": "Which test?",
       "description": "Read the design, pick the procedure",
+      "context": {
+        "situation": "You've already worked out the design: the variable types, how many groups, and whether they're paired.",
+        "problem": "Pick the right test for that design.",
+        "why": "Exam questions describe a study and ask which procedure fits. That's recognition, the skill that's hardest, so this level is a see this → do this table."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Pick the test from the design",
           "lines": [
+            "t test = compares means   ANOVA = compares 3+ group means at once",
+            "Tukey HSD = a follow-up that finds which pairs of groups differ",
+            "conditions = what a test assumes (e.g. Normal data, equal spread)",
+            "",
             "Quantitative response, 2 independent groups → two-sample (Welch) t test",
             "Quantitative response, paired → one-sample t test on the differences",
             "Quantitative response, 3 or more groups → one-factor ANOVA (then Tukey HSD)",
@@ -1333,6 +1503,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: what to do when a test's conditions fail.",
           "question": "You planned to use ANOVA, but the Normal QQ plots for the groups curve far away from the line. What should you do instead?",
           "options": [
             {
@@ -1355,16 +1526,28 @@
       "topic": "Inference",
       "name": "ANOVA",
       "description": "F, df, conditions, Tukey",
+      "context": {
+        "situation": "You're comparing the means of three or more groups, like diamond prices from 3 grading labs.",
+        "problem": "Is at least one group mean different? And if so, which ones?",
+        "why": "ANOVA df, its conditions and the Tukey follow-up are all tested, including reading QQ plots."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Diamond prices from 3 labs (GEM, INT, DHC), 308 diamonds",
           "lines": [
+            "ANOVA = analysis of variance: compares 3+ group means at once",
+            "k = number of groups (3)    N = total observations (308)",
+            "",
             "H₀: μ_GEM = μ_INT = μ_DHC   (all mean prices are equal)",
             "Hₐ: at least one mean price is different",
-            "F = Mean Sq between groups ÷ Mean Sq within groups (big F → evidence against H₀)",
-            "df = (k − 1, N − k) = (3 − 1, 308 − 3) = (2, 305)",
-            "ANOVA tells you SOMETHING differs, not which → follow up with Tukey HSD"
+            "---",
+            "F = variation between groups ÷ variation within groups",
+            "   big F → groups differ more than chance → evidence against H₀",
+            "df (degrees of freedom) = (k − 1, N − k)",
+            "   = (3 − 1, 308 − 3) = (2, 305)",
+            "",
+            "ANOVA says SOMETHING differs, not which → Tukey HSD compares each pair"
           ]
         },
         {
@@ -1404,6 +1587,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: checking ANOVA's conditions. Constant variance = every group has about the same spread.",
           "question": "Each group's Normal QQ plot follows the line closely. The stripchart of the three groups is shown below. Which ANOVA condition is NOT met?",
           "options": [
             {
@@ -1422,6 +1606,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: reading a Normal QQ plot. Points along the line = Normal data.",
           "question": "This is the Normal QQ plot for one group. Is the Normality condition met?",
           "options": [
             {
@@ -1457,11 +1642,20 @@
       "topic": "Inference",
       "name": "Regression inference",
       "description": "Read lm, check conditions",
+      "context": {
+        "situation": "A biologist measured 25 beetles' oxygen use at different water temperatures and fitted a regression line in R.",
+        "problem": "Read the R output: find the slope, its P-value and what they mean. Then check whether the regression conditions hold.",
+        "why": "Reading lm output is a guaranteed exam skill, and the wrong options use the wrong column on purpose."
+      },
       "steps": [
         {
           "type": "show",
           "title": "lm output: oxygen rate vs water temperature (SU26 Q15, 25 beetles)",
           "lines": [
+            "lm = R's function for fitting a regression line",
+            "Estimate = b₀ and b₁    Std. Error = the SE of each",
+            "Pr(>|t|) = the P-value",
+            "",
             "               Estimate Std. Error t value Pr(>|t|)",
             "(Intercept)      1.2405     0.3120   3.976 0.000597",
             "temp_c           0.1852     0.0215   8.614 1.18e-08",
@@ -1486,6 +1680,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: interpreting the slope in words.",
           "question": "An environmental biologist wants to predict the oxygen consumption rate (in mL/g/hr) of a specific species of aquatic beetle based on water temperature (in °C). She fits a simple linear regression model in R using the lm() function, and the output is shown above. Which is the correct interpretation of the slope, 0.1852?",
           "options": [
             {
@@ -1503,6 +1698,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: degrees of freedom for the slope test (df = n − 2).",
           "question": "The biologist collected data from 25 beetles. How many degrees of freedom does the t test for the slope have?",
           "options": [
             {
@@ -1520,6 +1716,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: residual plots. Residual = actual − predicted, plotted against x.",
           "question": "This is the residual plot for a regression. Which condition is NOT met?",
           "options": [
             {
@@ -1578,11 +1775,19 @@
       "topic": "Inference",
       "name": "t procedures",
       "description": "Welch vs paired output",
+      "context": {
+        "situation": "Students wrote quizzes with their phone on the desk or in another room, and R ran a t test.",
+        "problem": "Read two kinds of t test output, Welch (independent groups) and one-sample on the differences (paired), and check their Normality condition.",
+        "why": "Telling Welch from paired output, and interpreting a confidence interval, are common exam questions."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Welch t test output: quiz score, phone on desk vs other room",
           "lines": [
+            "CI (confidence interval) = a range of plausible values for the true difference",
+            "df = degrees of freedom",
+            "",
             "Welch Two Sample t-test",
             "t = −3.9864, df = 57.987, p-value = 0.0001901",
             "95 percent CI: −5.308  −1.759",
@@ -1618,6 +1823,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: the paired version, with the same students in both conditions.",
           "title": "Paired output: the same students, change = desk − room",
           "lines": [
             "One Sample t-test   data: change   (each student's desk − room score)",
@@ -1636,6 +1842,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: checking Normality. On a QQ plot, points along the line = Normal data.",
           "question": "A MedSci student completing a class project is comparing mean resting heart rates (in beats per minute) between two randomized groups: a standard treatment (n₁ = 18) and a new therapy (n₂ = 24). The student plans to perform a t-test they have learned in Biol / Stat 2244 to evaluate whether mean resting heart rates differ between the two treatments. To conduct the t-test, they must first check the Normality condition needed for the test. Which of the following approaches is most appropriate for assessing the needed Normality condition?",
           "options": [
             {
@@ -1681,11 +1888,20 @@
       "topic": "Lab topics",
       "name": "R data and tidy data",
       "description": "L2.2, L2.3, L5.2",
+      "context": {
+        "situation": "In the labs, you store data in R before analysing it.",
+        "problem": "Pick the right R data type for each variable, and lay out the data table so R can use it (tidy data).",
+        "why": "Lab questions test these directly, and messy data is the most common reason R code breaks."
+      },
       "steps": [
         {
           "type": "show",
           "title": "R basics",
           "lines": [
+            "data type = what kind of values a variable holds (numbers, text, categories)",
+            "element = one value inside a vector",
+            "1-D = one line of values    2-D = rows and columns",
+            "",
             "VECTOR: 1-D, all elements the same type. c(...)   x[4] = 4th element",
             "MATRIX: 2-D, all the same type. m[row, col]. Fills column by column",
             "DATA FRAME: 2-D table, each column can be a different type. df[row, col]",
@@ -1745,6 +1961,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: how to lay out a data table (tidy data).",
           "title": "Tidy data: 3 rules",
           "lines": [
             "1. Each variable has its own column",
@@ -1769,6 +1986,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: metadata.",
           "question": "What is metadata?",
           "options": [
             {
@@ -1791,11 +2009,19 @@
       "topic": "Lab topics",
       "name": "Reading R output",
       "description": "aov, Tukey, confint",
+      "context": {
+        "situation": "R gives you tables of output after an ANOVA (aov), a Tukey test and a confidence interval (confint).",
+        "problem": "Find the one number the question asks for in each table.",
+        "why": "Every R output question is a find-the-right-cell question, so knowing the columns is free marks."
+      },
       "steps": [
         {
           "type": "show",
           "title": "aov output (practice numbers): 4 fertilizers, 10 plants each",
           "lines": [
+            "Df = degrees of freedom    Sum Sq = SS",
+            "Mean Sq = Sum Sq ÷ Df      Pr(>F) = the P-value",
+            "",
             "            Df Sum Sq Mean Sq F value Pr(>F)",
             "fertilizer   3    120      40       4  0.015",
             "Residuals   36    360      10",
@@ -1812,8 +2038,12 @@
         },
         {
           "type": "show",
+          "lead": "New part: Tukey output, which pairs of groups differ.",
           "title": "TukeyHSD output (practice numbers)",
           "lines": [
+            "diff = mean of the first group − mean of the second",
+            "lwr, upr = lower and upper ends of the interval",
+            "",
             "        diff    lwr   upr  p adj",
             "B-A     3.1   0.12  6.08  0.039",
             "C-A     1.0  -1.98  3.98  0.80",
@@ -1844,6 +2074,7 @@
         },
         {
           "type": "show",
+          "lead": "New part: confint output, confidence intervals for b₀ and b₁.",
           "title": "confint output (practice numbers, 95%)",
           "lines": [
             "               2.5 %   97.5 %",

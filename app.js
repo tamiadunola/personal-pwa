@@ -144,6 +144,9 @@
       topic: l.topic || "Levels",
       name: l.name || "Level " + (i + 1),
       description: l.description || "",
+      // "Before you start": situation, problem, why. Shown before step 1, not a step itself,
+      // so adding it never shifts step numbers (notes and review are keyed by them).
+      context: l.context && typeof l.context === "object" ? l.context : null,
       steps: (l.steps || []).filter((s) => s && ["show", "cue", "ask", "tap", "sim"].includes(s.type)),
     }));
     return { id, title: c.title || id, description: c.description || "", levels };
@@ -174,7 +177,7 @@
   function render() {
     stepRef = null;
     renderRoute();
-    const key = location.hash + "|" + (levelState ? levelState.i + (levelState.finished ? "done" : "") + (levelState.checkin === "ask" ? "ci" : "") : "") + "|" + (reviewState ? reviewState.idx : "");
+    const key = location.hash + "|" + (levelState ? levelState.i + (levelState.finished ? "done" : "") + (levelState.checkin === "ask" ? "ci" : "") + (levelState.intro ? "in" : "") : "") + "|" + (reviewState ? reviewState.idx : "");
     app.classList.remove("enter");
     if (key !== lastScreen) {
       lastScreen = key;
@@ -809,7 +812,7 @@ Extra step types you may use in this course:
 Course: ${name}
 Course type: ${type.name}
 
-How I learn: I'm a bottom-up learner. I need a worked example before any rule, every step drawn out, one idea at a time, short text, and instant feedback.
+How I learn: I'm a bottom-up learner and newer to this than I might seem. I need context before content (what situation we're in, what problem we're solving, why it matters), then a worked example before any rule, every step written out, every term defined the first time it appears, one idea at a time, short concrete text, and instant feedback.
 
 Output ONE JSON code block in exactly this format and nothing else:
 
@@ -823,6 +826,7 @@ Output ONE JSON code block in exactly this format and nothing else:
       "topic": "<topic group>",
       "name": "<short level name>",
       "description": "<one line>",
+      "context": { "situation": "<where we are, plain English>", "problem": "<what we're trying to work out>", "why": "<why it matters>" },
       "steps": [
         { "type": "show", "title": "<worked example title>", "lines": ["<line 1>", "<line 2>"] },
         { "type": "cue", "text": "<one sentence: See X? Do Y.>" },
@@ -835,7 +839,12 @@ Output ONE JSON code block in exactly this format and nothing else:
 }
 ${extras}
 Rules for every level:
+- Every level has "context": the situation, the problem and why it matters, in plain English, before any rule, code or numbers. Never skip it to save space.
 - Order: one "show" step, then one "cue" step, then 3 to 6 "ask" steps on a NEW problem of the same kind. A level may have a second "show" step before more asks.
+- When a level switches to a new idea partway through, add "lead": "New part: <what and why>" to the first step of that part.
+- Define every term the first time it appears, in plain words, before using it.
+- Break multi-step working into lines labelled "Step 1:", "Step 2:", … and write out every bit of arithmetic. Two short screens beat one crammed one.
+- Concrete wording: say what you'd actually see or do, not abstract descriptions.
 - "ask" steps: 2 to 4 options, exactly one with "correct": true. Wrong options must be believable mistakes.
 - "reason" is one short sentence.
 - Short text everywhere. One idea per level.
@@ -887,6 +896,9 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       if (!l.topic) warnings.push(`${where}: no "topic", so it'll be grouped under "Levels".`);
       if (!Array.isArray(l.steps) || !l.steps.length) { errors.push(`${where}: no steps.`); return; }
       if (!l.steps.some((st) => st && st.type === "show")) warnings.push(`${where}: no worked example ("show" step).`);
+      if (!l.context) warnings.push(`${where}: no "context" (the Before you start screen: situation, problem, why).`);
+      else if (typeof l.context !== "object" || !(l.context.situation || l.context.problem || l.context.why))
+        errors.push(`${where}: "context" should look like { "situation": "…", "problem": "…", "why": "…" }.`);
       l.steps.forEach((st, si) => {
         steps++;
         const w = `${where}, step ${si + 1}`;
@@ -898,7 +910,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         } else if (st.type === "ask") {
           if (!st.question) errors.push(`${w}: missing "question".`);
           const o = st.options;
-          if (!Array.isArray(o) || o.length < 2 || o.length > 4) errors.push(`${w}: needs 2 to 4 options.`);
+          if (!Array.isArray(o) || o.length < 2 || o.length > 6) errors.push(`${w}: needs 2 to 6 options.`);
           else {
             const right = o.filter((x) => x && x.correct === true).length;
             if (right === 0) errors.push(`${w}: no option is marked "correct": true.`);
@@ -1155,7 +1167,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         sub: `<p class="review-from">${esc(it.level.name)} · ${esc(it.course.title)}</p>
           ${cue ? `<details class="mini"><summary>Remember</summary><p>${fmt(cue.text)}</p></details>` : ""}
           ${earlier.length ? `<details class="mini"><summary>Earlier steps in this problem</summary><ul>${earlier.join("")}</ul></details>` : ""}`,
-        main: body.main, actions: body.actions,
+        main: leadHtml(it.step) + body.main, actions: body.actions,
       })}`;
     const next = () => {
       if (rs.step.solved && !rs.step.wrong.length) rs.cleared++;
@@ -1177,6 +1189,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     if (!levelState || levelState.courseId !== course.id || levelState.levelId !== level.id) {
       levelState = { courseId: course.id, levelId: level.id, i: 0, step: null, states: [], finished: false };
       if (checkinOn() && !checkedInToday()) levelState.checkin = "ask";
+      if (level.context) levelState.intro = true;
       const p = getProgress(course.id);
       p.current = level.id;
       localStorage.setItem(LAST_KEY, JSON.stringify({ course: course.id, level: level.id }));
@@ -1185,6 +1198,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     const st = levelState;
     if (st.finished || st.i >= level.steps.length) return renderLevelDone(course, level);
     if (st.checkin) return renderCheckin(course, level);
+    if (st.intro) return renderIntro(course, level);
 
     const step = level.steps[st.i];
     if (!st.step) st.step = initStep(step);
@@ -1207,7 +1221,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
 
     // Previous step: lets you look back at earlier parts of a problem.
     // Each step keeps its state, so answered questions still show their answer.
-    const prev = st.i > 0 ? `<button class="btn round" data-act="prev" aria-label="Previous step">${icon.back}</button>` : "";
+    const prev = st.i > 0 || level.context ? `<button class="btn round" data-act="prev" aria-label="Previous step">${icon.back}</button>` : "";
     const nk = stepKey(course.id, level.id, st.i);
     const note = getNotes()[nk];
     let noteHtml = "";
@@ -1221,14 +1235,18 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       noteHtml = `<button class="note" data-act="note-edit"><span class="note-label">Your note</span><span class="note-text">${esc(note.text)}</span></button>`;
     const noteBtn = noteEdit === nk || note ? "" : `<button class="note-btn" data-act="note-edit" aria-label="Add a note">${icon.pencil}</button>`;
     app.innerHTML = top + stepCard({
-      key: nk, phase: PHASE[step.type], cls: step.type === "cue" ? "is-cue" : "",
-      corner: noteBtn, main: body.main + noteHtml, actions: prev + body.actions,
+      key: nk + (step.type === "show" ? ":p" + (st.step.page || 0) : ""), phase: PHASE[step.type], cls: step.type === "cue" ? "is-cue" : "",
+      corner: noteBtn, main: leadHtml(step) + body.main + noteHtml, actions: prev + body.actions,
     });
 
     app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
     app.querySelector('[data-act="skip"]').onclick = () => nextStep(course, level);
     const pb = app.querySelector('[data-act="prev"]');
-    if (pb) pb.onclick = () => { noteEdit = null; prevStep(); };
+    if (pb) pb.onclick = () => {
+      noteEdit = null;
+      if (st.i === 0) { st.states[0] = st.step; st.intro = true; render(); }
+      else prevStep();
+    };
     app.querySelectorAll('[data-act="note-edit"]').forEach((b) => { b.onclick = () => { noteEdit = nk; render(); const t = app.querySelector(".note-input"); if (t) t.focus(); }; });
     const ns = app.querySelector('[data-act="note-save"]');
     if (ns) ns.onclick = () => { setNote(nk, app.querySelector(".note-input").value); noteEdit = null; render(); };
@@ -1279,7 +1297,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
         <button class="text-btn" data-act="start">Skip</button>
       </div>
       ${stepCard({
-        phase: "Before you start",
+        phase: "Check-in",
         main: `<h2 class="step-title">How do you feel about studying right now?</h2>
           <div class="options feelings">${FEELINGS.map((f) =>
             `<button class="option${picked && picked.id === f.id ? " right" : ""}" data-feel="${f.id}" ${picked ? "disabled" : ""}><span class="opt-text">${f.label}</span></button>`).join("")}</div>
@@ -1301,6 +1319,34 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     });
   }
 
+  // "New part: …" lead-in when a level switches to a new idea partway through.
+  const leadHtml = (step) => (step && step.lead ? `<p class="lead-line">${fmt(step.lead)}</p>` : "");
+
+  // "Before you start": the situation, the problem and why it matters, before any rule or code.
+  const CONTEXT_PARTS = [["situation", "Where we are"], ["problem", "The problem"], ["why", "Why it matters"]];
+  function renderIntro(course, level) {
+    const st = levelState, c = level.context;
+    const blocks = CONTEXT_PARTS.filter(([k]) => c[k]).map(([k, label]) => {
+      const parts = sentences(c[k]);
+      const body = parts.length >= 2 ? `<ul class="points">${parts.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>` : `<p>${fmt(c[k])}</p>`;
+      return `<div class="ctx-block"><p class="ctx-label">${label}</p>${body}</div>`;
+    }).join("");
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" data-act="back" aria-label="Back to course">${icon.back}</button>
+        <div class="progress"><div style="width:0%"></div></div>
+        <button class="text-btn" data-act="go">Skip</button>
+      </div>
+      ${stepCard({
+        key: "intro-" + level.id, phase: "Before you start", cls: "is-intro",
+        main: `<h2 class="step-title">${esc(level.name)}</h2>${blocks}`,
+        actions: `<button class="btn primary" data-act="go">Let's go</button>`,
+      })}`;
+    app.querySelector('[data-act="back"]').onclick = () => go(courseHash(course.id));
+    app.querySelectorAll('[data-act="go"]').forEach((b) => { b.onclick = () => { st.intro = false; render(); }; });
+    fitLines();
+  }
+
   // Open a level at a given step (used by notes).
   function goLevelAt(course, level, i) {
     levelState = { courseId: course.id, levelId: level.id, i, step: null, states: [], finished: false };
@@ -1312,7 +1358,7 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   function initStep(step) {
     if (step.type === "tap") return { wrong: [], solved: false, revealed: false };
     if (step.type === "sim") return { vals: [], rand: rnd((Date.now() % 100000) + 7) };
-    if (step.type === "show") return { shown: 1 };
+    if (step.type === "show") return { shown: 1, page: 0 };
     if (step.type === "ask") {
       const opts = (step.options || []).map((o, idx) =>
         typeof o === "string" ? { text: o, correct: idx === step.answer, idx } : { text: o.text, correct: !!o.correct, idx }
@@ -1398,17 +1444,32 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   window.addEventListener("resize", () => fitLines());
 
   // Watch: worked example, one line at a time.
+  // A worked example can have parts: a line of "---" splits it into screens.
+  // Still one step, so step numbers (notes, review) never shift.
+  function showPages(step) {
+    const pages = [[]];
+    (step.lines || []).forEach((ln) => (ln.trim() === "---" ? pages.push([]) : pages[pages.length - 1].push(ln)));
+    return pages.filter((p) => p.length);
+  }
+
   function showBody(step, s) {
-    const lines = step.lines || [];
+    const pages = showPages(step);
+    const page = Math.min(s.page || 0, pages.length - 1);
+    const lines = pages[page] || [];
     const visible = lines.slice(0, s.shown);
     const allShown = s.shown >= lines.length;
+    const lastPage = page >= pages.length - 1;
+    const partTag = pages.length > 1 ? `<p class="part-tag">Part ${page + 1} of ${pages.length}</p>` : "";
     return {
       main: `
       ${step.title ? `<h2 class="step-title">${fmt(step.title)}</h2>` : ""}
+      ${partTag}
       ${linesBox(visible, lines, s.animate ? s.shown - 1 : -1)}`,
-      actions: allShown
-        ? `<button class="btn primary" data-act="continue">Continue</button>`
-        : `<button class="btn ghost" data-act="showall">Show all</button><button class="btn primary" data-act="nextline">Next line</button>`,
+      actions: !allShown
+        ? `<button class="btn ghost" data-act="showall">Show all</button><button class="btn primary" data-act="nextline">Next line</button>`
+        : lastPage
+          ? `${page > 0 ? `<button class="btn ghost" data-act="prevpart">Back a part</button>` : ""}<button class="btn primary" data-act="continue">Continue</button>`
+          : `${page > 0 ? `<button class="btn ghost" data-act="prevpart">Back a part</button>` : ""}<button class="btn primary" data-act="nextpart">Next part</button>`,
     };
   }
 
@@ -1607,8 +1668,11 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
     on("continue", () => nextStep(course, level));
 
     if (step.type === "show") {
+      const pageLen = () => (showPages(step)[s.page || 0] || []).length;
       on("nextline", () => { s.shown += 1; s.animate = true; render(); });
-      on("showall", () => { s.shown = (step.lines || []).length; s.animate = false; render(); });
+      on("showall", () => { s.shown = pageLen(); s.animate = false; render(); });
+      on("nextpart", () => { s.page = (s.page || 0) + 1; s.shown = 1; s.animate = false; render(); });
+      on("prevpart", () => { s.page = Math.max(0, (s.page || 0) - 1); s.shown = pageLen(); s.animate = false; render(); });
     }
     if (step.type === "tap") {
       app.querySelectorAll("[data-tok]").forEach((b) => {

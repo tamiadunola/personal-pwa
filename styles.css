@@ -905,3 +905,18 @@ details.mini p { margin-top: 6px; }
 .step-card.dense .scenario { font-size: 14.5px; margin-bottom: 10px; }
 .step-card.dense .points li + li { margin-top: 6px; }
 .step-card.dense .question.ask-line { padding-top: 10px; }
+/* Before you start (level context) and "New part:" lead-ins */
+.ctx-block { padding: 12px 14px; border-radius: 16px; background: var(--box); }
+.ctx-block + .ctx-block { margin-top: 10px; }
+.ctx-label {
+  font-family: "Outfit", sans-serif; font-size: 12.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px;
+}
+.ctx-block p:not(.ctx-label), .ctx-block li { font-size: 15.5px; line-height: 1.45; }
+.step-card.dense .ctx-block { padding: 10px 12px; }
+.step-card.dense .ctx-block p:not(.ctx-label), .step-card.dense .ctx-block li { font-size: 14.5px; }
+.lead-line {
+  font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; color: var(--accent);
+  padding: 8px 12px; border-radius: 12px; background: var(--accent-soft); margin-bottom: 12px;
+}
+.part-tag { font-size: 12.5px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; letter-spacing: 0.02em; }

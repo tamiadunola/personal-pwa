@@ -16,6 +16,8 @@ Built for one user with one problem: putting off hard courses. Each choice trade
 
 **Learning design**
 - **Worked example before the rule** (Watch → Remember → Your turn). Built for bottom-up learners: the rule makes sense once you've seen it work. *Trade-off:* slower to write than flashcards.
+- **Context before content.** Every level opens with "Before you start": where we are, the problem, why it matters. Mid-level switches get a "New part:" line, and terms are defined where they first appear. A rule with no situation doesn't stick. *Trade-off:* one extra tap per level.
+- **Long worked examples split into parts, not crammed.** A `---` line in a worked example makes a new screen; it stays one step, so notes and review (keyed by step number) never shift. *Trade-off:* a few more taps.
 - **One decision per step, multiple choice, instant feedback.** Wrong options are real mistakes, so errors teach. *Trade-off:* no typed answers; less recall practice, much less friction.
 - **No timers, skip anything, one idea per screen.** Pressure and dense screens raise dread. *Trade-off:* more taps, no exam-speed practice.
 - **Long questions and explanations shown as point form**, one sentence per bullet, the actual question set apart in bold. Walls of exam text are hard to parse; done in the app, so course files keep the exact exam wording. *Trade-off:* sentence splitting is automatic, so the odd split can look off.
@@ -80,6 +82,11 @@ Progress is saved on your phone per course, by **level `id`**. So:
       "topic": "Vectors",
       "name": "Adding vectors",
       "description": "Add two vectors one entry at a time.",
+      "context": {
+        "situation": "Two arrows on a graph each describe a move. You do one move, then the other.",
+        "problem": "Where do you end up? That's the sum of the two vectors.",
+        "why": "Adding vectors is the first step of almost every linear algebra question."
+      },
       "steps": [
         {
           "type": "show",
@@ -131,6 +138,7 @@ Progress is saved on your phone per course, by **level `id`**. So:
 | `topic` | Topic group name. Levels with the same topic are listed together. |
 | `name` | Short level name. |
 | `description` | One line about what the level teaches. |
+| `context` | **Before you start** screen, shown before step 1: `{ "situation": "…", "problem": "…", "why": "…" }` in plain English. It isn't a step, so adding it never shifts step numbers. |
 | `steps` | List of steps (below). |
 
 **Steps** (there are three kinds)
@@ -139,7 +147,7 @@ Progress is saved on your phone per course, by **level `id`**. So:
 |---|---|---|
 | `show` | `title`, `lines` (list of strings) | **Watch.** A worked example in a grey monospace box, one line per tap. |
 | `cue` | `text` (one sentence) | **Remember.** The pink "see this, do this" card. |
-| `ask` | `question`, `options`, `reason`, optional `lines` | **Your turn.** Multiple choice. `options` is 2 to 4 items like `{ "text": "...", "correct": true }`; exactly one is correct. The app shuffles them. `reason` is shown after the right answer. Optional `lines` shows the problem in a grey box above the question. |
+| `ask` | `question`, `options`, `reason`, optional `lines` | **Your turn.** Multiple choice. `options` is 2 to 6 items like `{ "text": "...", "correct": true }`; exactly one is correct. The app shuffles them. `reason` is shown after the right answer. Optional `lines` shows the problem in a grey box above the question. |
 
 ### Optional extra step types
 
@@ -151,7 +159,12 @@ These are used in STATS 2244. You don't need them for a normal course.
 | `sim` | `title`, `text`, `observed`, `observedLabel`, `sd`, `min`, `max`, `tail` (`"left"` or `"right"`), `minShuffles` | **Try it.** A shuffle simulator: each tap adds 100 shuffles to a null distribution and shows the P-value so far. Continue appears after `minShuffles`. |
 | `ask` + `plot` | add `"plot": "qqgood"`, `"qqheavy"`, `"fan"`, `"curve"` or `"strip"` to an `ask` step | Draws that plot (good QQ plot, heavy-tailed QQ plot, fan-shaped residuals, curved residuals, or a stripchart with one extra-spread group) under the question. |
 
+Any step can also have `"lead": "New part: …"`, a highlighted line at the top of the card for when a level switches to a new idea partway through.
+
 ### Text tips
+
+- In a `show` step, a line that is just `---` splits the worked example into parts (Part 1 of 2, …) with a **Next part** button. It's still one step.
+- Label multi-step working `Step 1:`, `Step 2:` … and define each term the first time it appears (`SE = standard error = …`).
 
 - Wrap code or math in backticks to show it in monospace inside a question, option or reason: `` "`x = 3`" ``.
 - In `lines`, each string is its own line. Spaces are kept, so you can line things up. A line with runs of 2+ spaces is treated as a table row: it never wraps (the box scrolls sideways instead), so columns stay aligned. Plain sentences wrap normally.
@@ -187,6 +200,7 @@ Make a course file for my study app as one JSON code block, in exactly this form
       "topic": "<topic group>",
       "name": "<short name>",
       "description": "<one line>",
+      "context": { "situation": "<where we are, plain English>", "problem": "<what we're working out>", "why": "<why it matters>" },
       "steps": [
         { "type": "show", "title": "<worked example title>", "lines": ["<line 1>", "<line 2>", "..."] },
         { "type": "cue", "text": "<one-sentence 'see this, do this' rule>" },
@@ -199,11 +213,15 @@ Make a course file for my study app as one JSON code block, in exactly this form
 }
 
 Rules:
+- Every level starts with "context": the situation, the problem and why it matters, before any rule, code or numbers.
 - Every level is: one "show" step, then one "cue" step, then 3 to 6 "ask" steps.
+- When a level switches to a new idea partway, add "lead": "New part: <what>" to that step.
+- Define every term the first time it appears. Label working Step 1, Step 2, … and write out all of it. Split a long worked example into parts with a "---" line instead of cramming it.
+- Concrete wording: say what you'd actually see or do.
 - The "show" step is a fully worked example, one small move per line. Draw out every step. No skipped algebra.
 - The "cue" is one sentence: "See X? Do Y."
 - The "ask" steps walk through a NEW problem of the same kind, one small decision per step.
-- Each "ask" has 2 to 4 options, exactly one with "correct": true. Wrong options should be common mistakes.
+- Each "ask" has 2 to 6 options, exactly one with "correct": true. Wrong options should be common mistakes.
 - "reason" is one short sentence.
 - Short text everywhere. One idea per level. Worked example before any rule.
 - Level ids are "<course-id>-01", "<course-id>-02", ... and must be unique.

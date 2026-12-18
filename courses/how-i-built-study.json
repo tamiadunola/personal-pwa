@@ -8,9 +8,26 @@
       "topic": "The big picture",
       "name": "Three files, three jobs",
       "description": "HTML, CSS, JavaScript",
+      "context": {
+        "situation": "You open the folder that holds the Study app. Inside are a few files with different endings: .html, .css and .js.",
+        "problem": "Which file does what? When you want to change something, you need to know which file to open.",
+        "why": "This is the first question anyone asks about a web app. Knowing the three jobs lets you explain the whole app in one sentence."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "web page = what you see when you open a website",
+            "HTML = the language that says what's ON the page",
+            "CSS = the language that says how it LOOKS",
+            "JavaScript (JS) = the language that says what",
+            "   HAPPENS when you tap or type"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the actual files in your app",
           "title": "Open the app folder",
           "lines": [
             "index.html   the skeleton: what's on the page",
@@ -41,7 +58,7 @@
               "text": "index.html"
             }
           ],
-          "reason": "Colour is part of the look, so it's CSS. The pink is stored once, in a CSS variable called --accent."
+          "reason": "Colour is part of the look, so it's CSS. The pink is stored once, in a CSS variable called --accent (a named value, covered in level 15)."
         },
         {
           "type": "ask",
@@ -79,7 +96,8 @@
         },
         {
           "type": "ask",
-          "question": "An interviewer asks why you didn't use React (a popular framework). Which answer is best?",
+          "lead": "New part: defending the choice",
+          "question": "An interviewer asks why you didn't use React. What's the best answer?",
           "options": [
             {
               "text": "The app is small, so plain JavaScript stays readable, and there's no build step to break",
@@ -92,7 +110,7 @@
               "text": "Plain JavaScript is always faster to write"
             }
           ],
-          "reason": "That's the trade-off in your README. You gain simplicity: anyone, or any AI, can open app.js and read it. You give up React's helpers, so screens are drawn by hand."
+          "reason": "React = a popular add-on library for building screens. Build step = a tool that converts your code before it can run. Skipping both keeps app.js readable by you or any AI. Trade-off: screens are drawn by hand."
         }
       ]
     },
@@ -101,19 +119,36 @@
       "topic": "The big picture",
       "name": "Installable and offline",
       "description": "What makes it a PWA",
+      "context": {
+        "situation": "Normally a website lives in Safari: you type an address, and it needs internet. But Study sits on your home screen with its own icon and works on the bus with no data.",
+        "problem": "How does a website become something you can install, and how does it open without internet?",
+        "why": "\"How does it work offline?\" is a likely interview question, and it's the reason Study feels like a real app."
+      },
       "steps": [
         {
           "type": "show",
-          "title": "A website that acts like an app",
+          "title": "Two words first",
           "lines": [
             "PWA = Progressive Web App",
-            "plain meaning: a website you can install",
+            "   plain meaning: a website you can install",
+            "offline = no internet connection",
+            "cache = a storage box of saved files on your phone",
+            "   (said like \"cash\")"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the two files in your folder",
+          "title": "The two files that make it a PWA",
+          "lines": [
+            "manifest.webmanifest → name, icon, colours",
+            "   \"display\": \"standalone\"",
+            "   = open full screen, without Safari's address bar",
             "",
-            "manifest.webmanifest  → name, icon, colours",
-            "   \"display\": \"standalone\" hides Safari's address bar",
-            "sw.js (service worker) → works offline",
-            "   saves the app's files on your phone",
-            "   hands back the saved copy when there's no internet"
+            "sw.js → the service worker",
+            "   = a small script that runs in the background",
+            "   it saves the app's files into the cache",
+            "   and hands back the saved copy when offline"
           ]
         },
         {
@@ -139,16 +174,17 @@
         },
         {
           "type": "show",
+          "lead": "New part: what happens behind the scenes",
           "title": "What the service worker does (sw.js, simplified)",
           "lines": [
-            "When it installs:",
-            "   save the app files and every course",
+            "Step 1 (once, when it installs):",
+            "   save the app files and every course into the cache",
             "",
-            "On every request:",
-            "   course files and pages → internet first",
-            "      offline? → use the saved copy",
-            "   CSS, JS, fonts → saved copy instantly",
-            "      then quietly refresh it in the background"
+            "Step 2 (every time the app asks for a file):",
+            "   course files and pages → try the internet first",
+            "      no internet? → use the saved copy",
+            "   CSS, JS, fonts → give the saved copy instantly",
+            "      then quietly download a fresh one for next time"
           ]
         },
         {
@@ -166,7 +202,7 @@
               "text": "The internet is always faster than the phone"
             }
           ],
-          "reason": "Courses change the most (like the reworded STATS file). Internet-first gets the newest version, and the saved copy is the backup for when you're offline."
+          "reason": "Courses change the most (like the reworded STATS file). Internet-first gets the newest version. The saved copy is the backup for when you're offline."
         },
         {
           "type": "ask",
@@ -183,11 +219,11 @@
               "text": "The phone needed restarting"
             }
           ],
-          "reason": "The new files download in the background. The screen you have open keeps running the old app.js until it starts again."
+          "reason": "The new files download in the background. The screen you already have open keeps running the old app.js until it starts again."
         },
         {
           "type": "ask",
-          "question": "sw.js has CACHE = \"study-v5\". Why bump that number when app.js changes?",
+          "question": "sw.js has CACHE = \"study-v5\". Why change that number when app.js changes?",
           "options": [
             {
               "text": "A new name makes the service worker save fresh copies and delete the old ones",
@@ -200,7 +236,7 @@
               "text": "GitHub needs it to publish"
             }
           ],
-          "reason": "Cache = the storage box of saved files. When the name changes, the service worker fills a new box and throws out every box with a different name."
+          "reason": "\"study-v5\" is the name of the cache box. When the name changes, the service worker fills a new box and throws out every box with a different name."
         }
       ]
     },
@@ -209,19 +245,35 @@
       "topic": "The big picture",
       "name": "Git and hosting",
       "description": "From my laptop to your phone",
+      "context": {
+        "situation": "I change a file on my computer. A minute later, the app on your phone has the change.",
+        "problem": "How does a file on one computer end up on your phone, and where does the app actually live?",
+        "why": "Interviewers ask how you deploy (put a new version live). It also explains why Study has no accounts."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Four words first",
+          "lines": [
+            "git = a tool that saves versions of your files",
+            "repo (repository) = a project folder that git tracks",
+            "GitHub = a website that stores repos online",
+            "GitHub Pages = a free GitHub service that turns",
+            "   a repo into a website anyone can open"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the actual steps, in order",
           "title": "How a change goes live",
           "lines": [
-            "1. Edit the files",
-            "2. git commit   save a snapshot, with a message",
-            "3. git push     upload that snapshot to GitHub",
-            "4. GitHub Pages builds the site (about 1 minute)",
-            "5. tamiadunola.github.io/personal-pwa is updated",
-            "",
-            "Pages only hands out files.",
-            "No server code, no database."
+            "Step 1: edit the files",
+            "Step 2: git commit",
+            "   = save a snapshot of the files, with a message",
+            "Step 3: git push",
+            "   = upload that snapshot to GitHub",
+            "Step 4: GitHub Pages rebuilds the site (about 1 min)",
+            "Step 5: tamiadunola.github.io/personal-pwa updates"
           ]
         },
         {
@@ -243,7 +295,21 @@
               "text": "Uploads the files to GitHub"
             }
           ],
-          "reason": "A commit only saves locally. git push uploads it, and only then does GitHub Pages rebuild the site."
+          "reason": "A commit only saves on the computer. git push uploads it, and only then does GitHub Pages rebuild the site."
+        },
+        {
+          "type": "show",
+          "lead": "New part: what this means for the app",
+          "title": "What GitHub Pages can't do",
+          "lines": [
+            "server = a computer that runs code for every visitor",
+            "database = where a server stores everyone's data",
+            "",
+            "GitHub Pages has neither. It only hands out files.",
+            "This kind of site is called static:",
+            "   everyone gets the same files,",
+            "   and all the logic runs on your phone"
+          ]
         },
         {
           "type": "ask",
@@ -260,7 +326,7 @@
               "text": "Phones can't log in to websites"
             }
           ],
-          "reason": "That's a deliberate trade-off: free, private and zero setup, but no sync. Adding accounts would mean paying for and running a server."
+          "reason": "That's a deliberate trade-off: free, private and zero setup, but no sync. Accounts would mean paying for and running a server."
         },
         {
           "type": "ask",
@@ -278,23 +344,6 @@
             }
           ],
           "reason": "The repo holds the app and the courses. Your progress, notes and streak live only in your phone's storage."
-        },
-        {
-          "type": "ask",
-          "question": "\"Static site\" means:",
-          "options": [
-            {
-              "text": "The server sends the same files to everyone, and all the logic runs on the phone",
-              "correct": true
-            },
-            {
-              "text": "The site never changes"
-            },
-            {
-              "text": "The site has no animations"
-            }
-          ],
-          "reason": "Static = no code runs on the server. Your phone downloads the files and app.js does everything from there."
         }
       ]
     },
@@ -303,20 +352,45 @@
       "topic": "JavaScript basics",
       "name": "Functions",
       "description": "A reusable recipe",
+      "context": {
+        "situation": "Your Continue card says \"about 4 min\". Other screens show a time estimate too.",
+        "problem": "The same calculation is needed in several places. Writing it out every time would be repetitive, and easy to get wrong in one spot.",
+        "why": "Functions are the most basic building block in code. Every part of app.js is made of them."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "function = a named recipe: give it something,",
+            "   it does some work, it gives something back",
+            "input (parameter) = what you give it",
+            "output (return value) = what it gives back"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: a real function from your app",
           "title": "The \"about 4 min\" on your Continue card (app.js)",
           "lines": [
             "const levelMins = (level) =>",
             "  Math.round(level.steps.length * 30 / 60);",
             "",
-            "input:   a level",
-            "work:    number of steps × 30 seconds ÷ 60",
-            "output:  minutes",
-            "",
-            "7 steps → 7 × 30 = 210 s",
-            "210 ÷ 60 = 3.5 → rounds to 4"
+            "const levelMins  = the recipe's name",
+            "(level)          = the input: one level",
+            "after =>         = the work it does",
+            "Math.round       = round to the nearest whole number"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Working it out for a 7-step level",
+          "lines": [
+            "Step 1: level.steps.length = 7   (count the steps)",
+            "Step 2: 7 × 30 = 210             (30 seconds each)",
+            "Step 3: 210 ÷ 60 = 3.5           (seconds → minutes)",
+            "Step 4: Math.round(3.5) = 4      (round it)",
+            "→ \"about 4 min\""
           ]
         },
         {
@@ -338,7 +412,7 @@
               "text": "360"
             }
           ],
-          "reason": "12 × 30 = 360 seconds, and 360 ÷ 60 = 6 minutes. 360 is the seconds before dividing by 60."
+          "reason": "Step 1: 12 steps. Step 2: 12 × 30 = 360 seconds. Step 3: 360 ÷ 60 = 6 minutes. 360 is the answer before dividing by 60."
         },
         {
           "type": "ask",
@@ -355,21 +429,11 @@
               "text": "level.steps.length"
             }
           ],
-          "reason": "Writing the name followed by ( ) runs it. The const line only defines the recipe; nothing happens until it's called."
-        },
-        {
-          "type": "show",
-          "title": "Two ways to write the same function",
-          "lines": [
-            "function double(x) { return x * 2; }",
-            "const double = (x) => x * 2;",
-            "",
-            "both:  double(5) → 10",
-            "the => version is called an arrow function"
-          ]
+          "reason": "Writing the name followed by ( ) runs it. The const line only writes down the recipe; nothing happens until it's called."
         },
         {
           "type": "ask",
+          "lead": "New part: why that number",
           "question": "Why 30 seconds per step?",
           "options": [
             {
@@ -392,9 +456,25 @@
       "topic": "JavaScript basics",
       "name": "Objects and arrays",
       "description": "How a course is stored",
+      "context": {
+        "situation": "A course has a title, a description and a list of levels. Each level has a list of steps.",
+        "problem": "How do you store a bundle of related information, plus lists inside it, so code can find any piece?",
+        "why": "Every course file and everything saved on your phone uses these two shapes. You'll see them in every level after this."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Two words first",
+          "lines": [
+            "object = a bundle of named slots, written in { }",
+            "   like a form: title: ___, description: ___",
+            "array = a numbered list, written in [ ]",
+            "   like a queue: 1st, 2nd, 3rd …"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: what a real course looks like",
           "title": "A course = an object holding an array",
           "lines": [
             "{",
@@ -403,9 +483,19 @@
             "  \"levels\": [ level1, level2, … ]",
             "}",
             "",
-            "object { }  named slots    course.title",
-            "array  [ ]  numbered list  course.levels[0]",
-            "counting starts at 0, not 1"
+            "get a slot by name:     course.title",
+            "get an item by number:  course.levels[0]"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Counting starts at 0",
+          "lines": [
+            "levels:   level1   level2   level3",
+            "number:     [0]      [1]      [2]",
+            "",
+            "course.levels.length = 3 (how many items)",
+            "last item = [length − 1] = [2]"
           ]
         },
         {
@@ -427,7 +517,7 @@
               "text": "course.level3"
             }
           ],
-          "reason": "Positions start at 0, so the first is [0], the second [1] and the third [2]."
+          "reason": "Positions start at 0: the first is [0], the second [1], the third [2]."
         },
         {
           "type": "ask",
@@ -444,17 +534,19 @@
               "text": "18"
             }
           ],
-          "reason": "There are 17 levels in positions 0 to 16. The last position is always length − 1."
+          "reason": "Step 1: the positions run from 0 to length − 1. Step 2: 17 − 1 = 16."
         },
         {
           "type": "show",
+          "lead": "New part: how the course page counts your progress",
           "title": "Counting finished levels (app.js)",
           "lines": [
             "course.levels.filter((l) => p.done[l.id]).length",
             "",
-            "filter   keep only the levels marked done",
-            ".length  count what's left",
-            "→ \"4 of 17 levels done\""
+            "Step 1: .filter keeps only the levels marked done",
+            "        [L1 ✓, L2 ✓, L3, L4 ✓]  →  [L1, L2, L4]",
+            "Step 2: .length counts what's left  →  3",
+            "→ \"3 of 4 levels done\""
           ]
         },
         {
@@ -481,18 +573,35 @@
       "topic": "JavaScript basics",
       "name": "Screens made from text",
       "description": "Template literals and esc()",
+      "context": {
+        "situation": "Every screen you see, like the question card, is built by app.js from the course file.",
+        "problem": "How does code turn data, such as a question's text, into a screen with buttons?",
+        "why": "This is how every single screen in Study is made. It also hides a security risk you should be able to talk about."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "string = a piece of text in code, in quotes",
+            "   \"Tami\" is a string",
+            "template literal = a string in backticks ` `",
+            "   that can have values dropped into it",
+            "innerHTML = the HTML inside an element (a box)"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: a screen made from a value",
           "title": "HTML built from data",
           "lines": [
             "const name = \"Tami\";",
             "`<h1>Hi ${name}</h1>`",
-            "→ <h1>Hi Tami</h1>",
             "",
-            "backticks `…` plus ${ } = drop a value into text",
-            "app.innerHTML = that text",
-            "→ the browser turns the text into a real screen"
+            "Step 1: JS sees ${name} and swaps in \"Tami\"",
+            "Step 2: → \"<h1>Hi Tami</h1>\"",
+            "Step 3: app.innerHTML = that text",
+            "Step 4: the browser turns the text into a real heading"
           ]
         },
         {
@@ -518,15 +627,17 @@
         },
         {
           "type": "show",
+          "lead": "New part: a safety step",
           "title": "Why esc() exists (app.js)",
           "lines": [
-            "Course text might contain < or >",
-            "\"x < 5\" could be read as the start of a tag",
+            "the risk: course text might contain < or >",
+            "\"x < 5\" could be read as the start of an HTML tag",
             "",
+            "escape = swap risky characters for safe codes",
             "esc() swaps:  <  →  &lt;",
             "              >  →  &gt;",
             "              &  →  &amp;",
-            "the text shows as text, never as code"
+            "the screen still shows < but it's just text"
           ]
         },
         {
@@ -570,19 +681,42 @@
       "topic": "How screens work",
       "name": "Routing with #",
       "description": "The address picks the screen",
+      "context": {
+        "situation": "Study has many screens: home, a course page, a level, settings. But it's one web page (from level 1).",
+        "problem": "With only one page, how does the app know which screen to show? And how does the back button still work?",
+        "why": "This is called routing. It's how most modern web apps move between screens."
+      },
       "steps": [
         {
           "type": "show",
-          "title": "The part after # chooses the screen",
+          "title": "Two words first",
+          "lines": [
+            "URL = a web address, like tamiadunola.github.io/…",
+            "hash = the part of the URL after the # sign",
+            "   changing it doesn't reload the page",
+            "routing = choosing which screen to show from the URL"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: your app's addresses",
+          "title": "The hash chooses the screen",
           "lines": [
             "#/                          → home",
             "#/c/stats2244               → course page",
             "#/c/stats2244/stats2244-03  → a level",
-            "#/settings                  → settings",
-            "",
-            "route() splits it at every /",
-            "c/stats2244/stats2244-03 →",
-            "[\"c\", \"stats2244\", \"stats2244-03\"]"
+            "#/settings                  → settings"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "How route() reads it",
+          "lines": [
+            "Step 1: take the hash      #/c/stats2244/stats2244-03",
+            "Step 2: drop the #/        c/stats2244/stats2244-03",
+            "Step 3: split at each /",
+            "        [\"c\", \"stats2244\", \"stats2244-03\"]",
+            "Step 4: \"c\" = course, then course id, then level id"
           ]
         },
         {
@@ -621,18 +755,20 @@
               "text": "It makes the app load faster"
             }
           ],
-          "reason": "This is called routing. The # part never reloads the page, so it's instant, but the browser still records it in its history."
+          "reason": "Changing the hash doesn't reload the page, so it's instant, but the browser still records it in its history."
         },
         {
           "type": "show",
+          "lead": "New part: what runs after the address changes",
           "title": "When the address changes (app.js, simplified)",
           "lines": [
-            "window.addEventListener(\"hashchange\", render)",
+            "event = something that happens, like a tap",
+            "hashchange = the event when the hash changes",
             "",
-            "render() → route() → which screen?",
-            "   no course       → renderHome()",
-            "   course only     → renderCourse()",
-            "   course + level  → renderLevel()"
+            "Step 1: the hash changes",
+            "Step 2: the hashchange event fires → render()",
+            "Step 3: render() asks route() which screen",
+            "Step 4: course + level → renderLevel()"
           ]
         },
         {
@@ -650,7 +786,7 @@
               "text": "render() → hashchange fires → address changes"
             }
           ],
-          "reason": "The tap only changes the address. Listening for that change (hashchange) is what triggers the redraw."
+          "reason": "The tap only changes the address. Listening for that change is what triggers the redraw."
         }
       ]
     },
@@ -659,17 +795,32 @@
       "topic": "How screens work",
       "name": "State, then render",
       "description": "Change the data, redraw the screen",
+      "context": {
+        "situation": "You're in a level. You've answered one option wrong and you're on step 3 of 7.",
+        "problem": "The app has to remember all of that and show it correctly after every tap.",
+        "why": "\"State then render\" is the core idea behind React and most apps. If you can explain it, you can explain how any screen updates."
+      },
       "steps": [
         {
           "type": "show",
-          "title": "State = what's true right now",
+          "title": "Two words first",
+          "lines": [
+            "state = what's true right now, stored in a variable",
+            "   (which step, which answers you picked)",
+            "render = draw the screen from the state"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: what the app is tracking",
+          "title": "Your level's state (levelState in app.js)",
           "lines": [
             "levelState = {",
-            "  i: 2,              which step you're on",
-            "  step: {            this step's state",
-            "    wrong: [1],      options you got wrong",
-            "    solved: false,   got it right?",
-            "    revealed: false  pressed Show me?",
+            "  i: 2,             ← which step (0 = the first)",
+            "  step: {",
+            "    wrong: [1],     ← options you got wrong",
+            "    solved: false,  ← picked the right one?",
+            "    revealed: false ← pressed Show me?",
             "  }",
             "}"
           ]
@@ -678,11 +829,11 @@
           "type": "show",
           "title": "The loop behind every tap",
           "lines": [
-            "tap",
-            "→ change the state",
-            "→ render() redraws the whole screen from the state",
+            "Step 1: you tap",
+            "Step 2: the code changes the state",
+            "Step 3: render() redraws the whole card from the state",
             "",
-            "the screen is never edited by hand"
+            "the screen is never edited directly"
           ]
         },
         {
@@ -747,9 +898,25 @@
       "topic": "How screens work",
       "name": "Wiring up taps",
       "description": "data-act and handlers",
+      "context": {
+        "situation": "The card has buttons: Show me, Continue, the answer options.",
+        "problem": "How does tapping a button run the right piece of code?",
+        "why": "Every interactive app has to connect taps to code. This is the part that makes Study a game instead of a page."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Two words first",
+          "lines": [
+            "handler = the code that runs when something happens",
+            "attribute = extra info written inside an HTML tag",
+            "   <button data-act=\"showme\">",
+            "   data-act=\"showme\" is an attribute"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: how your app connects them",
           "title": "Buttons say what they do",
           "lines": [
             "HTML: <button data-act=\"showme\">Show me</button>",
@@ -759,7 +926,8 @@
             "        render();",
             "      });",
             "",
-            "on() finds that button and sets its onclick"
+            "on() finds the button labelled showme",
+            "and sets its onclick (what runs on a tap)"
           ]
         },
         {
@@ -785,14 +953,15 @@
         },
         {
           "type": "show",
+          "lead": "New part: what happens when you tap an option",
           "title": "Checking an answer (app.js, simplified)",
           "lines": [
-            "if (opt.correct) {",
+            "if (opt.correct) {             ← tapped the right one",
             "  s.solved = true;",
-            "  haptic();                 little buzz",
+            "  haptic();                    ← little buzz",
             "} else if (!s.wrong.includes(idx)) {",
-            "  s.wrong.push(idx);",
-            "  noteMiss();               save for review",
+            "  s.wrong.push(idx);           ← remember the miss",
+            "  noteMiss();                  ← save for review",
             "}",
             "render();"
           ]
@@ -829,7 +998,7 @@
               "text": "To shuffle the options"
             }
           ],
-          "reason": "! means \"not\". The line reads: if this wrong option isn't already in the list, add it."
+          "reason": "! means \"not\". .includes(idx) means \"is idx in the list?\". So the line reads: if this option isn't already in the wrong list, add it."
         }
       ]
     },
@@ -838,19 +1007,34 @@
       "topic": "Saving your stuff",
       "name": "localStorage",
       "description": "The phone's little notebook",
+      "context": {
+        "situation": "You finish a level, close the app and open it tomorrow. Your progress is still there, even with no account.",
+        "problem": "Where does the app save your progress, and how?",
+        "why": "Interviewers will ask where the data lives. The answer is also the reason Study is private."
+      },
       "steps": [
         {
           "type": "show",
-          "title": "Saving on the phone",
+          "title": "Three words first",
           "lines": [
-            "localStorage = a small notebook for each website",
-            "it can only store text",
+            "localStorage = a small notebook the browser keeps",
+            "   for each website, on your phone",
+            "key = the label you save something under",
+            "JSON = a way to write objects as plain text"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the two directions",
+          "title": "Saving and loading",
+          "lines": [
+            "localStorage can only store text, so:",
             "",
-            "save:  setItem(key, JSON.stringify(p))",
-            "load:  JSON.parse(getItem(key))",
+            "save:  Step 1  JSON.stringify(p)  object → text",
+            "       Step 2  setItem(key, text)  write it down",
             "",
-            "JSON.stringify  object → text",
-            "JSON.parse      text → object"
+            "load:  Step 1  getItem(key)        read the text",
+            "       Step 2  JSON.parse(text)    text → object"
           ]
         },
         {
@@ -866,6 +1050,7 @@
         },
         {
           "type": "ask",
+          "lead": "New part: design choices",
           "question": "Progress is saved as { done: { \"stats2244-03\": … } }. Why by level id, not by position?",
           "options": [
             {
@@ -879,7 +1064,7 @@
               "text": "localStorage needs ids"
             }
           ],
-          "reason": "If progress said \"level 3 done\" and a new level went in first, the wrong level would show as done. That's why CLAUDE.md says never change level ids."
+          "reason": "If progress said \"level 3 done\" and a new level went in first, the wrong level would show as done. That's why level ids never change."
         },
         {
           "type": "ask",
@@ -922,54 +1107,62 @@
       "topic": "Saving your stuff",
       "name": "Streaks and dates",
       "description": "Counting back, with a freeze",
+      "context": {
+        "situation": "Your home screen shows a streak, like \"5 day streak\". Some weeks you miss a day.",
+        "problem": "How does the app count your streak, and how does it forgive one missed day a week?",
+        "why": "It's the trickiest logic in the app, so it's a good one to walk an interviewer through step by step."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Every day gets a key",
           "lines": [
+            "date key = the date written as text: year-month-day",
             "dayKey(new Date())  →  \"2026-12-17\"",
             "",
             "study.activity.v1 = { days: {",
             "  \"2026-12-16\": { secs: 840, levels: 2 },",
             "  \"2026-12-17\": { secs: 300, levels: 1 }",
             "} }",
-            "",
             "streak day = finished at least 1 level"
           ]
         },
         {
           "type": "show",
+          "lead": "New part: how a missed day is handled",
           "title": "The weekly freeze (streakInfo, in words)",
           "lines": [
-            "start at today and walk back one day at a time:",
-            "  studied?  → +1, keep going",
-            "  missed?   → is this week's freeze unused",
-            "              AND was the day before studied?",
-            "              → cover the day, keep going",
-            "  otherwise → stop",
-            "weeks run Monday to Sunday"
+            "freeze = one missed day a week that doesn't break it",
+            "weeks run Monday to Sunday",
+            "",
+            "Step 1: start at today, count = 0",
+            "Step 2: if that day was studied:",
+            "   count + 1, go back a day, repeat",
+            "Step 3: if it was missed, check two things:",
+            "   is this week's freeze unused?",
+            "   was the day before it studied?",
+            "   both yes → cover it (no +1), go back a day",
+            "   otherwise → stop. The count is the streak."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Worked example",
+          "lines": [
+            "Mon ✓  Tue ✓  Wed ✗  Thu ✓      today = Thu",
+            "",
+            "Step 1: Thu studied          count = 1",
+            "Step 2: Wed missed. Freeze unused, Tue studied",
+            "        → cover Wed          count = 1",
+            "Step 3: Tue studied          count = 2",
+            "Step 4: Mon studied          count = 3",
+            "Step 5: Sun missed, Sat not studied → stop",
+            "streak = 3"
           ]
         },
         {
           "type": "cue",
           "text": "Count back from today until you hit a missed day the freeze can't cover."
-        },
-        {
-          "type": "ask",
-          "question": "Mon ✓, Tue ✓, Wed ✗, Thu ✓. Today is Thursday and this week's freeze is unused. What's the streak?",
-          "options": [
-            {
-              "text": "3: Wednesday is covered but not counted",
-              "correct": true
-            },
-            {
-              "text": "4"
-            },
-            {
-              "text": "1"
-            }
-          ],
-          "reason": "Thu +1, Wed missed but Tue was studied, so the freeze covers it. Tue +1, Mon +1. A frozen day keeps the streak alive without adding to it."
         },
         {
           "type": "ask",
@@ -986,10 +1179,28 @@
               "text": "4"
             }
           ],
-          "reason": "Thu +1. Wednesday is missed, and the day before it (Tuesday) wasn't studied, so the freeze can't cover it. The count stops."
+          "reason": "Step 1: Thu studied, count = 1. Step 2: Wed missed. The day before it (Tue) wasn't studied, so the freeze can't cover it. Stop: 1."
         },
         {
           "type": "ask",
+          "question": "In the worked example, why doesn't the covered Wednesday add 1?",
+          "options": [
+            {
+              "text": "The freeze keeps the streak alive, but you didn't study that day",
+              "correct": true
+            },
+            {
+              "text": "It's a bug"
+            },
+            {
+              "text": "Wednesdays never count"
+            }
+          ],
+          "reason": "A frozen day bridges the gap without counting as a study day, so the number stays honest."
+        },
+        {
+          "type": "ask",
+          "lead": "New part: a detail that matters",
           "question": "Why does dayKey use the phone's own date instead of a world clock (UTC)?",
           "options": [
             {
@@ -1003,7 +1214,7 @@
               "text": "It saves space"
             }
           ],
-          "reason": "getFullYear(), getMonth() and getDate() read your phone's local time, so studying at 11 pm still counts for that day."
+          "reason": "UTC = the world's reference clock (London time). getFullYear(), getMonth() and getDate() read your phone's local time, so studying at 11 pm still counts for that day."
         }
       ]
     },
@@ -1012,9 +1223,26 @@
       "topic": "Saving your stuff",
       "name": "Counting your time",
       "description": "A tick every 5 seconds",
+      "context": {
+        "situation": "Your home screen shows minutes studied this week, and the weekly recap mentions it.",
+        "problem": "How does the app measure your study time without counting the minutes your phone sits on the desk?",
+        "why": "The recap praises you based on this number, so it has to be honest. It's also a nice example of a timer in code."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "setInterval = run some code again and again,",
+            "   every so many milliseconds",
+            "millisecond (ms) = 1/1000 of a second",
+            "   1000 ms = 1 s, so 5000 ms = 5 s",
+            "idle = no taps for a while"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the real code",
           "title": "The time tracker (app.js, simplified)",
           "lines": [
             "setInterval(() => {",
@@ -1024,7 +1252,6 @@
             "     ↑ no taps lately: skip",
             "  today.secs += 5;",
             "}, 5000);",
-            "",
             "a tap, key press or scroll resets the idle clock"
           ]
         },
@@ -1047,7 +1274,7 @@
               "text": "Stop after 5000 ticks"
             }
           ],
-          "reason": "Timers in JavaScript use milliseconds: 1000 ms = 1 second, so 5000 ms = 5 seconds."
+          "reason": "Step 1: timers use milliseconds. Step 2: 5000 ÷ 1000 = 5 seconds."
         },
         {
           "type": "ask",
@@ -1064,10 +1291,11 @@
               "text": "None"
             }
           ],
-          "reason": "Ticks keep counting until 2 minutes pass with no tap. After that, every tick is skipped until you touch the screen again."
+          "reason": "Step 1: ticks count while you're active. Step 2: after 2 minutes with no tap, every tick is skipped. Step 3: so only about the first 2 minutes count."
         },
         {
           "type": "ask",
+          "lead": "New part: why it's built this way",
           "question": "Why not just record the time you open the app and the time you close it?",
           "options": [
             {
@@ -1081,7 +1309,7 @@
               "text": "It would use too much battery"
             }
           ],
-          "reason": "Small ticks only while you're actually using it give an honest number. That matters, because the weekly recap praises you based on it."
+          "reason": "Small ticks, only while you're using it, give an honest number."
         }
       ]
     },
@@ -1090,6 +1318,11 @@
       "topic": "Content and the game",
       "name": "Courses are JSON",
       "description": "Content separate from code",
+      "context": {
+        "situation": "You gave the STATS file to an AI, it reworded it, and I swapped it in without changing any code.",
+        "problem": "How is a course stored so the app can read it, and why is it kept apart from the code?",
+        "why": "This split is what lets you make a new course for any class. It's a key design decision to defend."
+      },
       "steps": [
         {
           "type": "show",
@@ -1101,9 +1334,22 @@
             "    { \"text\": \"Cluster\", \"correct\": true },",
             "    { \"text\": \"Stratified\" }",
             "  ],",
-            "  \"reason\": \"…\" }",
+            "  \"reason\": \"…\" }"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: matching types to screens",
+          "title": "The step types, and what you see",
+          "lines": [
+            "show  → Watch: a worked example, line by line",
+            "cue   → Remember: the see this → do this card",
+            "ask   → Your turn: multiple choice",
+            "tap   → Your turn: tap a value in some output",
+            "sim   → Try it: the shuffle simulator",
             "",
-            "types: show · cue · ask · tap · sim"
+            "new course = a new .json file",
+            "   + its name added to courses/index.json"
           ]
         },
         {
@@ -1159,7 +1405,7 @@
               "text": "Courses are sorted by title"
             }
           ],
-          "reason": "courses.slice().reverse() copies the list and flips it, so the last file added shows first."
+          "reason": "Step 1: .slice() makes a copy of the list. Step 2: .reverse() flips it. So the last file added shows first."
         }
       ]
     },
@@ -1168,21 +1414,36 @@
       "topic": "Content and the game",
       "name": "Shuffling the options",
       "description": "A fair card shuffle",
+      "context": {
+        "situation": "In every course file, the right answer is usually written first.",
+        "problem": "If the app showed options in file order, the answer would always be A. The options need mixing, fairly.",
+        "why": "It's a classic algorithm (a step-by-step method), and a small detail that shows you thought about how people actually learn."
+      },
       "steps": [
         {
           "type": "show",
           "title": "Fisher–Yates shuffle (shuffle() in app.js)",
           "lines": [
-            "a fair way to shuffle cards",
+            "plain meaning: a fair way to shuffle cards",
             "",
-            "from the last spot down to 1:",
-            "   pick a random j from 0 to i",
-            "   swap items i and j",
+            "start at the last spot (i) and walk to spot 1.",
+            "at each spot:",
+            "   Step 1: pick a random spot j from 0 to i",
+            "   Step 2: swap the items at i and j"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Worked example",
+          "lines": [
+            "start: [A, B, C, D]   spots 0 1 2 3",
             "",
-            "[A, B, C, D]",
-            "i=3, j=1 → [A, D, C, B]",
-            "i=2, j=2 → no change",
-            "i=1, j=0 → [D, A, C, B]"
+            "i = 3: random j = 1 → swap D and B",
+            "       [A, D, C, B]",
+            "i = 2: random j = 2 → swap C with itself",
+            "       [A, D, C, B]   (no change)",
+            "i = 1: random j = 0 → swap D and A",
+            "       [D, A, C, B]   done"
           ]
         },
         {
@@ -1204,10 +1465,11 @@
               "text": "JSON can't keep an order"
             }
           ],
-          "reason": "Look at any course file: \"correct\": true is usually on the first option. Shuffling means you learn the idea, not the position."
+          "reason": "Shuffling means you learn the idea, not the position."
         },
         {
           "type": "ask",
+          "lead": "New part: when to shuffle",
           "question": "Why shuffle in initStep (when the step starts) instead of on every render?",
           "options": [
             {
@@ -1221,7 +1483,7 @@
               "text": "render can't shuffle"
             }
           ],
-          "reason": "render() runs after every tap. Shuffling there would reorder the options after every wrong answer."
+          "reason": "initStep = the function that sets up a step once. render() runs after every tap, so shuffling there would reorder the options after every wrong answer."
         },
         {
           "type": "ask",
@@ -1247,19 +1509,46 @@
       "topic": "Look and feel",
       "name": "CSS variables and themes",
       "description": "One colour, defined once",
+      "context": {
+        "situation": "In Settings you can pick Pink, Lavender or Blue, and Light, Dark or Auto. The whole app recolours instantly.",
+        "problem": "Pink is used on dozens of buttons, pills and bars. How do you change all of them at once?",
+        "why": "Themes and dark mode are expected in modern apps. This is the clean way to build them."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "CSS rule = which elements + how they look",
+            "   .btn.primary { background: pink; }",
+            "CSS variable = a named value you reuse",
+            "   --accent: #e0517f;   (#e0517f is a pink)",
+            "var(--accent) = use that named value here"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the real lines",
           "title": "Defining the pink once (styles.css)",
           "lines": [
             ":root { --accent: #e0517f; }",
+            "   ↑ :root = the whole page",
             ".btn.primary { background: var(--accent); }",
             "",
-            "dark mode swaps the values, not the rules:",
-            ":root[data-theme=\"dark\"] { --accent: #ec6e96; }",
-            "",
-            "colour themes work the same way:",
-            "<html data-accent=\"lavender\">"
+            "dark mode swaps the value, not the rules:",
+            ":root[data-theme=\"dark\"] { --accent: #ec6e96; }"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Picking Lavender, step by step",
+          "lines": [
+            "Step 1: you tap Lavender in Settings",
+            "Step 2: applyTheme() writes data-accent=\"lavender\"",
+            "        onto the page's <html> tag",
+            "Step 3: a CSS rule for data-accent=\"lavender\"",
+            "        sets --accent to a purple",
+            "Step 4: every var(--accent) turns purple at once"
           ]
         },
         {
@@ -1298,7 +1587,7 @@
               "text": "Safari repaints the app"
             }
           ],
-          "reason": "The phone tells the browser which mode it's in, and that CSS rule switches the variables to the dark set."
+          "reason": "@media = a CSS rule that only applies in certain conditions. Here the condition is \"the phone is in dark mode\"."
         },
         {
           "type": "ask",
@@ -1315,7 +1604,7 @@
               "text": "It saves battery"
             }
           ],
-          "reason": "Contrast is what keeps text readable. The same pink on near-black would look dull and be harder to read."
+          "reason": "Contrast = how different two colours look. The same deep pink on near-black would look dull and be harder to read."
         }
       ]
     },
@@ -1324,15 +1613,30 @@
       "topic": "Look and feel",
       "name": "Fitting the screen",
       "description": "No scrolling to find Continue",
+      "context": {
+        "situation": "On your laptop, the Watch box had a sideways scrollbar and the buttons were cut off at the bottom.",
+        "problem": "Make every step fit the screen, keep the buttons visible, and stop wide tables from scrolling sideways.",
+        "why": "Layout bugs are what users notice first. This is a real bug you reported and I fixed, a good story for an interview."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Three words first",
+          "lines": [
+            "dvh = 1% of the visible screen height",
+            "   100dvh = exactly the screen's height",
+            "flex column = CSS that stacks boxes top to bottom",
+            "   and decides which ones stretch or shrink"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: keeping the buttons on screen",
           "title": "Locked to the phone's height (styles.css)",
           "lines": [
             "#app.fit { height: 100dvh; }",
-            "   dvh = the visible screen height",
             "",
-            "a column, top to bottom:",
+            "a flex column, top to bottom:",
             "   top bar   fixed size",
             "   card      shrinks; scrolls inside if needed",
             "   buttons   fixed, always at the bottom"
@@ -1340,14 +1644,17 @@
         },
         {
           "type": "show",
+          "lead": "New part: fixing the sideways scrollbar",
           "title": "Shrinking wide tables (fitLines, simplified)",
           "lines": [
-            "size = 14",
-            "while (too wide && size > 11.5)",
-            "   size = size − 0.5",
-            "still too wide? → wrap each row under column 2",
+            "clientWidth = how wide the box is",
+            "scrollWidth = how wide the content inside it is",
             "",
-            "too wide = scrollWidth > clientWidth"
+            "Step 1: start at font size 14",
+            "Step 2: scrollWidth > clientWidth (too wide)?",
+            "        → size − 0.5, check again",
+            "Step 3: stop at 11.5. Still too wide?",
+            "        → wrap each row under its 2nd column"
           ]
         },
         {
@@ -1369,7 +1676,7 @@
               "text": "The font hasn't loaded"
             }
           ],
-          "reason": "clientWidth = how wide the box is. scrollWidth = how wide the content inside it is. Bigger content means it would scroll sideways."
+          "reason": "Bigger content than box means it would scroll sideways, so the app shrinks the font."
         },
         {
           "type": "ask",
@@ -1386,7 +1693,7 @@
               "text": "It's faster to type"
             }
           ],
-          "reason": "One change in app.js, sentences(), fixed every long question at once, and AI-written courses don't have to remember the format."
+          "reason": "One function, sentences(), splits long text at each full stop, so every long question became bullets at once."
         },
         {
           "type": "ask",
@@ -1403,7 +1710,7 @@
               "text": "CSS can't shrink text"
             }
           ],
-          "reason": "That trade-off is in your README. The fix was to keep your place when you answer, and to glide down to the explanation."
+          "reason": "That trade-off is in your README. The fix was to keep your place when you answer, and glide down to the explanation."
         }
       ]
     },
@@ -1412,12 +1719,26 @@
       "topic": "Defend it",
       "name": "Why it works this way",
       "description": "Product decisions",
+      "context": {
+        "situation": "You're in an interview, or showing Study to someone. They ask, \"Why did you build it like this?\"",
+        "problem": "You need to explain each feature as an answer to a real problem, not just list what it does.",
+        "why": "Product thinking is your strength. This level turns the app's features into answers you can give."
+      },
       "steps": [
         {
           "type": "show",
+          "title": "Two words first",
+          "lines": [
+            "product decision = choosing what to build, and why",
+            "trade-off = what you gave up to get something"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: your app's answers",
           "title": "Every feature answers one problem",
           "lines": [
-            "problem: putting off hard courses",
+            "the problem: putting off hard courses",
             "",
             "\"Just one level · about 3 min\"",
             "   → makes starting small",
@@ -1484,11 +1805,12 @@
               "text": "Nobody likes notifications"
             }
           ],
-          "reason": "A reminder after you've already studied is annoying, and on a static site there's no server to send it."
+          "reason": "Push reminder = a notification sent to your phone. A reminder after you've already studied is annoying, and a static site has no server to send one."
         },
         {
           "type": "ask",
-          "question": "Which is the best way to answer \"why did you build this?\"",
+          "lead": "New part: putting it together",
+          "question": "Which is the best way to answer \"Why did you build this?\"",
           "options": [
             {
               "text": "I procrastinate on hard courses, so I designed every screen to make starting easier",
@@ -1501,7 +1823,7 @@
               "text": "Study apps are popular"
             }
           ],
-          "reason": "Lead with the real problem. Each feature then becomes evidence of product thinking, not just a list of things it does."
+          "reason": "Lead with the real problem. Each feature then becomes evidence of product thinking, not just a list."
         }
       ]
     },
@@ -1510,17 +1832,32 @@
       "topic": "Defend it",
       "name": "How I know it works",
       "description": "Testing like a user",
+      "context": {
+        "situation": "Every time I changed the app, I said it was tested on a phone-sized screen in light and dark mode.",
+        "problem": "How do you actually check that 300+ steps across three courses all work, without tapping through them by hand?",
+        "why": "\"How do you know it works?\" is a standard interview question. A specific answer stands out."
+      },
       "steps": [
         {
           "type": "show",
-          "title": "Automated testing with Playwright",
+          "title": "Two words first",
           "lines": [
-            "Playwright = a robot that uses a real browser",
-            "",
-            "opens the app at phone size (390 × 844)",
-            "clicks through every step of every level",
-            "checks: any errors? page scroll? sideways scroll?",
-            "takes screenshots in light and dark mode"
+            "automated test = code that checks other code",
+            "Playwright = a tool that drives a real browser,",
+            "   like a robot using the app"
+          ]
+        },
+        {
+          "type": "show",
+          "lead": "New part: the actual test",
+          "title": "What the robot does",
+          "lines": [
+            "Step 1: open the app at phone size (390 × 844)",
+            "Step 2: open every level of every course",
+            "Step 3: on each step, answer and press Continue",
+            "Step 4: check for errors, page scroll,",
+            "        and anything wider than the screen",
+            "Step 5: take screenshots in light and dark mode"
           ]
         },
         {
@@ -1542,7 +1879,7 @@
               "text": "Playwright only supports that size"
             }
           ],
-          "reason": "Bugs like the cut-off buttons only show up at real phone sizes, so that's where the tests run."
+          "reason": "390 × 844 = width × height in pixels. Bugs like the cut-off buttons only show up at real phone sizes."
         },
         {
           "type": "ask",
@@ -1559,10 +1896,11 @@
               "text": "The course file"
             }
           ],
-          "reason": "When a test fails, first check whether the test matches what the app is meant to do. Changing the app to pass a wrong test would break it."
+          "reason": "When a test fails, first check whether the test matches what the app should do. Changing the app to pass a wrong test would break it."
         },
         {
           "type": "ask",
+          "lead": "New part: saying it in an interview",
           "question": "An interviewer asks, \"How do you know it works?\" Which answer is best?",
           "options": [
             {
@@ -1576,7 +1914,7 @@
               "text": "It's hosted on GitHub"
             }
           ],
-          "reason": "Specific and checkable beats \"it seemed fine\". Mention that you also use it daily, which is real user testing."
+          "reason": "Specific and checkable beats \"it seemed fine\". Add that you use it daily, which is real user testing."
         }
       ]
     }
