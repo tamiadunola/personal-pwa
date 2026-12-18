@@ -795,6 +795,7 @@
           "title": "The plan for this level",
           "lines": [
             "A model is a rule for predicting each person's value. You judge it by how far off its predictions are.",
+            "Free recall = people study a list of words, then write down as many as they can remember with no hints. The score is the % of words they got.",
             "Example data: a free recall test (% of words remembered) for 3 sober people and 3 people who drank alcohol.",
             "This level: (1) the empty model, which ignores the groups, (2) a model that uses the groups, (3) how much better the second one does.",
             "Residual = how far off ONE prediction is. SS = the total of those misses (each one squared, then added)."
@@ -1331,6 +1332,7 @@
           "title": "The plan for this level",
           "lines": [
             "A way to get a P-value without formulas: simulate what \"no effect\" looks like.",
+            "Free recall = people study a list of words, then write down as many as they can remember with no hints. The score is the % of words they got.",
             "Example: alcohol vs sober recall. If alcohol did nothing, the group labels wouldn't matter.",
             "So you shuffle the labels many times and see how often you get a difference as big as the real one."
           ]

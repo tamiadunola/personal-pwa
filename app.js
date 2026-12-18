@@ -920,7 +920,8 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
       if (!l.topic) warnings.push(`${where}: no "topic", so it'll be grouped under "Levels".`);
       if (!Array.isArray(l.steps) || !l.steps.length) { errors.push(`${where}: no steps.`); return; }
       if (!l.steps.some((st) => st && st.type === "show")) warnings.push(`${where}: no worked example ("show" step).`);
-      if (!l.context) warnings.push(`${where}: no "context" (the Before you start screen: situation, problem, why).`);
+      const introStep = /^before you start/i.test((l.steps[0] && l.steps[0].title) || "");
+      if (!l.context && !introStep) warnings.push(`${where}: no "context" (the Before you start screen: situation, problem, why).`);
       else if (typeof l.context !== "object" || !(l.context.situation || l.context.problem || l.context.why))
         errors.push(`${where}: "context" should look like { "situation": "…", "problem": "…", "why": "…" }.`);
       l.steps.forEach((st, si) => {
@@ -1417,9 +1418,11 @@ Aim for 10 to 25 levels covering everything in the materials. If you run out of 
   // A grey box of worked-example lines. data-cols = the longest table row of
   // the whole step, so the font is sized once and doesn't jump as lines appear.
   function linesBox(visible, all, newIdx) {
-    const cols = Math.max(0, ...all.filter((l) => /\S {2,}\S/.test(l)).map((l) => l.length));
+    // Box diagrams (┌ │ └) break if a row wraps, so they're measured and shrunk like tables.
+    const diagram = all.some((l) => /^\s*[┌│├└]/.test(l));
+    const cols = Math.max(0, ...all.filter((l) => /\S {2,}\S/.test(l) || (diagram && /^\s*[┌│├└]/.test(l))).map((l) => l.length));
     // 3+ columns (regression output etc.) read badly wrapped, so they may shrink further first
-    const table = all.some((l) => (l.match(/\S {2,}(?=\S)/g) || []).length >= 2);
+    const table = diagram || all.some((l) => (l.match(/\S {2,}(?=\S)/g) || []).length >= 2);
     return `<div class="lines${table ? " table" : ""}" data-cols="${cols}">${visible
       .map((ln, k) => {
         // where the second column starts, so a wrapped row can hang under it

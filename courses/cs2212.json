@@ -1,0 +1,4144 @@
+{
+  "id": "cs2212",
+  "title": "CS 2212",
+  "description": "Software engineering: UML diagrams, estimation, testing, Git, design and process.",
+  "levels": [
+    {
+      "id": "cs2212-01",
+      "topic": "Start here",
+      "name": "What this course is about",
+      "description": "The big picture before anything else",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Software engineering = how teams plan, design, build, test and maintain software properly, instead of just coding and hoping.",
+            "This whole course follows one project from idea to finished app.",
+            "This level gives you the map, so every other level has somewhere to fit."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The life of a software project",
+          "lines": [
+            "1 · REQUIREMENTS: find out what users need",
+            "   (use case diagrams, user stories)",
+            "2 · PLANNING: how big, how long, how much $",
+            "   (estimation, Gantt charts)",
+            "3 · DESIGN: plan the structure before coding",
+            "   (class diagrams, activity diagrams, wireframes, architecture)",
+            "4 · CONSTRUCTION: write the code",
+            "   (Java, Git to save and share it, Javadoc to document it)",
+            "5 · TESTING: find the bugs",
+            "   (JUnit, flow graphs, cyclomatic complexity, reviews)",
+            "6 · DEPLOYMENT: deliver it to users",
+            "---",
+            "A PROCESS MODEL is the plan for the order you do these in.",
+            "Waterfall does them once, in order. Agile (Scrum) repeats them in short loops."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Stakeholder = anyone affected by the software: users, clients, the team, the boss.",
+            "UML = Unified Modeling Language. A standard set of diagram symbols everyone uses (use case, activity and class diagrams are all UML).",
+            "Work product = anything the team produces: a document, a diagram, code, test results.",
+            "Requirement = something the software must do, or a quality it must have.",
+            "Module / component = one separate piece of a program.",
+            "Iterative = done in repeated rounds, each one improving the last."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "What the final looks like",
+          "lines": [
+            "Multiple choice + written / diagram questions.",
+            "Your prof said the written ones can be any of these 10:",
+            "1 use case diagrams      2 activity diagrams",
+            "3 class diagrams         4 JUnit tests",
+            "5 Git commands           6 cyclomatic complexity",
+            "7 flow graphs            8 wireframes",
+            "9 review metrics         10 project estimation",
+            "---",
+            "Levels go in that order of importance: the written topics first, then the multiple choice vocab."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Requirements → planning → design → code → test → deploy. Every topic fits in one of these."
+        },
+        {
+          "type": "ask",
+          "question": "A team draws a class diagram before writing any code. Which stage is that?",
+          "options": [
+            {
+              "text": "Design",
+              "correct": true
+            },
+            {
+              "text": "Testing"
+            },
+            {
+              "text": "Deployment"
+            }
+          ],
+          "reason": "Diagrams that plan the code's structure are design."
+        },
+        {
+          "type": "ask",
+          "question": "Writing JUnit tests belongs to which stage?",
+          "options": [
+            {
+              "text": "Requirements"
+            },
+            {
+              "text": "Testing",
+              "correct": true
+            },
+            {
+              "text": "Planning"
+            }
+          ],
+          "reason": "JUnit checks that the code works."
+        },
+        {
+          "type": "ask",
+          "question": "Estimating how many months a project will take is…",
+          "options": [
+            {
+              "text": "Planning",
+              "correct": true
+            },
+            {
+              "text": "Construction"
+            },
+            {
+              "text": "Design"
+            }
+          ],
+          "reason": "Estimation and Gantt charts are planning."
+        },
+        {
+          "type": "ask",
+          "question": "What is UML?",
+          "options": [
+            {
+              "text": "A programming language"
+            },
+            {
+              "text": "A testing tool"
+            },
+            {
+              "text": "A standard set of diagram symbols for software",
+              "correct": true
+            }
+          ],
+          "reason": "Use case, activity and class diagrams are all UML."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-02",
+      "topic": "Written: calculations",
+      "name": "Estimation: expected LOC",
+      "description": "The (opt + 4 × likely + pess) ÷ 6 formula",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Before a team builds software, the boss asks: how big will it be, how long will it take, and what will it cost?",
+            "Nobody knows exactly, so for each feature the team gives three guesses: best case, most likely, worst case.",
+            "This level: turning those three guesses into one number. It's on your final (project estimation, written topic 10).",
+            "LOC = lines of code (how big the program is)."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: PLANNING. Before building, the team estimates size.",
+            "Optimistic = best-case guess. Pessimistic = worst-case guess. Most likely = realistic guess.",
+            "Function (in estimation) = one feature of the app, like Login or Search. Each gets its own row."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The formula, with a real row",
+          "lines": [
+            "Expected LOC = (optimistic + 4 × most likely + pessimistic) ÷ 6",
+            "",
+            "Why ×4? Most likely counts 4 times as much as the extremes.",
+            "Why ÷6? The weights are 1 + 4 + 1 = 6.",
+            "---",
+            "Row from your midterm practice: 180, 240, 360",
+            "Step 1 · 4 × 240 = 960",
+            "Step 2 · 180 + 960 + 360 = 1500",
+            "Step 3 · 1500 ÷ 6 = 250 LOC",
+            "---",
+            "Then add every row's answer for the total size.",
+            "Round each row FIRST if the question says to, then add the rounded rows."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Three guesses? Middle one × 4, add the other two, divide by 6."
+        },
+        {
+          "type": "ask",
+          "question": "Login and account setup: optimistic 100, most likely 150, pessimistic 260. What's the first move?",
+          "options": [
+            {
+              "text": "4 × 150 = 600",
+              "correct": true
+            },
+            {
+              "text": "100 + 150 + 260 = 510"
+            },
+            {
+              "text": "260 − 100 = 160"
+            }
+          ],
+          "reason": "The most likely value gets multiplied by 4 first."
+        },
+        {
+          "type": "ask",
+          "question": "Next: 100 + 600 + 260 = 960. What's the expected LOC?",
+          "options": [
+            {
+              "text": "960 ÷ 3 = 320"
+            },
+            {
+              "text": "960 ÷ 4 = 240"
+            },
+            {
+              "text": "960 ÷ 6 = 160",
+              "correct": true
+            }
+          ],
+          "reason": "Always divide by 6, because the weights add to 6."
+        },
+        {
+          "type": "ask",
+          "question": "Course search: 200, 280, 440. Expected LOC to the nearest whole number?",
+          "options": [
+            {
+              "text": "(200 + 1120 + 440) ÷ 4 = 440"
+            },
+            {
+              "text": "(200 + 1120 + 440) ÷ 6 = 293.3 → 293",
+              "correct": true
+            },
+            {
+              "text": "(200 + 280 + 440) ÷ 3 = 307"
+            }
+          ],
+          "reason": "4 × 280 = 1120, the sum is 1760, and 1760 ÷ 6 = 293.3."
+        },
+        {
+          "type": "ask",
+          "question": "Rows came out 160, 293 and 140. What's the total size?",
+          "options": [
+            {
+              "text": "593 LOC",
+              "correct": true
+            },
+            {
+              "text": "293 LOC"
+            },
+            {
+              "text": "197.7 LOC"
+            }
+          ],
+          "reason": "Total size = add the rounded rows: 160 + 293 + 140 = 593."
+        },
+        {
+          "type": "ask",
+          "question": "Your prof's 3D geometry example: 4600, 6900, 8600. Expected LOC?",
+          "options": [
+            {
+              "text": "6700"
+            },
+            {
+              "text": "20100"
+            },
+            {
+              "text": "6800",
+              "correct": true
+            }
+          ],
+          "reason": "(4600 + 27600 + 8600) ÷ 6 = 40800 ÷ 6 = 6800."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-03",
+      "topic": "Written: calculations",
+      "name": "Estimation: effort and cost",
+      "description": "Person-months, cost, reconciling",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "You now have a total size in LOC. The boss still wants two things: how long, and how much money.",
+            "Person-month = one person working full time for one month.",
+            "Burdened rate = what one person-month costs the company (salary plus benefits, office and so on).",
+            "This level: size → person-months → dollars, plus combining two different estimates."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: PLANNING, right after the size estimate.",
+            "Productivity = how many LOC the team writes per person-month (from past projects).",
+            "Estimation method = a way to estimate. LOC-based uses lines of code. FP-based uses function points (another way to measure size by counting features). Process-based estimates effort for each stage. Using several and comparing = reconciling."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The chain, from your midterm practice",
+          "lines": [
+            "Total size: 1340 LOC",
+            "Team writes 375 LOC per person-month",
+            "",
+            "Step 1 · Effort = size ÷ productivity",
+            "1340 ÷ 375 = 3.57 → round to 4 person-months",
+            "Step 2 · Cost = person-months × rate",
+            "4 × $6,250 = $25,000",
+            "---",
+            "Rounding trap: use the ROUNDED 4 in the cost, when the question says to round.",
+            "Unrounded 3.57 × 6,250 = $22,333, which loses the mark."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Reconciling: when methods disagree",
+          "lines": [
+            "Three methods gave 8, 12 and 24 person-months.",
+            "Use the same formula: smallest = optimistic, middle = most likely, biggest = pessimistic",
+            "(8 + 4 × 12 + 24) ÷ 6 = 80 ÷ 6 = 13.3 → 13",
+            "---",
+            "Why might estimates disagree a lot?",
+            "1) the scope was misunderstood, or",
+            "2) the productivity data doesn't fit this project"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "LOC ÷ LOC-per-month = person-months. Round. × rate = cost."
+        },
+        {
+          "type": "ask",
+          "question": "593 LOC, and the team writes 200 LOC per person-month. Person-months (rounded)?",
+          "options": [
+            {
+              "text": "200 ÷ 593 = 0.34"
+            },
+            {
+              "text": "593 ÷ 200 = 2.965 → 3",
+              "correct": true
+            },
+            {
+              "text": "593 × 200 = 118,600"
+            }
+          ],
+          "reason": "Effort = size ÷ productivity."
+        },
+        {
+          "type": "ask",
+          "question": "The rate is $7,000 per person-month. What's the labour cost?",
+          "options": [
+            {
+              "text": "3 × $7,000 = $21,000",
+              "correct": true
+            },
+            {
+              "text": "2.965 × $7,000 = $20,755"
+            },
+            {
+              "text": "593 × $7,000"
+            }
+          ],
+          "reason": "Use the rounded person-months, like the practice does."
+        },
+        {
+          "type": "ask",
+          "question": "Your prof's CAD example: 33,200 LOC at 620 LOC/person-month ≈ 54 person-months, at $8,000 each. Cost?",
+          "options": [
+            {
+              "text": "$265,600"
+            },
+            {
+              "text": "$54,000"
+            },
+            {
+              "text": "$432,000",
+              "correct": true
+            }
+          ],
+          "reason": "54 × 8,000 = 432,000."
+        },
+        {
+          "type": "ask",
+          "question": "LOC-based gave 54, FP-based 56, process-based 46 person-months. Reconciled estimate?",
+          "options": [
+            {
+              "text": "(46 + 4 × 56 + 54) ÷ 6 = 54"
+            },
+            {
+              "text": "(46 + 4 × 54 + 56) ÷ 6 = 53",
+              "correct": true
+            },
+            {
+              "text": "(54 + 56 + 46) ÷ 3 = 52"
+            }
+          ],
+          "reason": "The middle value (54) gets the ×4. 318 ÷ 6 = 53."
+        },
+        {
+          "type": "ask",
+          "question": "Two estimates come out wildly different. A likely reason?",
+          "options": [
+            {
+              "text": "The scope was misunderstood",
+              "correct": true
+            },
+            {
+              "text": "The team used too many methods"
+            },
+            {
+              "text": "The formula divides by 6"
+            }
+          ],
+          "reason": "From the slides: misunderstood scope, or productivity data that doesn't fit."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-04",
+      "topic": "Written: calculations",
+      "name": "Review metrics",
+      "description": "Error density and effort saved (written topic 9)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Before testing, teams hold reviews: people read a work product (like UML diagrams) to find mistakes early.",
+            "Finding a mistake in a review is much cheaper than finding it later in testing.",
+            "This level: two small calculations your prof put on his final practice. How many errors to expect, and how much effort a review saves.",
+            "WPS = work product size (number of pages, diagrams or lines)."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: TESTING (quality checking before real testing).",
+            "Review = a meeting where people read a work product to find mistakes.",
+            "Minor error = small fix. Major error = big fix.",
+            "Person-hour = one person working for one hour.",
+            "Density = how many per unit, like errors per diagram."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The formulas",
+          "lines": [
+            "Err_tot = minor errors + major errors",
+            "Error density = Err_tot ÷ WPS",
+            "Expected errors = density × new size",
+            "Effort saved per error = testing effort − review effort",
+            "Total saved = errors × saved per error",
+            "---",
+            "Your prof's activity:",
+            "25 minor + 15 major in 20 diagrams",
+            "Err_tot = 40",
+            "Density = 40 ÷ 20 = 2 per diagram",
+            "Next model has 30 diagrams → 2 × 30 = 60 errors",
+            "---",
+            "Review costs 10 person-hours per error, testing 50",
+            "Saved per error = 50 − 10 = 40",
+            "Total = 60 × 40 = 2,400 person-hours"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Density = errors ÷ size. Saved = (testing − review) × errors."
+        },
+        {
+          "type": "ask",
+          "question": "His final practice: 27 minor and 3 major errors in 5 UML diagrams. What's Err_tot?",
+          "options": [
+            {
+              "text": "24"
+            },
+            {
+              "text": "8"
+            },
+            {
+              "text": "30",
+              "correct": true
+            }
+          ],
+          "reason": "Total errors = minor + major = 27 + 3."
+        },
+        {
+          "type": "ask",
+          "question": "What's the error density?",
+          "options": [
+            {
+              "text": "30 × 5 = 150"
+            },
+            {
+              "text": "30 ÷ 5 = 6 errors per diagram",
+              "correct": true
+            },
+            {
+              "text": "5 ÷ 30 = 0.17"
+            }
+          ],
+          "reason": "Density = Err_tot ÷ WPS, and WPS here is the 5 diagrams."
+        },
+        {
+          "type": "ask",
+          "question": "The next model has 10 diagrams. How many errors do you expect?",
+          "options": [
+            {
+              "text": "6 × 10 = 60",
+              "correct": true
+            },
+            {
+              "text": "30 + 10 = 40"
+            },
+            {
+              "text": "10 ÷ 6 = 1.7"
+            }
+          ],
+          "reason": "Expected errors = density × new size."
+        },
+        {
+          "type": "ask",
+          "question": "Fixing an error costs 5 person-hours in a review and 15 in testing. Total saved on 60 errors?",
+          "options": [
+            {
+              "text": "15 × 60 = 900"
+            },
+            {
+              "text": "(15 + 5) × 60 = 1,200"
+            },
+            {
+              "text": "(15 − 5) × 60 = 600 person-hours",
+              "correct": true
+            }
+          ],
+          "reason": "Saved per error = 15 − 5 = 10, times 60 errors."
+        },
+        {
+          "type": "ask",
+          "question": "He marks only the answer box. What should you write there?",
+          "options": [
+            {
+              "text": "Nothing, he reads the work"
+            },
+            {
+              "text": "The final number",
+              "correct": true
+            },
+            {
+              "text": "The formula only"
+            }
+          ],
+          "reason": "From his practice notes: write the final number in the box."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-05",
+      "topic": "Written: calculations",
+      "name": "Cyclomatic complexity",
+      "description": "Count decisions, add 1 (written topic 6)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "When testing code, you want to test every route the code can take.",
+            "Cyclomatic complexity V(G) is a number that says how many independent routes (paths) there are. It tells you how many tests you need at minimum.",
+            "This level: the quick way to find it, by counting decisions. Next level does it with a flow graph."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: TESTING. White-box testing, where you look at the code itself.",
+            "Path = one route through the code from start to end.",
+            "Independent path = a path that goes through at least one part no earlier path did.",
+            "Basis set = the smallest group of independent paths that covers every line. Its size = V(G).",
+            "Short-circuit = Java stops checking an && as soon as one half is false."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Quick method: decisions + 1",
+          "lines": [
+            "A decision = any place the code picks between two ways:",
+            "if, while, for, each case of a switch",
+            "",
+            "V(G) = number of decisions + 1",
+            "---",
+            "The trap: && and || count as TWO decisions.",
+            "if (x > 0 && y > 0) checks x first. If x fails, it never checks y.",
+            "So it's two separate yes/no questions.",
+            "---",
+            "Example:",
+            "if (x > 0 && y > 0) {a} else {b}  → 2 decisions",
+            "while (i < n) {c; i++}            → 1 decision",
+            "Total 3 → V(G) = 3 + 1 = 4"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Count every if, while, for, case. && and || add one more each. Then + 1."
+        },
+        {
+          "type": "ask",
+          "question": "How many decisions in: if (a > 5) { x } else { y }?",
+          "options": [
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "0"
+            }
+          ],
+          "reason": "One if = one decision. else doesn't add one."
+        },
+        {
+          "type": "ask",
+          "question": "So what's V(G) for that code?",
+          "options": [
+            {
+              "text": "1"
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "2",
+              "correct": true
+            }
+          ],
+          "reason": "Decisions + 1 = 1 + 1 = 2. Two paths: the if side and the else side."
+        },
+        {
+          "type": "ask",
+          "question": "How many decisions in: if (a > 0 || b > 0) { x }?",
+          "options": [
+            {
+              "text": "3"
+            },
+            {
+              "text": "2",
+              "correct": true
+            },
+            {
+              "text": "1"
+            }
+          ],
+          "reason": "|| makes two separate checks, so two decisions."
+        },
+        {
+          "type": "ask",
+          "question": "Code: one while loop with an if inside it, and the if uses &&. What's V(G)?",
+          "options": [
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "2"
+            }
+          ],
+          "reason": "while = 1, if with && = 2, so 3 decisions + 1 = 4."
+        },
+        {
+          "type": "ask",
+          "question": "V(G) = 4. What does that tell you?",
+          "options": [
+            {
+              "text": "The code has 4 lines"
+            },
+            {
+              "text": "The code has 4 bugs"
+            },
+            {
+              "text": "The basis set has 4 independent paths, so at least 4 test cases",
+              "correct": true
+            }
+          ],
+          "reason": "V(G) = the number of independent paths to test."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-06",
+      "topic": "Written: calculations",
+      "name": "Flow graphs",
+      "description": "Draw nodes and arrows, then E − N + 2 (written topic 7)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "A flow graph is a picture of code: circles (nodes) for chunks of code, arrows (edges) for where the code can go next.",
+            "Your prof can ask you to draw one and find V(G) from it.",
+            "This level: his continueRace() example, built one arrow at a time, then the three ways to get V(G).",
+            "Predicate node = a node with 2 arrows out (a decision)."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: TESTING, the picture you use to get V(G).",
+            "Node = a circle standing for a chunk of code.",
+            "Edge = an arrow from one node to the next.",
+            "Region = an area enclosed by edges in the drawing, plus the outside area."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Rules for drawing",
+          "lines": [
+            "One node per decision.",
+            "a && b → TWO nodes (a, then b).",
+            "Loops: an arrow goes back up to the while test.",
+            "Every decision node has 2 arrows out.",
+            "---",
+            "Three ways to get V(G), all give the same answer:",
+            "1) count the regions (the outside counts as 1)",
+            "2) E − N + 2   (edges − nodes + 2)",
+            "3) P + 1       (predicate nodes + 1)"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "His code, by node",
+          "lines": [
+            "1  setup lines",
+            "2  while (carFuel > 0)",
+            "3  update speed and fuel, then test carSpeed > 150",
+            "4  test carFuel > 0   (2nd half of the &&)",
+            "5  wonLaps++",
+            "6  laps++",
+            "7  if (wonLaps > 3)",
+            "8  returnVal = \"You won\"",
+            "9  returnVal = \"You lost\"",
+            "10 return returnVal"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Decision node = 2 arrows out. V(G) = E − N + 2 or decisions + 1."
+        },
+        {
+          "type": "ask",
+          "question": "Node 2 is the while test. Where do its two arrows go?",
+          "options": [
+            {
+              "text": "2 → 10 only"
+            },
+            {
+              "text": "2 → 3 (fuel left, enter loop) and 2 → 7 (no fuel, leave loop)",
+              "correct": true
+            },
+            {
+              "text": "2 → 3 and 2 → 4"
+            }
+          ],
+          "reason": "A while has two exits: into the loop body, or past the loop.",
+          "lines": [
+            "1 → 2"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Node 3 tests carSpeed > 150. If it's false, the && fails right away. Where does that arrow go?",
+          "options": [
+            {
+              "text": "3 → 6 (skip to laps++)",
+              "correct": true
+            },
+            {
+              "text": "3 → 4"
+            },
+            {
+              "text": "3 → 5"
+            }
+          ],
+          "reason": "Short-circuit: if the first half is false, the second half (node 4) never runs.",
+          "lines": [
+            "1 → 2",
+            "2 → 3   2 → 7",
+            "3 → 4 (true)"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Node 4 tests carFuel > 0. Its two arrows?",
+          "options": [
+            {
+              "text": "4 → 2 and 4 → 7"
+            },
+            {
+              "text": "4 → 10 only"
+            },
+            {
+              "text": "4 → 5 (true) and 4 → 6 (false)",
+              "correct": true
+            }
+          ],
+          "reason": "Both halves true → wonLaps++ (5). Otherwise straight to laps++ (6).",
+          "lines": [
+            "1 → 2",
+            "2 → 3   2 → 7",
+            "3 → 4   3 → 6"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "After laps++ (node 6), where does the code go?",
+          "options": [
+            {
+              "text": "6 → 10"
+            },
+            {
+              "text": "6 → 2 (back to the while test)",
+              "correct": true
+            },
+            {
+              "text": "6 → 7"
+            }
+          ],
+          "reason": "It's the end of the loop body, so it goes back to check the loop condition.",
+          "lines": [
+            "1 → 2",
+            "2 → 3   2 → 7",
+            "3 → 4   3 → 6",
+            "4 → 5   4 → 6",
+            "5 → 6"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "The finished graph has 13 edges and 10 nodes. What's V(G)?",
+          "options": [
+            {
+              "text": "13 − 10 + 2 = 5",
+              "correct": true
+            },
+            {
+              "text": "13 + 10 = 23"
+            },
+            {
+              "text": "13 − 10 = 3"
+            }
+          ],
+          "reason": "E − N + 2.",
+          "lines": [
+            "1→2  2→3  2→7  3→4  3→6",
+            "4→5  4→6  5→6  6→2",
+            "7→8  7→9  8→10  9→10"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Check with predicates: which nodes have 2 arrows out?",
+          "options": [
+            {
+              "text": "2 and 7, so 2 + 1 = 3"
+            },
+            {
+              "text": "all 10"
+            },
+            {
+              "text": "2, 3, 4 and 7, so 4 + 1 = 5",
+              "correct": true
+            }
+          ],
+          "reason": "The while, both halves of the &&, and the final if. All three methods give 5."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-07",
+      "topic": "Written: diagrams",
+      "name": "Use case diagrams: the symbols",
+      "description": "Actors, ovals, the box, the lines (written topic 1)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "A use case diagram answers one question: who can do what with this system?",
+            "It's like a table of contents for the system. It doesn't show HOW anything works, only who uses which feature.",
+            "This level: the 5 symbols. You'll learn each one, then point them out in a real diagram. You build one yourself in the next level."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: REQUIREMENTS. Shows what users need to be able to do.",
+            "Actor = a ROLE that uses the system (Staff, Doctor), or an outside system (Payment Gateway).",
+            "Use case = one thing a user can do with the system.",
+            "Inherit = get everything the parent has."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The pieces",
+          "lines": [
+            "How diagrams look in this app:",
+            "Staff (actor)         a person or outside system",
+            "( Book Appointment )  a use case (an oval)",
+            "────                  solid line",
+            "┈┈┈>                  dashed arrow",
+            "──▷                   arrow with a hollow triangle"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "What each symbol means",
+          "lines": [
+            "ACTOR (stick figure): outside the system. A person or an outside system, like a Payment Gateway API.",
+            "USE CASE (oval): something the system lets you do. Named with a verb: Book Appointment.",
+            "SYSTEM BOUNDARY (big rectangle): holds all the ovals, labelled with the system name. Actors stay OUTSIDE it.",
+            "---",
+            "ASSOCIATION (solid line): actor ──── oval. This actor uses this feature.",
+            "GENERALIZATION (──▷): child actor ──▷ parent actor. The child can do everything the parent can, plus more."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Who = stick figure outside the box. What = oval inside the box. Uses = solid line."
+        },
+        {
+          "type": "tap",
+          "question": "Tap the actor.",
+          "output": "┌ BookCritique ─────────────┐\n│  ( Write Review )         │\n└───────────────────────────┘\n[[Regular User]] ──── [[( Write Review )]]",
+          "answer": "Regular User",
+          "reason": "Actors are the people or systems outside the box."
+        },
+        {
+          "type": "tap",
+          "question": "Tap the use case.",
+          "output": "[[Regular User]] ──── [[( Purchase Book )]]",
+          "answer": "( Purchase Book )",
+          "reason": "Use cases are ovals: things you can do."
+        },
+        {
+          "type": "ask",
+          "question": "\"Premium Users can do everything regular users can.\" Which symbol shows this?",
+          "options": [
+            {
+              "text": "An include arrow"
+            },
+            {
+              "text": "Generalization: Premium User ──▷ Regular User",
+              "correct": true
+            },
+            {
+              "text": "A solid line from Premium User to every use case"
+            }
+          ],
+          "reason": "Child ──▷ parent means the child inherits everything. Don't redraw the shared lines."
+        },
+        {
+          "type": "ask",
+          "question": "Which way does the hollow triangle point?",
+          "options": [
+            {
+              "text": "At the parent (Regular User)",
+              "correct": true
+            },
+            {
+              "text": "At the child (Premium User)"
+            },
+            {
+              "text": "At the use case"
+            }
+          ],
+          "reason": "The triangle always points to the more general one."
+        },
+        {
+          "type": "ask",
+          "question": "Where does the Payment Gateway API go?",
+          "options": [
+            {
+              "text": "Inside the box, as an oval"
+            },
+            {
+              "text": "It isn't drawn"
+            },
+            {
+              "text": "Outside the box, as an actor",
+              "correct": true
+            }
+          ],
+          "reason": "Outside systems are actors too."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-08",
+      "topic": "Written: diagrams",
+      "name": "Use case diagrams: include and extend",
+      "description": "Build ClinicBook one sentence at a time",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Sometimes one use case always needs another one, and sometimes it optionally adds one.",
+            "UML has two dashed arrows for this: <<include>> and <<extend>>. They're the most common mistake on this question.",
+            "This level: learn the difference, then build your prof-style practice question (ClinicBook) sentence by sentence. The diagram grows on screen as you answer."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Base use case = the main one (Book Appointment).",
+            "<<include>> and <<extend>> are labels written on dashed arrows.",
+            "Optional = sometimes happens, not always."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Include vs extend",
+          "lines": [
+            "<<include>> = ALWAYS needed",
+            "\"Booking ALWAYS requires checking availability\"",
+            "( Book Appointment ) ┈include┈> ( Check Availability )",
+            "Arrow goes FROM the base TO the part it needs.",
+            "---",
+            "<<extend>> = OPTIONAL extra, and can be done on its own",
+            "\"Viewing help is OPTIONAL while booking\"",
+            "( View Help ) ┈extend┈> ( Book Appointment )",
+            "Arrow goes FROM the optional one TO the base.",
+            "---",
+            "Memory trick:",
+            "include = required, points to the needed part",
+            "extend = optional, points back to the base"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "\"Always requires\" = include (base → part). \"Optional\" = extend (extra → base)."
+        },
+        {
+          "type": "ask",
+          "question": "\"Staff members can book appointments and view the schedule.\" What do you draw?",
+          "options": [
+            {
+              "text": "Staff inside the box"
+            },
+            {
+              "text": "Staff ──── ( Book Appointment ) and Staff ──── ( View Schedule )",
+              "correct": true
+            },
+            {
+              "text": "Staff ──▷ ( Book Appointment )"
+            }
+          ],
+          "reason": "An actor using a feature = a solid line to the oval.",
+          "lines": [
+            "┌ ClinicBook ─┐",
+            "│             │",
+            "└─────────────┘"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "\"Doctors can do everything staff can, and can also write prescriptions.\" What do you add?",
+          "options": [
+            {
+              "text": "Doctor ──▷ Staff, and Doctor ──── ( Write Prescription )",
+              "correct": true
+            },
+            {
+              "text": "Doctor ──── every use case"
+            },
+            {
+              "text": "Doctor ┈include┈> Staff"
+            }
+          ],
+          "reason": "Generalization gives Doctor all of Staff's features. Only draw the extra one.",
+          "lines": [
+            "┌ ClinicBook ──────────┐",
+            "│ ( Book Appointment ) │",
+            "│ ( View Schedule )    │",
+            "└──────────────────────┘",
+            "Staff ──── both ovals"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "\"Booking an appointment always requires checking the doctor's availability.\" Which arrow?",
+          "options": [
+            {
+              "text": "( Check Availability ) ┈extend┈> ( Book Appointment )"
+            },
+            {
+              "text": "Staff ──── ( Check Availability )"
+            },
+            {
+              "text": "( Book Appointment ) ┈include┈> ( Check Availability )",
+              "correct": true
+            }
+          ],
+          "reason": "Always needed = include, from the base to the part.",
+          "lines": [
+            "┌ ClinicBook ────────────┐",
+            "│ ( Book Appointment )   │",
+            "│ ( View Schedule )      │",
+            "│ ( Write Prescription ) │",
+            "└────────────────────────┘",
+            "Staff ──── Book, View Schedule",
+            "Doctor ──▷ Staff",
+            "Doctor ──── Write Prescription"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "\"Viewing the help page is optional while booking, and staff can also open it on its own.\" What do you add?",
+          "options": [
+            {
+              "text": "Nothing, help pages aren't drawn"
+            },
+            {
+              "text": "( View Help ) ┈extend┈> ( Book Appointment ), plus Staff ──── ( View Help )",
+              "correct": true
+            },
+            {
+              "text": "( Book Appointment ) ┈include┈> ( View Help )"
+            }
+          ],
+          "reason": "Optional and usable alone = extend, pointing back to the base. Since staff can open it alone, they also get a solid line.",
+          "lines": [
+            "... same as before, plus:",
+            "( Book Appointment ) ┈include┈> ( Check Availability )"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "A classmate draws Process Payment with no arrow to Purchase Book, but payment only ever happens during a purchase. What's missing?",
+          "options": [
+            {
+              "text": "( Purchase Book ) ┈include┈> ( Process Payment )",
+              "correct": true
+            },
+            {
+              "text": "( Process Payment ) ┈extend┈> ( Purchase Book )"
+            },
+            {
+              "text": "A generalization arrow"
+            }
+          ],
+          "reason": "Always part of purchasing = include, from Purchase Book to Process Payment."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-09",
+      "topic": "Written: diagrams",
+      "name": "Activity diagrams: the rules",
+      "description": "Start, actions, decisions, end (written topic 2)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "An activity diagram is a flowchart of the steps someone takes, like withdrawing cash or borrowing a library book.",
+            "Your prof marks it with a checklist, so knowing the rules earns marks even if your drawing is messy.",
+            "This level: the symbols and his marking rules. Next level you build one."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: REQUIREMENTS or DESIGN. Shows the steps of a process in order.",
+            "Node = any symbol in the diagram.",
+            "Guard = the condition written on an arrow, like [valid].",
+            "Concurrent = happening at the same time."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The pieces",
+          "lines": [
+            "How activity diagrams look in this app:",
+            "●           start (initial node)",
+            "[ Action ]  a rounded box, named with a verb",
+            "◇ Question? a decision diamond",
+            "[label]     a guard on an arrow out of a diamond",
+            "↓  →        flow arrows",
+            "◉           end (final node)"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "His marking checklist",
+          "lines": [
+            "✓ exactly ONE start node (●)",
+            "✓ at least one end node (◉), more is fine",
+            "✓ actions named with a verb: \"Enter PIN\", not \"PIN\"",
+            "✓ every arrow OUT of a diamond has a label in [ ]",
+            "✓ arrows show direction",
+            "---",
+            "Labels (guards) go on the arrows, never inside the diamond.",
+            "Only arrows leaving a decision need labels.",
+            "---",
+            "Two extras to recognize:",
+            "FORK (a thick bar): ALL branches run at the same time",
+            "DECISION (◇): only ONE branch is taken",
+            "JOIN waits for ALL branches. MERGE continues as soon as one arrives."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "One ●, verb names, a [label] on every arrow out of ◇, at least one ◉."
+        },
+        {
+          "type": "ask",
+          "question": "How many start nodes can a diagram have?",
+          "options": [
+            {
+              "text": "At least two"
+            },
+            {
+              "text": "One per decision"
+            },
+            {
+              "text": "At most one",
+              "correct": true
+            }
+          ],
+          "reason": "From his slides: at most one initial node."
+        },
+        {
+          "type": "ask",
+          "question": "Which action name would lose a mark?",
+          "options": [
+            {
+              "text": "[ Dispense cash ]"
+            },
+            {
+              "text": "[ Card ]",
+              "correct": true
+            },
+            {
+              "text": "[ Insert card ]"
+            }
+          ],
+          "reason": "Actions need a verb and a meaningful description."
+        },
+        {
+          "type": "ask",
+          "question": "Where does the condition go?",
+          "options": [
+            {
+              "text": "On each arrow leaving the diamond, like [valid] and [invalid]",
+              "correct": true
+            },
+            {
+              "text": "Inside the diamond only"
+            },
+            {
+              "text": "On every arrow in the diagram"
+            }
+          ],
+          "reason": "Guards go on the arrows out of the decision."
+        },
+        {
+          "type": "ask",
+          "question": "A process splits so that BOTH branches happen at the same time. Which symbol?",
+          "options": [
+            {
+              "text": "A decision"
+            },
+            {
+              "text": "A merge"
+            },
+            {
+              "text": "A fork",
+              "correct": true
+            }
+          ],
+          "reason": "Fork = all branches. Decision = only one."
+        },
+        {
+          "type": "ask",
+          "question": "The question says \"returning books is not part of this activity.\" What do you do?",
+          "options": [
+            {
+              "text": "Add it as an end node"
+            },
+            {
+              "text": "Don't draw it",
+              "correct": true
+            },
+            {
+              "text": "Draw it with a dashed line"
+            }
+          ],
+          "reason": "Read the notes: leave out anything they say isn't part of it."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-10",
+      "topic": "Written: diagrams",
+      "name": "Activity diagrams: build one",
+      "description": "ATM withdrawal, one sentence at a time",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Now you build a full diagram from a scenario, like on the exam.",
+            "The trick: turn each sentence into a symbol. Actions become boxes, \"if\" becomes a diamond, \"try again\" becomes an arrow back up, and \"the process ends\" becomes ◉.",
+            "The diagram grows on screen as you answer."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Scenario = the paragraph describing what happens.",
+            "Loop = going back to an earlier step to repeat it."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "How to translate a scenario",
+          "lines": [
+            "1) Underline every action (inserts, enters, pays)",
+            "2) Every \"if\" = a ◇ with a label on each exit",
+            "3) \"Tries again\" / \"repeats\" = an arrow back up",
+            "4) Every place the person can leave = ◉",
+            "---",
+            "The scenario (practice B3):",
+            "The user inserts a card and enters a PIN. If the PIN is wrong, the card is ejected and the process ends. If it's right, the user enters an amount. If funds are too low, the machine shows an error and the user enters another amount. Otherwise it dispenses cash, ejects the card, and the process ends."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Action = box. If = ◇ with labels. Try again = arrow back. Leaves = ◉."
+        },
+        {
+          "type": "ask",
+          "question": "What comes right after the start node?",
+          "options": [
+            {
+              "text": "[ Insert card ] → [ Enter PIN ]",
+              "correct": true
+            },
+            {
+              "text": "◇ PIN valid?"
+            },
+            {
+              "text": "◉"
+            }
+          ],
+          "reason": "The first two actions in the scenario.",
+          "lines": [
+            "●"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "\"If the PIN is wrong…\" What do you draw next?",
+          "options": [
+            {
+              "text": "[ Wrong PIN ]"
+            },
+            {
+              "text": "A fork"
+            },
+            {
+              "text": "◇ PIN valid? with two labelled exits: [valid] and [invalid]",
+              "correct": true
+            }
+          ],
+          "reason": "An \"if\" becomes a decision with a label on each exit.",
+          "lines": [
+            "●",
+            "↓",
+            "[ Insert card ]",
+            "↓",
+            "[ Enter PIN ]"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "Where does the [invalid] arrow go?",
+          "options": [
+            {
+              "text": "[ Enter amount ]"
+            },
+            {
+              "text": "[ Eject card ] → ◉",
+              "correct": true
+            },
+            {
+              "text": "Back to [ Insert card ]"
+            }
+          ],
+          "reason": "Wrong PIN: the card is ejected and the process ends.",
+          "lines": [
+            "●",
+            "↓",
+            "[ Insert card ] → [ Enter PIN ]",
+            "↓",
+            "◇ PIN valid?"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "[valid] goes to [ Enter amount ]. Then: \"if funds are too low… enters another amount.\" What do you draw?",
+          "options": [
+            {
+              "text": "◇ Enough funds? — [no] → [ Show error ] → arrow back up to [ Enter amount ]",
+              "correct": true
+            },
+            {
+              "text": "[ Show error ] → ◉"
+            },
+            {
+              "text": "A second start node"
+            }
+          ],
+          "reason": "\"Enters another amount\" = a loop back to the earlier action.",
+          "lines": [
+            "●",
+            "[ Insert card ] → [ Enter PIN ]",
+            "◇ PIN valid?",
+            "├ [invalid] → [ Eject card ] → ◉",
+            "└ [valid] → [ Enter amount ]"
+          ]
+        },
+        {
+          "type": "ask",
+          "question": "What does [yes] lead to?",
+          "options": [
+            {
+              "text": "◉ right away"
+            },
+            {
+              "text": "Back to [ Enter PIN ]"
+            },
+            {
+              "text": "[ Dispense cash ] → [ Eject card ] → ◉",
+              "correct": true
+            }
+          ],
+          "reason": "Enough funds: dispense, eject, end. Two end nodes is fine.",
+          "lines": [
+            "...",
+            "└ [valid] → [ Enter amount ]",
+            "   ◇ Enough funds?",
+            "   ├ [no] → [ Show error ] → back to Enter amount"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs2212-11",
+      "topic": "Written: diagrams",
+      "name": "Class diagrams: reading a box",
+      "description": "Visibility, types, multiplicity (written topic 3)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "A class diagram is a picture of the code's classes: what each one stores and what it can do.",
+            "It's basically Java drawn as boxes. If you know Java classes, you already know most of this.",
+            "This level: how to read and write one box. Next level: the arrows between boxes."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: DESIGN. Plans the code's classes before (or after) writing them.",
+            "Class = a blueprint for objects (like Customer).",
+            "Attribute = a variable stored in the class (a field).",
+            "Operation = something the class can do (a method).",
+            "Visibility = who can access it: public (anyone), private (only this class), protected (this class and its children).",
+            "Constructor = the special method that creates an object, with the same name as the class.",
+            "Static = belongs to the class itself, not each object.",
+            "Multiplicity = how many objects can be on that end."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "One box",
+          "lines": [
+            "How class diagrams look in this app:",
+            "┌─────────────────────┐",
+            "│ Customer            │  ← class name",
+            "├─────────────────────┤",
+            "│ - name: String      │  ← attributes",
+            "├─────────────────────┤",
+            "│ + getName(): String │  ← operations",
+            "└─────────────────────┘"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Writing each line",
+          "lines": [
+            "Attribute:  visibility name: type",
+            "private String name;   →   - name: String",
+            "public int customerID; →   + customerID: int",
+            "With a default value:  - price: double = 3.50",
+            "---",
+            "Operation:  visibility name(param: Type): ReturnType",
+            "public String getName()      →  + getName(): String",
+            "public void setPrice(int p)  →  + setPrice(price: int)",
+            "(void: just leave the return type off)",
+            "---",
+            "Visibility:  + public   - private   # protected",
+            "Static: underlined",
+            "---",
+            "Multiplicity (how many):",
+            "1 = exactly one       0..1 = zero or one",
+            "* = zero or more      1..* = one or more"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Java → UML: visibility symbol, name, colon, type. Type goes AFTER the name."
+        },
+        {
+          "type": "ask",
+          "question": "private String email;  How do you write it in UML?",
+          "options": [
+            {
+              "text": "String email -"
+            },
+            {
+              "text": "- email: String",
+              "correct": true
+            },
+            {
+              "text": "+ email: String"
+            }
+          ],
+          "reason": "Private = −, then name, colon, type."
+        },
+        {
+          "type": "ask",
+          "question": "public double getPrice()  in UML?",
+          "options": [
+            {
+              "text": "+ getPrice(): double",
+              "correct": true
+            },
+            {
+              "text": "- getPrice(): double"
+            },
+            {
+              "text": "+ double getPrice()"
+            }
+          ],
+          "reason": "Public = +. The return type goes at the end after a colon."
+        },
+        {
+          "type": "ask",
+          "question": "public Customer(String name, String email)  (a constructor) in UML?",
+          "options": [
+            {
+              "text": "+ Customer(): String"
+            },
+            {
+              "text": "- Customer(String, String)"
+            },
+            {
+              "text": "+ Customer(name: String, email: String)",
+              "correct": true
+            }
+          ],
+          "reason": "Each parameter is name: Type. Constructors have no return type."
+        },
+        {
+          "type": "ask",
+          "question": "A Transaction has one or more Products. What multiplicity goes at the Product end?",
+          "options": [
+            {
+              "text": "1"
+            },
+            {
+              "text": "1..*",
+              "correct": true
+            },
+            {
+              "text": "0..1"
+            }
+          ],
+          "reason": "One or more = 1..*."
+        },
+        {
+          "type": "ask",
+          "question": "What does # mean?",
+          "options": [
+            {
+              "text": "protected",
+              "correct": true
+            },
+            {
+              "text": "private"
+            },
+            {
+              "text": "static"
+            }
+          ],
+          "reason": "+ public, − private, # protected."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-12",
+      "topic": "Written: diagrams",
+      "name": "Class diagrams: the arrows",
+      "description": "Inheritance, interfaces, associations",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Classes connect to each other: one extends another, one implements an interface, one holds a reference to another.",
+            "Each connection has its own line style, and picking the wrong one is the classic mistake.",
+            "This level: the three lines and how each maps to Java."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Interface (Java) = a list of methods a class promises to have. A class implements it.",
+            "extends = inherits from a parent class.",
+            "Association = one class holds or uses another.",
+            "Navigability = which class can reach the other (the arrow direction).",
+            "Override = a child class rewrites a method it inherited."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The three relationships",
+          "lines": [
+            "GENERALIZATION (extends)",
+            "DeluxeDuck ──▷ RubberDuck",
+            "solid line, hollow triangle, pointing at the PARENT",
+            "---",
+            "REALIZATION (implements)",
+            "RubberDuck ┈┈▷ «interface» Product",
+            "DASHED line, hollow triangle, pointing at the INTERFACE",
+            "---",
+            "ASSOCIATION (one class holds another)",
+            "Transaction ───> Customer",
+            "solid line with an open arrow (the one it can reach)",
+            "Put multiplicity on BOTH ends and a name on the line",
+            "---",
+            "The triangle always points at the more general thing: the parent or the interface."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "extends = solid ──▷. implements = dashed ┈┈▷. holds a reference = solid ───> with multiplicities."
+        },
+        {
+          "type": "ask",
+          "question": "class Customer extends Person. Which line?",
+          "options": [
+            {
+              "text": "Customer ┈┈▷ Person (dashed)"
+            },
+            {
+              "text": "Person ──▷ Customer"
+            },
+            {
+              "text": "Customer ──▷ Person (solid, hollow triangle)",
+              "correct": true
+            }
+          ],
+          "reason": "Extends = generalization, pointing at the parent."
+        },
+        {
+          "type": "ask",
+          "question": "class Music implements Media. Which line?",
+          "options": [
+            {
+              "text": "Media ───> Music"
+            },
+            {
+              "text": "Music ┈┈▷ «interface» Media (dashed, hollow triangle)",
+              "correct": true
+            },
+            {
+              "text": "Music ──▷ Media (solid)"
+            }
+          ],
+          "reason": "Implements = realization, a dashed line to the interface."
+        },
+        {
+          "type": "ask",
+          "question": "In Book: private ArrayList<Person> authors;  What do you draw?",
+          "options": [
+            {
+              "text": "Book ───> Person with 1..* at the Person end",
+              "correct": true
+            },
+            {
+              "text": "Book ──▷ Person"
+            },
+            {
+              "text": "An attribute only, no line"
+            }
+          ],
+          "reason": "A collection field becomes an association with * or 1..* multiplicity."
+        },
+        {
+          "type": "tap",
+          "question": "Tap the WRONG line. (Customer extends Person, Music implements Media.)",
+          "output": "[[Customer ──▷ Person]]\n[[Music ──▷ Media]]\n[[Book ───> Person]]",
+          "answer": "Music ──▷ Media",
+          "reason": "Implementing an interface needs a DASHED line: Music ┈┈▷ Media."
+        },
+        {
+          "type": "ask",
+          "question": "A subclass overrides feed() and adds breed. What goes in its box?",
+          "options": [
+            {
+              "text": "Everything from the parent too"
+            },
+            {
+              "text": "Nothing, it inherits it all"
+            },
+            {
+              "text": "Only breed and feed()",
+              "correct": true
+            }
+          ],
+          "reason": "Show only what the subclass adds or overrides."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-13",
+      "topic": "Written: diagrams",
+      "name": "Class diagram from Java",
+      "description": "Your prof's shop question",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "On the final he can give you Java code and ask for the full class diagram (reverse engineering).",
+            "This level walks through his shop example: Product (an interface), RubberDuck, DeluxeDuck, Customer and Transaction.",
+            "What he wants shown: every attribute and operation, visibility, types, relationships with multiplicity on both ends, and a name on each association. Not shown: inherited members, or anything that isn't in the code."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Reverse engineering = drawing the diagram from code that already exists.",
+            "Default value = the starting value, like = 3.50.",
+            "Array multiplicity = how many items an array holds, like [1..*]."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "His checklist",
+          "lines": [
+            "✓ all attributes (with defaults and array multiplicity)",
+            "✓ all operations, including constructors",
+            "✓ + and − visibility, types, return types",
+            "✓ realization, generalization, association (no dependencies)",
+            "✓ multiplicity on BOTH ends of every association",
+            "✓ a meaningful name on each association",
+            "✗ inherited members in child classes",
+            "✗ anything not in the code"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Part of his solution",
+          "lines": [
+            "┌─────────────────────────────────────────┐",
+            "│ Customer                                │",
+            "├─────────────────────────────────────────┤",
+            "│ - name: String                          │",
+            "│ - email: String                         │",
+            "│ + lastEmailUpdate: long = 0             │",
+            "├─────────────────────────────────────────┤",
+            "│ + Customer(name: String, email: String) │",
+            "│ + getName(): String                     │",
+            "│ + updateEmail(email: String)            │",
+            "└─────────────────────────────────────────┘",
+            "---",
+            "Relationships:",
+            "RubberDuck ┈┈▷ «interface» Product",
+            "DeluxeDuck ──▷ RubberDuck",
+            "Transaction 0..* ──sold──> 1..* Product",
+            "Transaction 0..* ──purchaser──> 1 Customer",
+            "Transaction 0..* ──referred by──> 0..1 Customer"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "One box per class. Arrow types from extends/implements. Field holding another class = an association with numbers on both ends."
+        },
+        {
+          "type": "ask",
+          "question": "Transaction has: private Customer customer;  Every transaction has exactly one customer. Multiplicity at the Customer end?",
+          "options": [
+            {
+              "text": "0..1"
+            },
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "1..*"
+            }
+          ],
+          "reason": "Exactly one customer per transaction."
+        },
+        {
+          "type": "ask",
+          "question": "A customer may have no transactions or many. Multiplicity at the Transaction end?",
+          "options": [
+            {
+              "text": "0..*  (or *)",
+              "correct": true
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "1..*"
+            }
+          ],
+          "reason": "Zero or more = 0..* (same as *)."
+        },
+        {
+          "type": "ask",
+          "question": "referral is optional: a transaction has zero or one referring customer. Multiplicity?",
+          "options": [
+            {
+              "text": "1"
+            },
+            {
+              "text": "*"
+            },
+            {
+              "text": "0..1",
+              "correct": true
+            }
+          ],
+          "reason": "Optional single = 0..1."
+        },
+        {
+          "type": "ask",
+          "question": "DeluxeDuck extends RubberDuck. Does DeluxeDuck's box list getName() from RubberDuck?",
+          "options": [
+            {
+              "text": "Only with a # sign"
+            },
+            {
+              "text": "No, inherited members aren't shown",
+              "correct": true
+            },
+            {
+              "text": "Yes, list everything"
+            }
+          ],
+          "reason": "Only what the child adds or overrides. DeluxeDuck shows material and getMaterial()."
+        },
+        {
+          "type": "ask",
+          "question": "RubberDuck has: public static final int LARGE = 3;  How is it shown in the box?",
+          "options": [
+            {
+              "text": "+ LARGE: int = 3 (underlined, because it's static)",
+              "correct": true
+            },
+            {
+              "text": "LARGE only"
+            },
+            {
+              "text": "- int LARGE"
+            }
+          ],
+          "reason": "Default values go after =, and static members are underlined."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-14",
+      "topic": "Written: diagrams",
+      "name": "Wireframes and UX",
+      "description": "Fidelity, golden rules, UX layers (written topic 8)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Before building an app, designers sketch each screen. That sketch is a wireframe.",
+            "Your prof can ask you to draw one (like a login screen), plus multiple choice on UX ideas.",
+            "This level: what goes in a wireframe, then the UX lists he tests."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: DESIGN of the screens.",
+            "UI = user interface (the screens and buttons). UX = user experience (how it feels to use).",
+            "Fidelity = how detailed and realistic the sketch is.",
+            "Placeholder = a stand-in shape where real content will go later.",
+            "Metaphor = a design that copies something real, like a trash can icon."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "A login wireframe",
+          "lines": [
+            "┌────────────────────┐",
+            "│       [ X logo ]   │  ← box with an X = image",
+            "│ Username [_______] │",
+            "│ Password [_______] │",
+            "│    [ Log in ]      │",
+            "│  Forgot password?  │",
+            "└────────────────────┘",
+            "Placeholders, not real content. Show layout and function, not looks.",
+            "---",
+            "Fidelity:",
+            "LOW  = quick sketches, try many ideas",
+            "MID  = get stakeholder feedback, prototypes",
+            "HIGH = detailed guide for developers, almost a screenshot"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Lists he tests",
+          "lines": [
+            "Mandel's 3 golden rules:",
+            "1) Place the user in control (undo, cancel, no forced steps)",
+            "2) Reduce the user's memory load (good defaults, metaphors)",
+            "3) Make the interface consistent",
+            "---",
+            "5 UX elements, bottom to top:",
+            "Strategy → Scope → Structure → Skeleton → Surface",
+            "Skeleton = interface, navigation, information design",
+            "Surface = visual design",
+            "---",
+            "Persona = a made-up ideal user, used to write scenarios"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Wireframe = boxes and placeholders. Golden rules: control, memory, consistency."
+        },
+        {
+          "type": "ask",
+          "question": "A dialog box has no Cancel or exit button. Which golden rule does it break?",
+          "options": [
+            {
+              "text": "Reduce memory load"
+            },
+            {
+              "text": "Make the interface consistent"
+            },
+            {
+              "text": "Place the user in control",
+              "correct": true
+            }
+          ],
+          "reason": "Users should be able to back out."
+        },
+        {
+          "type": "ask",
+          "question": "Steam's interface works differently from screen to screen. Which rule? (His practice Q19)",
+          "options": [
+            {
+              "text": "Reduce memory load"
+            },
+            {
+              "text": "Make the interface consistent",
+              "correct": true
+            },
+            {
+              "text": "Place the user in control"
+            }
+          ],
+          "reason": "Inconsistency breaks rule 3."
+        },
+        {
+          "type": "ask",
+          "question": "Which UX element is made of information, interface and navigation design? (Q18)",
+          "options": [
+            {
+              "text": "Skeleton",
+              "correct": true
+            },
+            {
+              "text": "Surface"
+            },
+            {
+              "text": "Strategy"
+            }
+          ],
+          "reason": "Skeleton. Surface is the visual design on top."
+        },
+        {
+          "type": "ask",
+          "question": "User personas are…  (Q20)",
+          "options": [
+            {
+              "text": "Real customers' accounts"
+            },
+            {
+              "text": "Wireframes of the main screen"
+            },
+            {
+              "text": "Used to create scenarios for target users",
+              "correct": true
+            }
+          ],
+          "reason": "A persona is a fictional ideal user used to write scenarios."
+        },
+        {
+          "type": "ask",
+          "question": "How do you show an image in a wireframe?",
+          "options": [
+            {
+              "text": "Leave it out"
+            },
+            {
+              "text": "A box with an X through it",
+              "correct": true
+            },
+            {
+              "text": "The real photo"
+            }
+          ],
+          "reason": "Placeholders: an X-box for images, lines for text."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-15",
+      "topic": "Written: code",
+      "name": "Writing JUnit tests",
+      "description": "@Test, assertEquals, and the setup annotations (written topic 4)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "JUnit is how Java programmers write small automatic tests: run a method and check you got the expected answer.",
+            "His final practice asks you to write tests, so you need the exact pieces.",
+            "This level: the 4 pieces of every test, the annotations, and the assertions."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: TESTING. JUnit is a Java tool for automatic tests.",
+            "Unit test = a test of one small piece (one method).",
+            "Annotation = a tag starting with @ above a method that tells JUnit what it is.",
+            "Assert = a check. If it's false, the test fails.",
+            "Exception = an error the code throws on purpose, like IllegalArgumentException for bad input.",
+            "() -> code = a lambda, a tiny piece of code passed in to run later."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "His answer: tests for isLeapYear",
+          "lines": [
+            "@Test",
+            "public void testLeapYear2024() {",
+            "    boolean expected = true;",
+            "    boolean actual = isLeapYear(2024);",
+            "    assertEquals(expected, actual);",
+            "}",
+            "---",
+            "Every test has the same 4 pieces:",
+            "1) @Test on the line above",
+            "2) public void testName()",
+            "3) the input and the expected value",
+            "4) assertEquals(expected, actual)   ← expected FIRST"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Annotations: when each runs",
+          "lines": [
+            "@BeforeEach  before EVERY test (set up a fresh object)",
+            "@AfterEach   after every test (clean up)",
+            "@BeforeAll   once, before all tests (static method)",
+            "@AfterAll    once, after all tests (static method)",
+            "---",
+            "Assertions:",
+            "assertEquals(expected, actual)",
+            "assertTrue(cond) / assertFalse(cond)",
+            "assertThrows(Exception.class, () -> call())",
+            "assertNull(v) / assertNotNull(v)",
+            "---",
+            "Generated tests end with fail(\"The test case is a prototype.\"). Delete that line, or the test always fails."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "@Test, public void testX(), expected, assertEquals(expected, actual)."
+        },
+        {
+          "type": "ask",
+          "question": "Year 2023 should NOT be a leap year. Which line checks it?",
+          "options": [
+            {
+              "text": "assertEquals(false, isLeapYear(2023));",
+              "correct": true
+            },
+            {
+              "text": "assertEquals(isLeapYear(2023));"
+            },
+            {
+              "text": "assertThrows(2023);"
+            }
+          ],
+          "reason": "Expected first, actual second. assertFalse(isLeapYear(2023)) also works."
+        },
+        {
+          "type": "ask",
+          "question": "Every test needs a fresh Student object. Which annotation goes on the setup method?",
+          "options": [
+            {
+              "text": "@BeforeAll"
+            },
+            {
+              "text": "@Test"
+            },
+            {
+              "text": "@BeforeEach",
+              "correct": true
+            }
+          ],
+          "reason": "@BeforeEach runs before every single test."
+        },
+        {
+          "type": "ask",
+          "question": "setAverage(105) should throw IllegalArgumentException. Which assertion?",
+          "options": [
+            {
+              "text": "assertNull(s.setAverage(105));"
+            },
+            {
+              "text": "assertThrows(IllegalArgumentException.class, () -> s.setAverage(105));",
+              "correct": true
+            },
+            {
+              "text": "assertEquals(105, s.setAverage(105));"
+            }
+          ],
+          "reason": "assertThrows passes only if that exception type is thrown."
+        },
+        {
+          "type": "ask",
+          "question": "A freshly generated test fails even though the code is right. Why?",
+          "options": [
+            {
+              "text": "It still ends with the placeholder fail(...) line",
+              "correct": true
+            },
+            {
+              "text": "JUnit needs @AfterAll"
+            },
+            {
+              "text": "assertEquals is backwards"
+            }
+          ],
+          "reason": "Remove fail(\"The test case is a prototype.\")."
+        },
+        {
+          "type": "ask",
+          "question": "When does a test PASS?",
+          "options": [
+            {
+              "text": "It prints true"
+            },
+            {
+              "text": "It has at least 3 asserts"
+            },
+            {
+              "text": "It reaches the end with no failed assert and no fail() call",
+              "correct": true
+            }
+          ],
+          "reason": "A failed assert stops the test right away."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-16",
+      "topic": "Written: code",
+      "name": "Javadoc comments",
+      "description": "/** */, @param, @return, @throws",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Javadoc comments sit above a method and get turned into the HTML documentation for your code.",
+            "His short-answer practice: write the Javadoc for isLeapYear. He marks the description and every tag.",
+            "This level: the format and the 3 tags you'll always use."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: CONSTRUCTION. Documenting your code.",
+            "Tag = a word starting with @ inside the comment, like @param.",
+            "Parameter = an input to the method.",
+            "Throws = the method can raise this error."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "His answer",
+          "lines": [
+            "/**",
+            " * Checks whether a year is a leap year.",
+            " *",
+            " * @param year the year to check, a positive integer",
+            " * @return true if the year is a leap year, false otherwise",
+            " * @throws IllegalArgumentException if the year is less than 1",
+            " */",
+            "public boolean isLeapYear(int year) {",
+            "---",
+            "Recipe:",
+            "1) start with /**  (TWO stars)",
+            "2) one description line, then a blank * line",
+            "3) @param for EACH parameter",
+            "4) @return for the return value",
+            "5) @throws for every exception (look for a throw line)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "/** + description + @param each + @return + @throws each."
+        },
+        {
+          "type": "ask",
+          "question": "Which starts a Javadoc comment?",
+          "options": [
+            {
+              "text": "//"
+            },
+            {
+              "text": "/**",
+              "correct": true
+            },
+            {
+              "text": "/*"
+            }
+          ],
+          "reason": "Javadoc needs the extra star. /* is a normal comment."
+        },
+        {
+          "type": "ask",
+          "question": "A method has two parameters, a and b. How many @param tags?",
+          "options": [
+            {
+              "text": "2",
+              "correct": true
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "0"
+            }
+          ],
+          "reason": "One @param per parameter."
+        },
+        {
+          "type": "ask",
+          "question": "The method is void. Do you write @return?",
+          "options": [
+            {
+              "text": "Yes, always"
+            },
+            {
+              "text": "Only @return void"
+            },
+            {
+              "text": "No, there's nothing returned",
+              "correct": true
+            }
+          ],
+          "reason": "Only document a return value if there is one."
+        },
+        {
+          "type": "ask",
+          "question": "The code has: throw new IllegalArgumentException(...). Which tag?",
+          "options": [
+            {
+              "text": "@param exception"
+            },
+            {
+              "text": "@throws IllegalArgumentException when it happens",
+              "correct": true
+            },
+            {
+              "text": "@return IllegalArgumentException"
+            }
+          ],
+          "reason": "Every exception the code can throw gets a @throws."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-17",
+      "topic": "Written: code",
+      "name": "Git commands",
+      "description": "States, commands, branches, conflicts (written topic 5)",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Git saves snapshots of your project so you can go back, see who changed what, and work in a team.",
+            "Your prof can ask which command does what, so it's matching a task to a command.",
+            "This level: the 3 states a file goes through, the commands, and fixing a conflict."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: CONSTRUCTION. Saving and sharing code.",
+            "Repo (repository) = the project folder Git tracks, with its full history.",
+            "Commit = a saved snapshot.",
+            "Remote = the shared copy online (GitLab).",
+            "Branch = a separate line of work, so you don't break the main version.",
+            "Merge = combine a branch's changes into another branch.",
+            "Conflict = two people changed the same lines, so Git needs you to choose."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The 3 states",
+          "lines": [
+            "MODIFIED  you changed it, not saved in Git yet",
+            "  ↓ git add file",
+            "STAGED    marked for the next snapshot",
+            "  ↓ git commit -m \"message\"",
+            "COMMITTED saved in your local repo",
+            "  ↓ git push",
+            "on the remote (GitLab)",
+            "---",
+            "Other commands:",
+            "git clone url       copy a repo",
+            "git status          what changed",
+            "git pull            get teammates' changes",
+            "git restore file    get a file back from the last commit",
+            "git rm file         delete it from the repo (then commit)",
+            "git log             history",
+            "git remote -v       show the remote"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Branches and conflicts",
+          "lines": [
+            "git branch name   create (does NOT switch)",
+            "git switch name   switch to it",
+            "git merge name    merge it INTO your current branch",
+            "To merge feature into main: git switch main, then git merge feature",
+            "---",
+            "Push rejected? A teammate pushed first.",
+            "1) git pull",
+            "2) conflict? Open the file: <<<<<<< yours ======= theirs >>>>>>>",
+            "3) edit to the final version and delete the markers",
+            "4) git add, git commit, git push"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "add → commit → push. restore = get it back. rm = delete it from the repo."
+        },
+        {
+          "type": "ask",
+          "question": "You deleted notes.txt by mistake. It was committed earlier. Which command gets it back?",
+          "options": [
+            {
+              "text": "git restore notes.txt",
+              "correct": true
+            },
+            {
+              "text": "git rm notes.txt"
+            },
+            {
+              "text": "git push notes.txt"
+            }
+          ],
+          "reason": "restore brings back the last committed version."
+        },
+        {
+          "type": "ask",
+          "question": "You want notes.txt removed from the repo for good.",
+          "options": [
+            {
+              "text": "git restore notes.txt"
+            },
+            {
+              "text": "git branch notes.txt"
+            },
+            {
+              "text": "git rm notes.txt, then commit and push",
+              "correct": true
+            }
+          ],
+          "reason": "rm deletes it and stages the deletion."
+        },
+        {
+          "type": "ask",
+          "question": "What order saves your work to GitLab?",
+          "options": [
+            {
+              "text": "git commit → git pull → git add"
+            },
+            {
+              "text": "git add → git commit → git push",
+              "correct": true
+            },
+            {
+              "text": "git push → git add → git commit"
+            }
+          ],
+          "reason": "Stage, snapshot, send."
+        },
+        {
+          "type": "ask",
+          "question": "Your push is rejected. What first?",
+          "options": [
+            {
+              "text": "git pull",
+              "correct": true
+            },
+            {
+              "text": "git push again"
+            },
+            {
+              "text": "git rm everything"
+            }
+          ],
+          "reason": "Someone else pushed. Pull their changes, fix any conflict, then push."
+        },
+        {
+          "type": "ask",
+          "question": "Git vs older systems like Subversion: what's special about Git?",
+          "options": [
+            {
+              "text": "Centralized: one server holds everything"
+            },
+            {
+              "text": "It only works online"
+            },
+            {
+              "text": "Distributed: every computer has a full copy of the history",
+              "correct": true
+            }
+          ],
+          "reason": "Centralized = one server (single point of failure). Distributed = full clones everywhere."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-18",
+      "topic": "Multiple choice",
+      "name": "Software and the process",
+      "description": "Domains, SE layers, framework vs umbrella",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "The multiple choice tests exact definitions and lists. Options are often partly true, so you pick the BEST one.",
+            "This level: what software is, the four SE layers, and the activities every process has.",
+            "Framework activity = a main stage of the work. Umbrella activity = something that runs the whole time in the background."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Framework activity = one of the 5 main stages every project has.",
+            "Umbrella activity = runs in the background through the whole project.",
+            "Action = a group of tasks that produces a work product.",
+            "Domain = the type of software (embedded, system, web)."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Lists to know",
+          "lines": [
+            "SE layers, bottom to top:",
+            "Quality focus → Process → Methods → Tools",
+            "Methods = the technical how-to's. Quality focus = the foundation.",
+            "---",
+            "5 framework activities:",
+            "Communication, Planning, Modeling, Construction, Deployment",
+            "---",
+            "Umbrella activities (run across the whole project):",
+            "project tracking, risk management, quality assurance, technical reviews, measurement, configuration management",
+            "---",
+            "Process hierarchy: activity ⊃ action ⊃ task",
+            "Task = small, with a tangible result (like running a unit test)",
+            "---",
+            "Embedded software = lives inside a product (microwave keypad)",
+            "System software = serves other programs (compilers, OS)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Deployment is a framework activity. Reviews, risk and measurement are umbrella activities."
+        },
+        {
+          "type": "ask",
+          "question": "Which is NOT an umbrella activity?",
+          "options": [
+            {
+              "text": "Risk management"
+            },
+            {
+              "text": "Technical reviews"
+            },
+            {
+              "text": "Measurement"
+            },
+            {
+              "text": "Deployment",
+              "correct": true
+            }
+          ],
+          "reason": "Deployment is one of the 5 framework activities."
+        },
+        {
+          "type": "ask",
+          "question": "Which SE layer \"describes the technical how-to's\"?",
+          "options": [
+            {
+              "text": "Process"
+            },
+            {
+              "text": "Quality focus"
+            },
+            {
+              "text": "Methods",
+              "correct": true
+            },
+            {
+              "text": "Tools"
+            }
+          ],
+          "reason": "Methods = how-to's. Tools automate them."
+        },
+        {
+          "type": "ask",
+          "question": "A task is best described as…",
+          "options": [
+            {
+              "text": "A broad objective for every project"
+            },
+            {
+              "text": "A set of actions producing a major work product"
+            },
+            {
+              "text": "A small, well-defined objective with a tangible outcome",
+              "correct": true
+            }
+          ],
+          "reason": "Those other two are an activity and an action."
+        },
+        {
+          "type": "ask",
+          "question": "Software inside a car dashboard that the driver never directly programs is…",
+          "options": [
+            {
+              "text": "Application software"
+            },
+            {
+              "text": "Embedded software",
+              "correct": true
+            },
+            {
+              "text": "System software"
+            }
+          ],
+          "reason": "It lives inside a product and controls its features."
+        },
+        {
+          "type": "ask",
+          "question": "Design work products are the blueprint for which activity? (His Q7)",
+          "options": [
+            {
+              "text": "Construction",
+              "correct": true
+            },
+            {
+              "text": "Communication"
+            },
+            {
+              "text": "Deployment"
+            }
+          ],
+          "reason": "You build (construct) from the design."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-19",
+      "topic": "Multiple choice",
+      "name": "Process models",
+      "description": "Waterfall, V, prototyping, spiral, unified",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "A process model is a plan for the order you do the work in.",
+            "Prescriptive models follow a fixed structure. They're good when requirements are clear, but bad with change.",
+            "This level: the five models and the one fact each is usually tested on."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Prescriptive = follows a fixed, planned structure.",
+            "Prototype = a quick rough version built to get feedback.",
+            "Incremental = delivered in pieces, each adding features.",
+            "Risk = something that could go wrong."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "One line each",
+          "lines": [
+            "WATERFALL: one stage after another. Bad with change, testing comes late.",
+            "V-MODEL: waterfall plus testing matched to each stage. Prescriptive.",
+            "PROTOTYPING: build a quick version for feedback. Issue: the temptation to ship the prototype.",
+            "SPIRAL: repeated cycles, risk-driven. Good for large projects.",
+            "UNIFIED PROCESS: use-case driven, iterative, goes with UML.",
+            "---",
+            "Process flows: linear, iterative, evolutionary, parallel"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Prototyping issue = shipping the prototype. Unified = use-case driven. V-model = prescriptive."
+        },
+        {
+          "type": "ask",
+          "question": "A known issue with prototyping is…",
+          "options": [
+            {
+              "text": "Testing happens very late"
+            },
+            {
+              "text": "It can't involve the customer"
+            },
+            {
+              "text": "The temptation to ship the prototype",
+              "correct": true
+            }
+          ],
+          "reason": "Late testing is a waterfall problem."
+        },
+        {
+          "type": "ask",
+          "question": "Which of these is a prescriptive model?",
+          "options": [
+            {
+              "text": "XP"
+            },
+            {
+              "text": "V-model",
+              "correct": true
+            },
+            {
+              "text": "Scrum"
+            }
+          ],
+          "reason": "Scrum and XP are agile."
+        },
+        {
+          "type": "ask",
+          "question": "What makes the Unified Process different?",
+          "options": [
+            {
+              "text": "It's use-case driven, iterative and incremental",
+              "correct": true
+            },
+            {
+              "text": "It has no planning"
+            },
+            {
+              "text": "It's one long sequence"
+            }
+          ],
+          "reason": "Built around use cases, and aligned with UML."
+        },
+        {
+          "type": "ask",
+          "question": "Which model is risk-driven and repeats cycles?",
+          "options": [
+            {
+              "text": "Waterfall"
+            },
+            {
+              "text": "V-model"
+            },
+            {
+              "text": "Spiral",
+              "correct": true
+            }
+          ],
+          "reason": "Each cycle of the spiral lowers risk."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-20",
+      "topic": "Multiple choice",
+      "name": "Agile: Scrum, XP, Kanban, DevOps",
+      "description": "Which practice belongs to which",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Agile methods expect change: short cycles, working software often, and the customer on the team.",
+            "The exam loves \"which practice belongs to which method\".",
+            "This level: sort the practices into Scrum, XP, Kanban and DevOps."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Agile = short cycles, working software often, expects change.",
+            "Scrum = an agile method that works in sprints.",
+            "Sprint = a fixed work period of 2 to 4 weeks.",
+            "Backlog = the to-do list of features. Product backlog = all of them. Sprint backlog = the ones picked for this sprint.",
+            "Product Owner = sets priorities. Scrum Master = runs the meetings and removes obstacles.",
+            "XP (Extreme Programming) = an agile method focused on coding practices.",
+            "Kanban = an agile method built around a task board.",
+            "DevOps = development and operations working as one continuous automated loop."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Who owns what",
+          "lines": [
+            "SCRUM: sprints (2 to 4 weeks), Product Owner, Scrum Master, daily scrum (15 min), product backlog and sprint backlog",
+            "Daily scrum: synchronize and plan. NOT problem-solving.",
+            "Sprint backlog: nothing gets added once the sprint starts.",
+            "---",
+            "XP: pair programming, tests written BEFORE code, user stories, CRC cards, refactoring",
+            "---",
+            "KANBAN: a board (Backlog, To Do, In Progress, Done), limits work in progress",
+            "---",
+            "DEVOPS: a continuous loop of development, testing, integration, deployment, monitoring",
+            "Issue: heavy reliance on automated tools"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Sprints = Scrum. Pairs and test-first = XP. Board = Kanban. Automation loop = DevOps."
+        },
+        {
+          "type": "ask",
+          "question": "Which practice does XP encourage?",
+          "options": [
+            {
+              "text": "Walking the board"
+            },
+            {
+              "text": "Pair programming",
+              "correct": true
+            },
+            {
+              "text": "Daily scrum"
+            }
+          ],
+          "reason": "The daily scrum is Scrum, and walking the board is Kanban."
+        },
+        {
+          "type": "ask",
+          "question": "What's the purpose of the daily scrum?",
+          "options": [
+            {
+              "text": "To synchronize and plan the next 24 hours",
+              "correct": true
+            },
+            {
+              "text": "To solve every problem in detail"
+            },
+            {
+              "text": "To demo to stakeholders"
+            }
+          ],
+          "reason": "15 minutes: what I did, obstacles, what's next."
+        },
+        {
+          "type": "ask",
+          "question": "A sprint has started. Can items be added to the sprint backlog?",
+          "options": [
+            {
+              "text": "Yes, anytime"
+            },
+            {
+              "text": "Only by the developers"
+            },
+            {
+              "text": "No, not unless the sprint is cancelled and restarted",
+              "correct": true
+            }
+          ],
+          "reason": "The sprint backlog is locked once the sprint starts."
+        },
+        {
+          "type": "ask",
+          "question": "Columns of Backlog, To Do, In Progress, Done, with limits on work in progress:",
+          "options": [
+            {
+              "text": "Spiral"
+            },
+            {
+              "text": "Kanban",
+              "correct": true
+            },
+            {
+              "text": "Scrum"
+            }
+          ],
+          "reason": "That's the Kanban board."
+        },
+        {
+          "type": "ask",
+          "question": "An issue with DevOps is…",
+          "options": [
+            {
+              "text": "Heavy reliance on automated tools",
+              "correct": true
+            },
+            {
+              "text": "No customer involvement"
+            },
+            {
+              "text": "Testing happens only at the end"
+            }
+          ],
+          "reason": "From the slides' list of DevOps cons."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-21",
+      "topic": "Multiple choice",
+      "name": "Requirements",
+      "description": "Functional vs non-functional, user stories, the 7 tasks",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Requirements = what the software must do, and how well it must do it.",
+            "This level: sorting requirements, writing a user story, the 7 requirements engineering tasks, and finding classes from text."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: REQUIREMENTS.",
+            "Elicitation = gathering requirements from stakeholders.",
+            "Elaboration = refining them into a detailed model.",
+            "Specification = writing them down formally.",
+            "Acceptance criteria = the conditions that prove a story is done."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "The key splits",
+          "lines": [
+            "FUNCTIONAL = what it DOES: \"sends a confirmation email\"",
+            "NON-FUNCTIONAL = how it IS: fast, secure, easy to use",
+            "---",
+            "User story: As a [user], I want to [task] so that I can [goal].",
+            "Acceptance criteria: Given [context], when [action], then [outcome].",
+            "INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable",
+            "---",
+            "7 tasks in order: Inception, Elicitation, Elaboration, Negotiation, Specification, Validation, Management",
+            "---",
+            "Finding classes (grammatical parse): underline the NOUNS = classes, the VERBS = operations",
+            "CRC card = Class name, Responsibilities (left), Collaborators (right). Used in class modeling."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Does = functional. Is (fast, secure) = non-functional. Nouns = classes."
+        },
+        {
+          "type": "ask",
+          "question": "\"Pages load in 3 seconds with under 5,000 users.\"",
+          "options": [
+            {
+              "text": "Functional"
+            },
+            {
+              "text": "Non-functional",
+              "correct": true
+            }
+          ],
+          "reason": "It's about how well it performs, not what it does."
+        },
+        {
+          "type": "ask",
+          "question": "\"Users can create bookmarks of favourite pages.\"",
+          "options": [
+            {
+              "text": "Functional",
+              "correct": true
+            },
+            {
+              "text": "Non-functional"
+            }
+          ],
+          "reason": "It's something the system does."
+        },
+        {
+          "type": "ask",
+          "question": "In a grammatical parse, nouns become potential… (His Q2)",
+          "options": [
+            {
+              "text": "Classes",
+              "correct": true
+            },
+            {
+              "text": "Operations"
+            },
+            {
+              "text": "Actors only"
+            }
+          ],
+          "reason": "Verbs suggest operations."
+        },
+        {
+          "type": "ask",
+          "question": "CRC cards are used in which kind of modeling? (His Q1)",
+          "options": [
+            {
+              "text": "Behavioural modeling"
+            },
+            {
+              "text": "Data flow modeling"
+            },
+            {
+              "text": "Class modeling",
+              "correct": true
+            }
+          ],
+          "reason": "Class, Responsibilities, Collaborators."
+        },
+        {
+          "type": "ask",
+          "question": "Which comes first?",
+          "options": [
+            {
+              "text": "Specification"
+            },
+            {
+              "text": "Elicitation",
+              "correct": true
+            },
+            {
+              "text": "Elaboration"
+            }
+          ],
+          "reason": "I, E, E, N, S, V, M. Elicitation (gathering) before elaboration (refining)."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-22",
+      "topic": "Multiple choice",
+      "name": "Design concepts",
+      "description": "Abstraction, cohesion, coupling, refactoring",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Design concepts are the ideas behind good code structure.",
+            "Your prof can show code and ask whether it's high or low cohesion, or find the coupling.",
+            "Cohesion = how focused one module is. Coupling = how much modules depend on each other."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: DESIGN.",
+            "Module = one separate piece with its own job.",
+            "Cohesion = how focused one module is on ONE job.",
+            "Coupling = how much modules depend on each other.",
+            "Refactor = clean up code without changing what it does."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Definitions",
+          "lines": [
+            "GOOD DESIGN = HIGH cohesion, LOW coupling",
+            "---",
+            "Abstraction: hide detail, show the essential idea",
+            "Modularity: split into modules that each have one job",
+            "Information hiding: keep details inside a module",
+            "Stepwise refinement: top-down, add detail step by step (Wirth)",
+            "Refactoring: improve the structure WITHOUT changing behaviour",
+            "Technical debt: the cost of rework from a quick and dirty solution",
+            "---",
+            "Low cohesion example: register() enrols, charges, emails, updates the timetable and tracks analytics. That's five jobs in one."
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Does one job = high cohesion. Depends on lots = high coupling. You want high cohesion, low coupling."
+        },
+        {
+          "type": "ask",
+          "question": "Good design should show… (His Q4)",
+          "options": [
+            {
+              "text": "Low coupling, high cohesion",
+              "correct": true
+            },
+            {
+              "text": "High coupling, low cohesion"
+            },
+            {
+              "text": "High coupling, high cohesion"
+            }
+          ],
+          "reason": "Focused modules that barely depend on each other."
+        },
+        {
+          "type": "ask",
+          "question": "Technical debt is… (Q6)",
+          "options": [
+            {
+              "text": "Money owed to vendors"
+            },
+            {
+              "text": "Unpaid overtime"
+            },
+            {
+              "text": "The cost of rework from choosing a quick and dirty solution",
+              "correct": true
+            }
+          ],
+          "reason": "You pay it down by refactoring."
+        },
+        {
+          "type": "ask",
+          "question": "A top-down strategy by Niklaus Wirth that adds detail step by step: (Q8)",
+          "options": [
+            {
+              "text": "Modularity"
+            },
+            {
+              "text": "Stepwise refinement",
+              "correct": true
+            },
+            {
+              "text": "Refactoring"
+            }
+          ],
+          "reason": "Refinement = elaboration, from macro to code."
+        },
+        {
+          "type": "ask",
+          "question": "register() enrols, charges a fee, sends email AND updates analytics. Its cohesion is…",
+          "options": [
+            {
+              "text": "Low: it does several unrelated jobs",
+              "correct": true
+            },
+            {
+              "text": "High: it's one method"
+            },
+            {
+              "text": "Perfect"
+            }
+          ],
+          "reason": "A cohesive module does ONE thing."
+        },
+        {
+          "type": "ask",
+          "question": "Refactoring means…",
+          "options": [
+            {
+              "text": "Adding new features"
+            },
+            {
+              "text": "Rewriting in another language"
+            },
+            {
+              "text": "Improving internal structure without changing what it does",
+              "correct": true
+            }
+          ],
+          "reason": "Same behaviour, cleaner design."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-23",
+      "topic": "Multiple choice",
+      "name": "Architecture and design principles",
+      "description": "Styles, MVC, OCP, DIP, coupling types",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Architecture = the big-picture structure of a system: its main parts and how they connect.",
+            "This level: matching a description to an architectural style, and naming a design principle from its one-line meaning. Both are mostly vocabulary."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: DESIGN, at the biggest level.",
+            "Architecture = the overall structure: the main parts and how they connect.",
+            "Component = a replaceable part of the system.",
+            "Abstraction (here) = a general interface or parent class. Concretion = a specific class."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Styles",
+          "lines": [
+            "DATA-CENTERED: a data store in the middle, others read and update it",
+            "DATA-FLOW / pipe-and-filter: data passes through a chain of steps",
+            "CALL-AND-RETURN: a main program calls subprograms",
+            "LAYERED: each layer serves the one above",
+            "MVC: Model = data and logic, View = what you see, Controller = coordinates them",
+            "Diagram for context: Architectural Context Diagram (ACD)",
+            "---",
+            "Principles:",
+            "Open-Closed: open for extension, closed for modification",
+            "Dependency Inversion: depend on abstractions, not concretions",
+            "Liskov: subclasses can stand in for their parent",
+            "---",
+            "Coupling types:",
+            "Content (worst): secretly changes another's internal data",
+            "Control: passes a flag that picks the behaviour"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Store in the middle = data-centered. \"Depend on abstractions\" = DIP. A flag picks the behaviour = control coupling."
+        },
+        {
+          "type": "ask",
+          "question": "A data store at the centre, accessed by other components: (His Q11)",
+          "options": [
+            {
+              "text": "Call-and-return"
+            },
+            {
+              "text": "Data-centered",
+              "correct": true
+            },
+            {
+              "text": "Layered"
+            }
+          ],
+          "reason": "The store is the centre."
+        },
+        {
+          "type": "ask",
+          "question": "\"Depend on abstractions, not concretions\" (Q14)",
+          "options": [
+            {
+              "text": "Dependency Inversion Principle",
+              "correct": true
+            },
+            {
+              "text": "Open-Closed Principle"
+            },
+            {
+              "text": "Liskov Substitution"
+            }
+          ],
+          "reason": "DIP."
+        },
+        {
+          "type": "ask",
+          "question": "\"Open for extension, closed for modification\" (Q15)",
+          "options": [
+            {
+              "text": "Dependency Inversion"
+            },
+            {
+              "text": "Interface Segregation"
+            },
+            {
+              "text": "Open-Closed Principle",
+              "correct": true
+            }
+          ],
+          "reason": "OCP."
+        },
+        {
+          "type": "ask",
+          "question": "One component secretly modifies another's internal data: (Q16)",
+          "options": [
+            {
+              "text": "External coupling"
+            },
+            {
+              "text": "Content coupling",
+              "correct": true
+            },
+            {
+              "text": "Control coupling"
+            }
+          ],
+          "reason": "The worst kind of coupling."
+        },
+        {
+          "type": "ask",
+          "question": "doMath(a, b, flag) with a switch on flag is…",
+          "options": [
+            {
+              "text": "Control coupling",
+              "correct": true
+            },
+            {
+              "text": "Content coupling"
+            },
+            {
+              "text": "Functional cohesion"
+            }
+          ],
+          "reason": "A flag passed in that picks the behaviour."
+        },
+        {
+          "type": "ask",
+          "question": "In MVC, the Controller…",
+          "options": [
+            {
+              "text": "Holds the data"
+            },
+            {
+              "text": "Draws the screen"
+            },
+            {
+              "text": "Manages access to the model and view and coordinates data",
+              "correct": true
+            }
+          ],
+          "reason": "Model = data, View = presentation."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-24",
+      "topic": "Multiple choice",
+      "name": "Patterns and anti-patterns",
+      "description": "Kinds of patterns, the Blob, the template",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "A design pattern is a proven, reusable solution to a common problem: a context, a problem, and a solution.",
+            "An anti-pattern is a common \"solution\" that causes problems.",
+            "This level: the pattern categories, a few template parts, and the anti-patterns he names."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Design pattern = a proven reusable solution to a common design problem.",
+            "Anti-pattern = a common bad solution.",
+            "Template = the standard headings used to describe a pattern."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Know these",
+          "lines": [
+            "Pattern = context + problem + solution",
+            "Categories: architectural, data, component, interface, web, mobile, object-oriented",
+            "OO patterns: creational, structural, behavioural",
+            "Behavioural = responsibility and communication between objects",
+            "Pattern language = a set of related patterns in a standard template",
+            "Template \"Consequences\" = the trade-offs of using it",
+            "---",
+            "Anti-patterns: Blob (one giant class), Stovepipe system, Boat anchor (unused part kept), Spaghetti code, Copy and paste programming"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Blob = one huge class. Behavioural = how objects talk. Consequences = trade-offs."
+        },
+        {
+          "type": "ask",
+          "question": "Which is an anti-pattern? (His Q30)",
+          "options": [
+            {
+              "text": "Adapter"
+            },
+            {
+              "text": "Stovepipe system",
+              "correct": true
+            },
+            {
+              "text": "Abstract factory"
+            }
+          ],
+          "reason": "Abstract factory and adapter are real patterns."
+        },
+        {
+          "type": "ask",
+          "question": "Patterns about responsibility and communication between objects: (Q27)",
+          "options": [
+            {
+              "text": "Behavioural",
+              "correct": true
+            },
+            {
+              "text": "Creational"
+            },
+            {
+              "text": "Structural"
+            }
+          ],
+          "reason": "Creational = making objects. Structural = organizing classes."
+        },
+        {
+          "type": "ask",
+          "question": "Which is NOT a category of design pattern? (Q26)",
+          "options": [
+            {
+              "text": "Architectural patterns"
+            },
+            {
+              "text": "Interface design patterns"
+            },
+            {
+              "text": "Application patterns",
+              "correct": true
+            }
+          ],
+          "reason": "His answer: application patterns isn't one of the categories."
+        },
+        {
+          "type": "ask",
+          "question": "The template part about trade-offs when you use the pattern: (Q29)",
+          "options": [
+            {
+              "text": "Known uses"
+            },
+            {
+              "text": "Consequences",
+              "correct": true
+            },
+            {
+              "text": "Motivation"
+            }
+          ],
+          "reason": "Consequences."
+        },
+        {
+          "type": "ask",
+          "question": "One class with tons of unrelated attributes and methods:",
+          "options": [
+            {
+              "text": "The Blob",
+              "correct": true
+            },
+            {
+              "text": "Boat anchor"
+            },
+            {
+              "text": "Spaghetti code"
+            }
+          ],
+          "reason": "Fixed by moving behaviour out of it."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-25",
+      "topic": "Multiple choice",
+      "name": "Testing strategy and black-box tests",
+      "description": "V&V, white vs black box, equivalence classes, BVA",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Testing goes from small to big: one unit, then units together, then the whole system.",
+            "This level: the testing vocabulary, plus a mini calculation: equivalence classes and boundary values."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: TESTING.",
+            "Verification and validation (V&V) = checking it's built correctly, and that it's the right thing.",
+            "Equivalence class = a group of inputs the program should treat the same way.",
+            "Boundary = the edge of a valid range."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Vocabulary",
+          "lines": [
+            "VERIFICATION: are we building the product RIGHT?",
+            "VALIDATION: are we building the RIGHT product?",
+            "---",
+            "Order: unit → integration → validation → system",
+            "---",
+            "WHITE-BOX: uses the code's structure (paths, loops)",
+            "BLACK-BOX: uses only inputs and outputs, no code",
+            "---",
+            "DRIVER = fake caller that runs the component",
+            "STUB = fake piece that the component calls",
+            "---",
+            "Good test: a high chance of finding an error"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Equivalence classes and BVA",
+          "lines": [
+            "A field accepts age 18 to 65.",
+            "Equivalence classes (a range gives 1 valid + 2 invalid):",
+            "valid 18–65 · invalid < 18 · invalid > 65",
+            "---",
+            "BVA = test at the edges, where bugs hide:",
+            "17, 18, 19   and   64, 65, 66"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "A range gives 3 classes. BVA = each edge, plus one below and one above."
+        },
+        {
+          "type": "ask",
+          "question": "Testing that uses knowledge of the control structures: (His Q36)",
+          "options": [
+            {
+              "text": "Black-box testing"
+            },
+            {
+              "text": "Smoke testing"
+            },
+            {
+              "text": "White-box testing",
+              "correct": true
+            }
+          ],
+          "reason": "Glass box = you can see inside."
+        },
+        {
+          "type": "ask",
+          "question": "\"Are we building the right product?\"",
+          "options": [
+            {
+              "text": "Verification"
+            },
+            {
+              "text": "Validation",
+              "correct": true
+            }
+          ],
+          "reason": "Right PRODUCT = validation. Product RIGHT = verification."
+        },
+        {
+          "type": "ask",
+          "question": "A field accepts 1 to 10. How many equivalence classes?",
+          "options": [
+            {
+              "text": "3 (1 valid, 2 invalid)",
+              "correct": true
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "10"
+            }
+          ],
+          "reason": "Below the range, in it, above it."
+        },
+        {
+          "type": "ask",
+          "question": "BVA values for 1 to 10?",
+          "options": [
+            {
+              "text": "1 and 10 only"
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "0, 1, 2 and 9, 10, 11",
+              "correct": true
+            }
+          ],
+          "reason": "Each edge and its neighbours."
+        },
+        {
+          "type": "ask",
+          "question": "The goal of a good test: (Q37)",
+          "options": [
+            {
+              "text": "Running fast"
+            },
+            {
+              "text": "A high likelihood of finding errors",
+              "correct": true
+            },
+            {
+              "text": "Proving there are no bugs"
+            }
+          ],
+          "reason": "From his answer key."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-26",
+      "topic": "Multiple choice",
+      "name": "Integration and system testing",
+      "description": "Big bang, top-down, bottom-up, smoke, regression",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Every unit passed its own tests. Now: do they still work when plugged together?",
+            "This level: the ways to combine units, plus the kinds of tests that come after."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Integration = plugging tested units together.",
+            "Build = the current combined version of the software.",
+            "Show-stopper = a bug so bad nothing else can be tested.",
+            "Stub = a fake lower piece. Driver = a fake caller."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Integration approaches",
+          "lines": [
+            "BIG BANG: everything at once. Chaos, because errors are hard to trace.",
+            "TOP-DOWN: start at main, move down. Needs STUBS.",
+            "BOTTOM-UP: start with the lowest pieces, move up. Needs DRIVERS.",
+            "CONTINUOUS INTEGRATION: merge at least daily (agile)",
+            "---",
+            "SMOKE TEST: a quick daily end-to-end check for show-stoppers",
+            "REGRESSION TEST: re-run old tests to make sure a change didn't break anything",
+            "---",
+            "System test types:",
+            "Recovery (force it to fail, check it recovers), Security, Stress (abnormal load), Performance, Deployment (each environment)"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Top-down → stubs. Bottom-up → drivers. Daily quick check → smoke. Re-run old tests → regression."
+        },
+        {
+          "type": "ask",
+          "question": "Main is done, but Login and Grades aren't. The team uses fake versions that return fixed values. Which approach, and what are the fakes?",
+          "options": [
+            {
+              "text": "Top-down, and the fakes are stubs",
+              "correct": true
+            },
+            {
+              "text": "Bottom-up, and the fakes are drivers"
+            },
+            {
+              "text": "Big bang"
+            }
+          ],
+          "reason": "Starting from main and faking what's below = top-down with stubs."
+        },
+        {
+          "type": "ask",
+          "question": "A small program feeds test input to Import and Stats and prints the output. What's it called?",
+          "options": [
+            {
+              "text": "A stub"
+            },
+            {
+              "text": "A smoke test"
+            },
+            {
+              "text": "A driver (bottom-up)",
+              "correct": true
+            }
+          ],
+          "reason": "A driver calls the component under test."
+        },
+        {
+          "type": "ask",
+          "question": "A quick end-to-end check of the newest build every morning:",
+          "options": [
+            {
+              "text": "Stress testing"
+            },
+            {
+              "text": "Smoke testing",
+              "correct": true
+            },
+            {
+              "text": "Regression testing"
+            }
+          ],
+          "reason": "It's meant to catch show-stoppers early."
+        },
+        {
+          "type": "ask",
+          "question": "Running the system with an abnormally high number of users:",
+          "options": [
+            {
+              "text": "Stress testing",
+              "correct": true
+            },
+            {
+              "text": "Recovery testing"
+            },
+            {
+              "text": "Deployment testing"
+            }
+          ],
+          "reason": "Abnormal quantity, frequency or volume."
+        },
+        {
+          "type": "ask",
+          "question": "Which is NOT part of a regression test suite? (His Q38)",
+          "options": [
+            {
+              "text": "Tests for functions likely affected by the change"
+            },
+            {
+              "text": "A sample of tests covering all functions"
+            },
+            {
+              "text": "Tests of how the engineer is interacting with the software",
+              "correct": true
+            }
+          ],
+          "reason": "From his answer key."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-27",
+      "topic": "Multiple choice",
+      "name": "Quality, reviews and safety",
+      "description": "McCall, cost of quality, errors vs defects, Therac-25",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Quality = useful software made with an effective process.",
+            "This level: the quality lists he tests, plus reviews and safety."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "SQA = software quality assurance, checking quality throughout the project.",
+            "Mishap = an accident that causes harm.",
+            "Race condition = a bug where timing (two things happening at once) changes the result.",
+            "Hardware interlock = a physical safety mechanism."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Lists",
+          "lines": [
+            "McCall's 3 groups:",
+            "Operation (5): correctness, reliability, usability, integrity, efficiency",
+            "Revision (3): maintainability, flexibility, testability",
+            "Transition (3): portability, reusability, interoperability",
+            "---",
+            "Cost of quality:",
+            "PREVENTION: planning, training, test planning, formal reviews",
+            "APPRAISAL: doing reviews, testing, metrics",
+            "INTERNAL failure: a bug found BEFORE shipping",
+            "EXTERNAL failure: a bug found AFTER shipping (returns, help line)",
+            "---",
+            "ERROR = found before release. DEFECT = found after release.",
+            "Review roles: producer, review leader, reviewers, recorder",
+            "Review outcomes: accept, reject, accept provisionally",
+            "\"Review the product, not the producer\"",
+            "---",
+            "RELIABILITY = how likely a failure is. SAFETY = how failures cause a mishap.",
+            "Therac-25: race condition bug, hardware interlocks removed"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Before shipping = internal failure. After = external. Planning and training = prevention."
+        },
+        {
+          "type": "ask",
+          "question": "Quality planning, formal technical reviews, test equipment and training are… (His Q33)",
+          "options": [
+            {
+              "text": "External failure costs"
+            },
+            {
+              "text": "Prevention costs",
+              "correct": true
+            },
+            {
+              "text": "Appraisal costs"
+            }
+          ],
+          "reason": "His answer key says prevention."
+        },
+        {
+          "type": "ask",
+          "question": "A customer finds a bug after release and returns the product:",
+          "options": [
+            {
+              "text": "External failure",
+              "correct": true
+            },
+            {
+              "text": "Internal failure"
+            },
+            {
+              "text": "Prevention"
+            }
+          ],
+          "reason": "Found after shipping."
+        },
+        {
+          "type": "ask",
+          "question": "Testability belongs to which McCall group?",
+          "options": [
+            {
+              "text": "Product operation"
+            },
+            {
+              "text": "Product transition"
+            },
+            {
+              "text": "Product revision",
+              "correct": true
+            }
+          ],
+          "reason": "Revision: maintainability, flexibility, testability."
+        },
+        {
+          "type": "ask",
+          "question": "Primary cause of the THERAC-25 incident: (Q39)",
+          "options": [
+            {
+              "text": "Operator training"
+            },
+            {
+              "text": "A software bug caused by a race condition",
+              "correct": true
+            },
+            {
+              "text": "A power failure"
+            }
+          ],
+          "reason": "From his answer key."
+        },
+        {
+          "type": "ask",
+          "question": "Why did No Man's Sky face backlash? (Q32)",
+          "options": [
+            {
+              "text": "It followed \"good enough\" and released with missing features",
+              "correct": true
+            },
+            {
+              "text": "It cost too much"
+            },
+            {
+              "text": "It had no marketing"
+            }
+          ],
+          "reason": "Hyped features were missing at launch."
+        },
+        {
+          "type": "ask",
+          "question": "A quality problem found BEFORE release is called…",
+          "options": [
+            {
+              "text": "A defect"
+            },
+            {
+              "text": "An error",
+              "correct": true
+            }
+          ],
+          "reason": "A defect is found after release."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-28",
+      "topic": "Multiple choice",
+      "name": "Project management and scheduling",
+      "description": "4 Ps, scope, Gantt, critical path",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "Project management = planning people, time and money for the software.",
+            "This level: the 4 Ps, the scheduling principles, and reading a small Gantt chart for the finish time."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Where this fits: PLANNING.",
+            "Scope = what the software will and won't do.",
+            "Milestone = a checkpoint on the schedule.",
+            "Dependency = a task that can't start until another finishes.",
+            "Gantt chart = a timeline chart with one bar per task."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Know these",
+          "lines": [
+            "4 Ps: People (the most important), Product, Process, Project",
+            "Scope is the FIRST project management activity",
+            "Mythical man-month: adding people to a late project makes it later, because new people need training",
+            "---",
+            "Gantt chart: bars over time. Diamond = milestone (zero duration). Arrow = dependency.",
+            "Critical path = the longest chain of dependent tasks. It has NO slack.",
+            "Slack = how long a task can slip without delaying anything"
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Reading one",
+          "lines": [
+            "A: 3 days",
+            "B: 2 days, after A",
+            "C: 4 days, after A",
+            "D: 1 day, after B AND C",
+            "---",
+            "B and C both start after day 3",
+            "B ends day 5, C ends day 7",
+            "D waits for BOTH → starts after day 7 → done day 8",
+            "Critical path: A → C → D = 3 + 4 + 1 = 8",
+            "B has 2 days of slack"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Critical path = the longest chain. A task waits for ALL its arrows in."
+        },
+        {
+          "type": "ask",
+          "question": "The most important P:",
+          "options": [
+            {
+              "text": "People",
+              "correct": true
+            },
+            {
+              "text": "Product"
+            },
+            {
+              "text": "Process"
+            },
+            {
+              "text": "Project"
+            }
+          ],
+          "reason": "From the slides."
+        },
+        {
+          "type": "ask",
+          "question": "Why not add programmers to a late project?",
+          "options": [
+            {
+              "text": "New people must be trained by the current team, which slows it down",
+              "correct": true
+            },
+            {
+              "text": "It's too expensive"
+            },
+            {
+              "text": "They'll write bad code"
+            }
+          ],
+          "reason": "The mythical man-month."
+        },
+        {
+          "type": "ask",
+          "question": "Tasks: X 2 days. Y 5 days after X. Z 1 day after X. W 2 days after Y and Z. Shortest project length?",
+          "options": [
+            {
+              "text": "10 days"
+            },
+            {
+              "text": "5 days"
+            },
+            {
+              "text": "9 days",
+              "correct": true
+            }
+          ],
+          "reason": "Longest chain: X → Y → W = 2 + 5 + 2 = 9."
+        },
+        {
+          "type": "ask",
+          "question": "In that chart, which task has slack?",
+          "options": [
+            {
+              "text": "W"
+            },
+            {
+              "text": "Z",
+              "correct": true
+            },
+            {
+              "text": "Y"
+            }
+          ],
+          "reason": "Z ends on day 3, but W waits until day 7. That's 4 days of slack."
+        },
+        {
+          "type": "ask",
+          "question": "A diamond on a Gantt chart is…",
+          "options": [
+            {
+              "text": "A milestone (zero duration)",
+              "correct": true
+            },
+            {
+              "text": "A decision"
+            },
+            {
+              "text": "The critical path"
+            }
+          ],
+          "reason": "Milestones have zero duration."
+        }
+      ]
+    },
+    {
+      "id": "cs2212-29",
+      "topic": "Multiple choice",
+      "name": "His practice MC: quick mix",
+      "description": "More questions from his 39-question key",
+      "steps": [
+        {
+          "type": "show",
+          "title": "Before you start",
+          "lines": [
+            "These come straight from your prof's final practice answer key.",
+            "Some are pure vocabulary, so learn his answer as written.",
+            "Read the key word in each question. It usually points straight to the answer."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Words you'll see",
+          "lines": [
+            "Deployment diagram = a UML diagram showing where software runs (servers, devices).",
+            "Workflow = the sequence of steps people follow to get work done.",
+            "Unstructured loop = a loop with jumps in and out from odd places (messy code)."
+          ]
+        },
+        {
+          "type": "show",
+          "title": "Key words → answers",
+          "lines": [
+            "\"lowest level stated in pseudocode\" → abstraction",
+            "\"deployment diagram, environment only\" → descriptor form",
+            "\"process-related view of a component\" → a pre-existing packaged design pattern",
+            "\"consistent and balanced\" → symmetry",
+            "\"value-based view of quality\" → what the customer will pay",
+            "\"unstructured loops\" → don't test them, refactor",
+            "\"several people in a work process\" → workflow analysis"
+          ]
+        },
+        {
+          "type": "cue",
+          "text": "Find the key word. Match it to his answer."
+        },
+        {
+          "type": "ask",
+          "question": "At the lowest level of this, a solution is stated in pseudocode: (Q5)",
+          "options": [
+            {
+              "text": "Refactoring"
+            },
+            {
+              "text": "Modularity"
+            },
+            {
+              "text": "Abstraction",
+              "correct": true
+            }
+          ],
+          "reason": "Levels of abstraction go down to pseudocode or code."
+        },
+        {
+          "type": "ask",
+          "question": "Deployment diagram form that shows the environment but not configuration details: (Q9)",
+          "options": [
+            {
+              "text": "Sequence form"
+            },
+            {
+              "text": "Descriptor form",
+              "correct": true
+            },
+            {
+              "text": "Instance form"
+            }
+          ],
+          "reason": "His answer key."
+        },
+        {
+          "type": "ask",
+          "question": "Architectural consideration that a system is consistent and balanced: (Q12)",
+          "options": [
+            {
+              "text": "Symmetry",
+              "correct": true
+            },
+            {
+              "text": "Emergence"
+            },
+            {
+              "text": "Spacing"
+            }
+          ],
+          "reason": "Symmetry."
+        },
+        {
+          "type": "ask",
+          "question": "How do you test unstructured loops? (Q35)",
+          "options": [
+            {
+              "text": "Test them 100 times"
+            },
+            {
+              "text": "Use black-box only"
+            },
+            {
+              "text": "Don't test them, refactor instead",
+              "correct": true
+            }
+          ],
+          "reason": "They're a sign of a bigger design problem."
+        },
+        {
+          "type": "ask",
+          "question": "Value-based view of quality: (Q31)",
+          "options": [
+            {
+              "text": "Quality is set by the developer"
+            },
+            {
+              "text": "Quality is based on how much a customer is willing to pay",
+              "correct": true
+            },
+            {
+              "text": "Quality equals no bugs"
+            }
+          ],
+          "reason": "His answer."
+        },
+        {
+          "type": "ask",
+          "question": "Defines how a work process is completed when several people are involved: (Q21)",
+          "options": [
+            {
+              "text": "Workflow analysis",
+              "correct": true
+            },
+            {
+              "text": "Task analysis"
+            },
+            {
+              "text": "Domain analysis"
+            }
+          ],
+          "reason": "His answer."
+        }
+      ]
+    }
+  ]
+}
